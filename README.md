@@ -1,6 +1,6 @@
 # 🧠 Mon Second Cerveau - Fiches de Révisions & Cours
 
-Bienvenue dans mon sanctuaire académique ! 📚 Ce dépôt privé regroupe l'intégralité de mes fiches de révisions, mes aides-mémoires (cheatsheets) et mes notes importantes pour mon cursus à **[Nom de ton École / Université]**.
+Bienvenue dans mon sanctuaire académique ! 📚 Ce dépôt privé regroupe l'intégralité de mes fiches de révisions, mes aides-mémoires (cheatsheets) et mes notes importantes pour mon cursus.
 
 ---
 
@@ -9,17 +9,19 @@ Bienvenue dans mon sanctuaire académique ! 📚 Ce dépôt privé regroupe l'in
 L'arborescence est construite de manière chronologique puis thématique pour retrouver l'information en quelques secondes :
 
 ```text
-📦 Mon-Repo-Cours
+📦 Fiches
  ┣ 📂 Semestre 1
- ┃ ┣ 📂 [Matière 1]
- ┃ ┃ ┣ 📄 Fiche_Chapitre_1.pdf
- ┃ ┃ ┗ 📄 Cheatsheet_Global.md
- ┃ ┗ 📂 [Matière 2]
+ ┃ ┣ 📂 Conception SI
+ ┃ ┃ ┣ � Aide-mémoire
+ ┃ ┃ ┗ � Cours
+ ┃ ┣ 📂 Maths
+ ┃ ┣ 📂 Proba-Stat
+ ┃ ┣ 📂 Structure de données
+ ┃ ┗ 📂 Systèmes UNIX
  ┣ 📂 Semestre 2
- ┃ ┣ 📂 [Matière 3]
- ┃ ┗ 📂 [Matière 4]
+ ┣ 📂 Semestre 3
+ ┣ 📂 Semestre 4
  ┗ 📄 README.md (Ce fichier)
-
 ```
 
 ---
@@ -28,20 +30,25 @@ L'arborescence est construite de manière chronologique puis thématique pour re
 
 ### 🍂 Semestre 1
 
-| Matière                                     | Description                           | Accès Rapide                                                                 |
-| ------------------------------------------- | ------------------------------------- | ---------------------------------------------------------------------------- |
-| **[Algèbre Linéaire / Droit Civil / etc.]** | [Ex: Espaces vectoriels, matrices...] | [📁 Ouvrir le dossier](https://www.google.com/search?q=./Semestre1/Matiere1) |
-| **[Nom de la Matière 2]**                   | [Ex: Notes de M. Dupont]              | [📁 Ouvrir le dossier](https://www.google.com/search?q=./Semestre1/Matiere2) |
-| **[Nom de la Matière 3]**                   | [Ex: TP et fiches de synthèse]        | [📁 Ouvrir le dossier](https://www.google.com/search?q=./Semestre1/Matiere3) |
+| Matière                        | Description                                    | Accès Rapide                                        |
+| ------------------------------ | ---------------------------------------------- | --------------------------------------------------- |
+| **Conception SI**              | Cours et aide-mémoire sur la conception de SI  | [📁 Dossier](./Semestre%201/Conception%20SI)        |
+| **Maths**                      | Fiches de mathématiques                        | [📁 Dossier](./Semestre%201/Maths)                  |
+| **Proba-Stat**                 | Probabilités et statistiques                   | [📁 Dossier](./Semestre%201/Proba-Stat)             |
+| **Structure de données**       | Notes sur les structures de données            | [📁 Dossier](./Semestre%201/Structure%20de%20données) |
+| **Systèmes UNIX**              | Commandes et concepts des systèmes UNIX        | [📁 Dossier](./Semestre%201/Systèmes%20UNIX)        |
 
 ### 🌱 Semestre 2
 
-| Matière                   | Description                        | Accès Rapide                                                                 |
-| ------------------------- | ---------------------------------- | ---------------------------------------------------------------------------- |
-| **[Nom de la Matière 4]** | [Description rapide de la matière] | [📁 Ouvrir le dossier](https://www.google.com/search?q=./Semestre2/Matiere4) |
-| **[Nom de la Matière 5]** | [Description rapide de la matière] | [📁 Ouvrir le dossier](https://www.google.com/search?q=./Semestre2/Matiere5) |
+_En cours de construction..._
 
-_(Note : Clique sur "Ouvrir le dossier" pour accéder directement aux fiches de la matière correspondante)._
+### 🌿 Semestre 3
+
+_En cours de construction..._
+
+### 🌳 Semestre 4
+
+_En cours de construction..._
 
 ---
 

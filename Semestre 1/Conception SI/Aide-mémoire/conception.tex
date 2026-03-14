@@ -1,0 +1,140 @@
+\documentclass[10pt,landscape,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[margin=1cm]{geometry}
+\usepackage{multicol}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\usepackage{tikz}
+
+% Personnalisation des listes pour gagner de la place
+\setlist{nosep, leftmargin=*}
+\setlength{\columnsep}{1cm}
+\setlength{\columnseprule}{0.5pt}
+
+\begin{document}
+	\pagestyle{empty} % Pas de numérotation de page
+	
+	\begin{center}
+		\textbf{\Large AIDE-MEMOIRE UML - CONCEPTION DE SI (CSI)} \\
+	\end{center}
+	
+	\begin{multicols*}{3}
+		
+		% ==========================================
+		% COLONNE 1 : DÉMARCHE & COMPOSANTS
+		% ==========================================
+		\section*{1. Démarche de Modélisation}
+		% [cite: 262-273]
+		Ordre logique de conception :
+		\begin{enumerate}
+			\item \textbf{Besoins} : Identifier depuis cahier des charges.
+			\item \textbf{Composants} : Architecture / Briques logicielles.
+			\item \textbf{Cas d'utilisation} : Fonctionnalités (1 par composant).
+			\item \textbf{Séquences \& Classes} : Dynamique et Invariants.
+			\item \textbf{Objets} : Illustrer les liens complexes à un instant $t$.
+			\item \textbf{États-Transitions} : Cycle de vie / grammaire.
+		\end{enumerate}
+		
+		\section*{2. Diagrammes de Composants}
+		% [cite: 159-165, 173-186]
+		Modélise l'architecture logicielle et les dépendances.
+		\begin{itemize}
+			\item \textbf{Composant} : Boîte avec `<<component>>`.
+			\item \textbf{Interface Fournie} : Boule (Lollipop). Ce que le composant offre aux autres.
+			\item \textbf{Interface Requise} : Cavité (Socket). Ce dont le composant a besoin pour fonctionner.
+		\end{itemize}
+		
+		\begin{tcolorbox}[colback=blue!5,colframe=blue!80!black,title=\textbf{Calcul d'Instabilité (I)}]
+			% [cite: 358-370]
+			\textbf{Principe :} Un paquet ne doit dépendre que de paquets \textit{plus stables} que lui.
+			$$ I = \frac{CS}{CS + CE} $$
+			\begin{itemize}
+				\item \textbf{CS (Couplage Sortant)} : Nb de dépendances \textbf{vers} d'autres paquets (raisons d'évoluer).
+				\item \textbf{CE (Couplage Entrant)} : Nb de paquets qui dépendent de lui (raisons de ne \textbf{pas} évoluer).
+			\end{itemize}
+			\textit{Règle :} $I=0$ (Très stable, ex: $CS=0$), $I=1$ (Très instable). Par convention, si $CE=0$ et $CS=0$, alors $I=0$.
+		\end{tcolorbox}
+		
+		
+		% ==========================================
+		% COLONNE 2 : DYNAMIQUE (Utile pour Annale Ex 1 & 3)
+		% ==========================================
+		\section*{3. Diagrammes de Cas d'Utilisation}
+		% [cite: 41-77] (Utile pour l'exercice ARGOSI)
+		Délimite les frontières du système et les interactions avec les acteurs (Primaires/Secondaires).
+		\begin{itemize}
+			\item \textbf{<<include>>} : Inclusion \textit{obligatoire}. Le cas A a toujours besoin du cas B pour fonctionner (ex: Voter $\leftarrow$ Vérifier cotisation).
+			\item \textbf{<<extend>>} : Extension \textit{optionnelle} (Souvent pour les \textbf{exceptions}). B s'ajoute à A sous certaines conditions (ex: Payer cotisation $\leftarrow$ Voter).
+			\item \textbf{Généralisation} : Un acteur/cas est une spécialisation d'un autre.
+		\end{itemize}
+		
+		\section*{4. Diagrammes de Séquence}
+		% [cite: 81-82, 111] (Crucial pour l'automatisation AG et Enchères)
+		Montre la chronologie des messages entre objets.
+		\begin{itemize}
+			\item \textbf{Ligne de vie} : Objet avec ligne pointillée verticale.
+			\item \textbf{Message synchrone} : Flèche à bout plein (attend une réponse).
+			\item \textbf{Message asynchrone} : Flèche à bout ouvert.
+			\item \textbf{Retour} : Flèche pointillée.
+		\end{itemize}
+		\textbf{Fragments combinés (Cadres) :}
+		\begin{itemize}
+			\item \textbf{alt} : Alternative (If / Else). Ligne en pointillés pour séparer les cas (ex: Vote licite / Vote annulé).
+			\item \textbf{opt} : Optionnel (If simple). Condition entre crochets `[condition]`.
+			\item \textbf{loop} : Boucle (ex: pour chaque membre...).
+		\end{itemize}
+		
+		\section*{5. Diagrammes d'États-Transitions}
+		% [cite: 108-110] (Pour le cycle de vie d'un article en enchère)
+		Modélise le cycle de vie d'une instance.
+		\begin{itemize}
+			\item \textbf{État initial} : Cercle noir plein.
+			\item \textbf{État final} : Cercle noir entouré (cible).
+			\item \textbf{Transition} : Flèche entre deux états.
+			\item \textbf{Syntaxe d'une transition} : \\ \texttt{Événement [Condition/Garde] / Action()}
+			\item \textit{Ex (Enchères) :} \texttt{Date limite atteinte [Offre > Prix Base] / Vendre()}
+		\end{itemize}
+		
+		
+		% ==========================================
+		% COLONNE 3 : STRUCTUREL (Utile pour Annale Ex 2 & 3)
+		% ==========================================
+		\section*{6. Diagrammes de Classes}
+		% [cite: 822-874, 1114-1141]
+		\textbf{Formalisme d'une classe :}
+		\begin{itemize}
+			\item \textbf{Visibilité} : \texttt{+} (Public), \texttt{-} (Privé), \texttt{\#} (Protégé).
+			\item \textbf{Attribut} : \texttt{- nom : Type [Multiplicité]}.
+			\item \textbf{Méthode} : \texttt{+ nom(param: Type) : TypeRetour}.
+			\item \textbf{Abstrait} : \texttt{\{abstract\}} ou \textit{nom en italique}. Ne peut pas être instanciée.
+		\end{itemize}
+		
+		\textbf{Relations et Liens :}
+		\begin{itemize}
+			\item \textbf{Association} : Trait simple. Indiquer les multiplicités (`1`, `0..*`, `1..*`) de chaque côté. 
+			\item \textbf{Navigabilité} : Flèche ouverte au bout du trait. Indique qui a connaissance de qui (qui possède l'attribut). % [cite: 973-986]
+			\item \textbf{Classe-Association} : Liée par des pointillés à une association. Permet de porter les attributs d'une relation $N \to M$ (ex: \textit{Note} entre \textit{Acheteur} et \textit{Vendeur}). % [cite: 1044-1051]
+		\end{itemize}
+		
+		\textbf{Types d'Associations Spécifiques :}
+		\begin{itemize}
+			\item \textbf{Agrégation ($\lozenge$ vide)} : Relation "fait partie de". Lien faible. Les composants peuvent exister sans le tout. (Ex: Un \textit{Membre} dans un \textit{Conseil}). % [cite: 1126-1130]
+			\item \textbf{Composition ($\blacklozenge$ plein)} : Lien très fort. Si le composite est détruit, les composants le sont aussi. Un composant n'appartient qu'à 1 seul composite. (Ex: Les \textit{Clauses particulières} dans un \textit{Contrat}). % [cite: 1114-1125]
+			\item \textbf{Généralisation / Héritage ($\triangle$ vide)} : Relation "est un". La sous-classe hérite de tout. (Ex: \textit{Contrat Type} vs \textit{Contrat Spécifique}). % [cite: 1134-1141]
+		\end{itemize}
+		
+		\section*{7. Diagrammes d'Objets}
+		% [cite: 701-713, 104-107] (Utile pour Ex 3 "Jean Fajout propose...")
+		Représente une "photographie" à un instant $T$.
+		\begin{itemize}
+			\item \textbf{Titre} : \underline{\texttt{nomObjet : NomClasse}}. Toujours \underline{souligné} !
+			\item \textbf{Attributs} : Valeurs fixes (ex: \texttt{prix = 35}).
+			\item \textbf{Liens} : Traits simples (instances d'associations). Pas de multiplicités sur un diagramme d'objets.
+		\end{itemize}
+		
+	\end{multicols*}
+\end{document}
