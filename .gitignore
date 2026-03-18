@@ -1,0 +1,42 @@
+# Fichiers de compilation LaTeX
+*.aux
+*.bbl
+*.blg
+*.idx
+*.ind
+*.ilg
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.xdv
+*.nav
+*.snm
+*.vrb
+*.bcf
+*.run.xml
+*.lof
+*.lot
+
+# Fichiers OS (Mac / Windows / Linux)
+.DS_Store
+Thumbs.db
+*~
+.directory
+
+# Fichiers web et développement
+node_modules/
+.vscode/
+.idea/
+*.swp
+*.swo
+.cache/
+dist/
+build/
+
+# Fichiers temporaires d'édition
+*.tmp
+*.bak
+*.backup
