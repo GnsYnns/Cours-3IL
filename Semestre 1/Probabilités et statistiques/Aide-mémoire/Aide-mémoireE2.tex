@@ -57,7 +57,7 @@
 \begin{itemize}
     \item \textbf{Règle de Sturges :} Donne le nombre optimal de classes \bluef{$k \approx 1 + 3,322 \times \log_{10}(n)$}.
     \item \textbf{Intervalles :} L'effectif $n_i$ compte les individus tels que \bluef{$e_{i-1} \le X < e_i$}.
-    \item \textbf{Amplitude const. :} \bluef{$\frac{e_{max} - e_{min}}{k - 1}$} (On soustrait 1 au nombre de classes à cause des bornes ouvertes/fermées).
+    \item \textbf{Amplitude const. :} \bluef{$\frac{e_{max} - e_{min}}{k}$} (où $k$ est le nombre de classes).
 \end{itemize}
 
 \textbf{[Tableaux \& Fréquences]}
@@ -278,13 +278,12 @@
     \item \textbf{Variance Corrigée ($s^2$ - Débiaisée) :} \red{ESTIME LA POPULATION}. \textbf{Obligatoire} pour la Loi de Student ! \\
     \bluef{$s^2 = \frac{1}{n-1}\sum (X_i - \bar{X})^2 = \frac{n}{n-1} S^2$}.
 \end{itemize}
-
 \textbf{[Intervalles de Confiance (IC)]}
 \begin{itemize}
     \item \textbf{($\sigma$ population connu) $\implies$ Loi Normale :} \\
     \bluef{$\mu \in \left[\bar{x} - z_{\alpha/2} \frac{\sigma}{\sqrt{n}} \ ; \ \bar{x} + z_{\alpha/2} \frac{\sigma}{\sqrt{n}} \right]$} 
     \item \textbf{($\sigma$ population inconnu) $\implies$ Loi de Student :} \\
-    \bluef{$\mu \in \left[\bar{x} - t_{\alpha/2} \frac{s}{\sqrt{n-1}} \ ; \ \bar{x} + t_{\alpha/2} \frac{s}{\sqrt{n-1}} \right]$} \red{($s$ corrigé!)}
+    \bluef{$\mu \in \left[\bar{x} - t_{\alpha/2} \frac{s}{\sqrt{n}} \ ; \ \bar{x} + t_{\alpha/2} \frac{s}{\sqrt{n}} \right]$} \red{($s$ corrigé!)}
 \end{itemize}
 
 \textbf{[Taille requise d'un échantillon]}
@@ -351,7 +350,8 @@ Savoir si deux échantillons proviennent de populations de mêmes moyennes ($H_0
 
 \textbf{[Homogénéité - $\sigma$ Différents (Aspin-Welch)]}
 \begin{itemize}
-    \item \textbf{Formule :} \bluef{$T_{obs} = \frac{|\bar{x}_1 - \bar{x}_2|}{\sqrt{\frac{s_1^2}{n_1-1} + \frac{s_2^2}{n_2-1}}}$}
+    \item \textbf{Formule :} \bluef{$T_{obs} = \frac{|\bar{x}_1 - \bar{x}_2|}{\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}}$}
+    \item \textbf{Degrés de liberté (Welch-Satterthwaite) :} \bluef{$\nu \approx \frac{\left(\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}\right)^2}{\frac{(s_1^2/n_1)^2}{n_1-1} + \frac{(s_2^2/n_2)^2}{n_2-1}}$}
 \end{itemize}
 
 \vspace{1mm}
