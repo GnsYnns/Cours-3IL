@@ -1,0 +1,40 @@
+<html>
+
+<head>
+    <title>Calculator</title>
+    <link href="{{ url_for('static', path='/styles.css') }}" rel="stylesheet">
+</head>
+
+<body>
+
+    <div id="page-wrap">
+        <h1>Calculator</h1>
+        <form action="" method="post" id="calculator-form">
+            <p>
+                <span class="formLabel">1st number:</span> <input type="number" name="firstNumber" id="firstNumber"
+                    step="any" required="required" value="{{ firstNumberInput }}" />
+            </p>
+            <p>
+                <span class="formLabel">2nd number:</span> <input type="number" name="secondNumber" id="secondNumber"
+                    step="any" required="required" value="{{ secondNumberInput }}" />
+            </p>
+
+            <input type="submit" name="operator" value="Sum" />
+            <input type="submit" name="operator" value="Subtraction" />
+            <input type="submit" name="operator" value="Multiplication" />
+            <input type="submit" name="operator" value="Division" />
+        </form>
+
+        <div class="result">
+            <p>
+                {% if resultPresent %}
+                <span class="formLabel">Result:</span> <span class="rawNumbers">{{ resultOutput }}</span>
+                {% endif %}
+            </p>
+        </div>
+
+    </div>
+</body>
+
+
+</html>

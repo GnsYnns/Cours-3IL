@@ -1,0 +1,7 @@
+.venv
+.vscode
+__pycache__
+reports
+.gitlab-ci-local
+.pytest_cache
+.coverage

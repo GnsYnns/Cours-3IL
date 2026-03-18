@@ -1,0 +1,217 @@
+Voici une **documentation Python claire et structurée**, idéale pour débuter ou réviser les bases.
+Si tu veux quelque chose de plus avancé (POO, async, data science, web, etc.), dis-moi simplement.
+
+---
+
+# 📘 **Documentation Python — Les bases essentielles**
+
+## 1. **Variables et types de données**
+
+```python
+x = 10              # int
+y = 3.14            # float
+nom = "Alice"       # str
+actif = True        # bool
+liste = [1, 2, 3]   # list
+dico = {"a": 1}     # dict
+```
+
+### Conversion de type
+
+```python
+int("42 ")
+float("3.14")
+str(123)
+```
+
+---
+
+## 2. **Opérateurs**
+
+### Arithmétiques
+
+```python
++  -  *  /  //  %  **
+```
+
+### Comparaison
+
+```python
+==  !=  >  <  >=  <=
+```
+
+### Logiques
+
+```python
+and   or   not
+```
+
+---
+
+## 3. **Structures de contrôle**
+
+### Conditionnel
+
+```python
+age = 18
+if age >= 18:
+    print("Majeur")
+elif age == 17:
+    print("Presque")
+else:
+    print("Mineur")
+```
+
+### Boucles
+
+**for**
+
+```python
+for i in range(5):
+    print(i)
+```
+
+**while**
+
+```python
+n = 3
+while n > 0:
+    print(n)
+    n -= 1
+```
+
+---
+
+## 4. **Fonctions**
+
+```python
+def addition(a, b):
+    return a + b
+
+print(addition(2, 3))
+```
+
+Valeurs par défaut :
+
+```python
+def bonjour(nom="inconnu"):
+    print("Salut", nom)
+```
+
+---
+
+## 5. **Listes, tuples, dictionnaires**
+
+### Listes
+
+```python
+fruits = ["pomme", "poire"]
+fruits.append("banane")
+fruits[0]
+```
+
+### Tuple (immuable)
+
+```python
+coord = (10, 20)
+```
+
+### Dictionnaire
+
+```python
+user = {"nom": "Alice", "age": 25}
+user["nom"]
+```
+
+---
+
+## 6. **Programmation orientée objet (POO)**
+
+```python
+class Personne:
+    def __init__(self, nom, age):
+        self.nom = nom
+        self.age = age
+
+    def saluer(self):
+        print(f"Bonjour, je suis {self.nom}")
+
+p = Personne("Alice", 30)
+p.saluer()
+```
+
+---
+
+## 7. **Gestion des fichiers**
+
+```python
+with open("test.txt", "r") as f:
+    contenu = f.read()
+
+with open("test.txt", "w") as f:
+    f.write("Bonjour")
+```
+
+---
+
+## 8. **Modules et packages**
+
+Importer un module :
+
+```python
+import math
+print(math.sqrt(16))
+```
+
+Créer un module :
+**fichier : util.py**
+
+```python
+def carre(x):
+    return x * x
+```
+
+**dans un autre fichier :**
+
+```python
+from util import carre
+print(carre(5))
+```
+
+---
+
+## 9. **Erreurs et exceptions**
+
+```python
+try:
+    x = 10 / 0
+except ZeroDivisionError:
+    print("Division impossible")
+finally:
+    print("Fin")
+```
+
+---
+
+## 10. **Quelques modules utiles**
+
+| Module     | Usage                  |
+| ---------- | ---------------------- |
+| `math`     | math avancée           |
+| `random`   | valeurs aléatoires     |
+| `datetime` | gestion du temps       |
+| `os`       | système fichiers       |
+| `sys`      | système Python         |
+| `json`     | sérialisation JSON     |
+| `re`       | expressions régulières |
+
+---
+
+Si tu veux, je peux aussi te fournir :
+
+✔ un PDF complet
+✔ un cours détaillé
+✔ des exercices corrigés
+✔ de la documentation avancée (async, OOP avancée, web, IA...)
+
+✨ **Que souhaites-tu exactement ?**

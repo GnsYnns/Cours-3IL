@@ -1,0 +1,205 @@
+\documentclass[12pt,a4paper]{report}
+
+% --- Paquets essentiels ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{graphicx} 
+\usepackage{geometry}
+\usepackage{xcolor} % Nécessaire pour les couleurs
+
+% --- Gestion des liens et erreurs de numérotation ---
+\usepackage[pdfpagelabels=false]{hyperref} % Correction de l'erreur "destination with same identifier"
+
+% --- Paquet pour les encadrés qualitatifs ---
+\usepackage[most]{tcolorbox} % Correction de l'erreur "Environment tcolorbox undefined"
+
+% --- Ajustement des marges globales ---
+\usepackage{geometry}
+\geometry{
+    a4paper,
+    top=2.5cm,
+    bottom=2cm,
+    left=2.5cm,
+    right=2.5cm
+}
+
+% --- Personnalisation des titres (Réduction des espaces blancs) ---
+\usepackage{titlesec}
+
+% Formatage spécifique pour les chapitres (\chapter)
+\titleformat{\chapter}[hang]{\bfseries\huge}{\thechapter. }{0pt}{\huge}
+\titlespacing*{\chapter}{0pt}{-20pt}{20pt} 
+% Le "-20pt" remonte le titre du chapitre vers le haut.
+
+% Formatage pour les sections (\section)
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+
+% --- Informations du document ---
+\title{Rapport de Mission 2 : Développement d'une application de reporting}
+\author{Yannis GONOS}
+\date{1er trimestre - 1ère année}
+
+\begin{document}
+
+% --- PAGE DE GARDE ---
+\begin{titlepage}
+    \centering
+    \includegraphics[width=0.4\textwidth]{logo_3il.png}\par\vspace{2cm}
+    {\scshape\Large Rapport de Mission 2\par}
+    \vspace{1.5cm}
+    
+    \rule{\linewidth}{0.5mm} \\[0.4cm]
+    {\huge\bfseries Optimisation et évolution d'une plateforme de reporting pour le réseau de concessionnaires Iveco \par}
+    \rule{\linewidth}{0.5mm} \\[1.5cm]
+    
+    \begin{minipage}{0.45\textwidth}
+        \begin{flushleft} \large
+            \emph{Apprenti :}\\
+            Yannis \textsc{Gonos}
+        \end{flushleft}
+    \end{minipage}
+    \hfill % Ajoute de l'espace élastique entre les deux blocs
+    \begin{minipage}{0.45\textwidth}
+        \begin{flushright} \large
+            \emph{Tuteur École :} \\
+            Hervé \textsc{Boisgontier} \\
+            \vspace{0.5cm} % Un peu d'espace entre les deux tuteurs
+            \emph{Maître d'apprentissage :} \\
+            Loris \textsc{Hervieu}
+        \end{flushright}
+    \end{minipage}\\[2cm]
+
+    \includegraphics[width=0.3\textwidth]{logo_iveco.png}\par\vspace{0.5cm}
+    {\large \textbf{Iveco France} \\ 
+    Site de Haute-Goulaine \\ 
+    Rattaché au siège de Guyancourt}\\[1cm]
+    
+    \vfill
+    {\large Année universitaire 2025-2028 \par}
+\end{titlepage}
+
+% --- TABLE DES MATIÈRES ---
+\newpage
+\tableofcontents
+\newpage
+
+% --- INTRODUCTION ---
+\chapter*{Introduction}
+\addcontentsline{toc}{chapter}{Introduction}
+
+Ce présent rapport synthétise les travaux réalisés au cours de ma seconde mission en entreprise au sein d'Iveco France. Cette période, s'étendant du 15 décembre 2025 au 20 février 2026, s'inscrit dans le cadre de ma première année de cycle ingénieur en apprentissage.
+
+Basé sur le site de \textbf{Haute-Goulaine} et agissant sous la direction du service informatique de Guyancourt, j'ai intégré une cellule de développement agile. Cette équipe, composée de trois apprentis et placée sous la supervision directe d'un \textit{Lead Developer}, a pour mission l'optimisation des flux décisionnels destinés à notre réseau de partenaires.
+
+\section*{Contexte et Enjeux Stratégiques}
+
+Le maillage des concessionnaires externes constitue le premier vecteur de croissance et de service après-vente pour Iveco sur le territoire national. Pour piloter leur performance, ces acteurs s'appuient sur une plateforme de \textit{reporting} centralisant des indicateurs de performance (KPI) stratégiques.
+
+
+
+\begin{figure}[htbp] % [htbp] aide LaTeX à placer l'image au bon endroit
+    \centering
+    \vspace{1cm}\includegraphics[width=0.7\textwidth]{agile_image.png}\par\vspace{1cm}
+    \caption{Méthodologie Agile}
+    \label{fig:mon_schema}
+\end{figure}
+
+
+Ma contribution au sein de ce projet, réalisée en collaboration avec mes pairs et sous la validation technique du \textit{Lead Developer}, consiste à assurer le cycle de vie de l'application via le framework \textbf{Symfony}. Ma mission s'articule autour de trois axes majeurs:
+\begin{itemize}
+    \item \textbf{L'intégrité logicielle :} Participer à la maintenance corrective pour garantir la fiabilité des données extraites par les concessionnaires
+    \item \textbf{L'évolution fonctionnelle :} Développer de nouvelles briques métiers en respectant les standards de qualité imposés par l'équipe.
+    \item \textbf{L'optimisation de l'expérience utilisateur (UX) :} Moderniser l'interface pour fluidifier l'analyse des données de performance.
+\end{itemize}
+
+L'enjeu final de cette mission est de transformer un outil technique en un véritable levier d'aide à la décision pour nos partenaires commerciaux.
+
+\newpage
+\section*{Objectifs du rapport et structure}
+
+Conformément au cadre pédagogique défini par l'école 3iL, ce rapport de deuxième mission témoigne de ma progression vers l'expertise d'ingénieur. Il vise à démontrer ma compréhension des enjeux de l'entreprise tout en analysant ma pratique technique à travers deux axes directeurs:
+
+\begin{description}
+    \item[\textbf{L'immersion organisationnelle :}] Cette première partie dresse un état des lieux synthétique de l'écosystème d'Iveco France. Au-delà de la simple description, il s'agit d'analyser mon intégration au sein d'une équipe agile et l'adéquation de mon environnement informatique avec les objectifs de production du service.
+    
+    \item[\textbf{L'ingénierie et la réalisation technique :}] Ce second volet constitue le cœur du rapport. Il détaille ma contribution à l'évolution de la plateforme de reporting, en mettant l'accent sur les méthodes de développement (Symfony), le respect des normes de qualité et la gestion des contraintes inhérentes à un environnement de pré-production. L'objectif est de justifier mes choix techniques et de présenter les résultats concrets de mon activité.
+\end{description}
+
+\vfill
+
+\begin{tcolorbox}[colback=green!5!white,colframe=green!75!black,title=Note sur la confidentialité]
+    Conformément aux dispositions de l'entreprise, ce document a été validé en amont par mon maître d'apprentissage. Il ne contient aucune information stratégique ou donnée sensible et peut être diffusé librement auprès du jury de l'école.
+\end{tcolorbox}
+% --- PARTIE 1 : DESCRIPTION DE L'ENTREPRISE ---
+\chapter{Description de l'entreprise et de l'environnement}
+% Rappel : cette partie ne doit pas excéder 3 pages
+
+\section{Présentation d'Iveco France}
+Iveco (Industrial Vehicles Corporation) est un acteur majeur mondial dans la conception, la fabrication et la commercialisation d'une vaste gamme de véhicules industriels et commerciaux. En France, l'entreprise s'appuie sur un héritage industriel fort et se positionne comme un leader de la transition énergétique avec ses solutions GNV (Gaz Naturel pour Véhicules) et électriques.
+
+L'activité principale repose sur la distribution de camions (gamme S-Way), de véhicules utilitaires (Daily) et de bus (Iveco Bus). Le réseau de concessionnaires externes, pour lequel je travaille, est un pilier stratégique assurant la vente et la maintenance sur l'ensemble du territoire français.
+
+\section{Équipe et service de l'apprenti}
+J'ai intégré l'équipe de développement logiciel au sein du service informatique. Notre équipe fonctionne selon une méthodologie agile (Daily Reviews, Planning Poker) pour assurer une réactivité maximale face aux besoins des métiers.
+
+Mon rôle consiste à intervenir sur l'application de reporting utilisée par les concessionnaires sous contrat avec Iveco. Cette application est cruciale car elle permet de centraliser et d'analyser les indicateurs de performance du réseau.
+
+\section{Environnement informatique de travail}
+Pour mener à bien mes missions, j'évolue dans un environnement technique moderne et structuré, utilisant les outils suivants :
+\begin{itemize}
+    \item \textbf{Framework :} Symfony (PHP), respectant les conventions de nommage standards (CamelCase, variables en anglais).
+    \item \textbf{IDE :} PHPStorm (Suite JetBrains) pour le développement.
+    \item \textbf{Bases de données :} DBeaver pour la gestion et l'administration des données.
+    \item \textbf{Versionnage :} GitLab pour le cycle de vie du code et la gestion des tickets.
+    \item \textbf{Communication :} Suite Office (Teams, Excel) pour la collaboration interne.
+\end{itemize}
+
+\newpage
+
+% --- PARTIE 2 : THÈME SPÉCIFIQUE ---
+\chapter{Réalisation technique : Évolution et maintenance de la plateforme de reporting}
+
+\section{Préambule et objectifs de la période}
+La mission réalisée entre décembre 2025 et février 2026 s'est concentrée sur la fiabilisation et l'enrichissement fonctionnel de la plateforme de reporting destinée aux concessionnaires agréés. L'objectif principal était de stabiliser l'environnement de pré-production afin de garantir une transition fluide vers la mise en production.
+
+Mes interventions se sont articulées autour de trois axes techniques majeurs :
+\begin{itemize}
+    \item \textbf{Évolutions fonctionnelles :} Implémentation de nouveaux indicateurs de performance (KPI) pour le réseau.
+    \item \textbf{Qualité logicielle :} Rédaction de tests unitaires pour assurer la non-régression du code.
+    \item \textbf{Optimisation UI/UX :} Amélioration de l'ergonomie des tableaux de bord pour faciliter la lecture des données complexes.
+\end{itemize}
+
+\section{Méthodologie et flux de production}
+Sous la supervision de notre \textit{Lead Developer} et en synergie avec les deux autres apprentis, nous avons appliqué un flux de travail rigoureux basé sur Gitlab et les standards du framework Symfony.
+
+\subsection{Cycle de vie d'un ticket de développement}
+Chaque fonctionnalité ou correction suit un processus normé pour garantir l'intégrité de l'application :
+\begin{enumerate}
+    \item \textbf{Analyse du besoin :} Compréhension du ticket et estimation de la complexité lors du \textit{Planning Poker}.
+    \item \textbf{Développement :} Codage sur une branche isolée (\textit{feature branch}) en respectant les conventions de nommage standards (CamelCase et variables en anglais).
+    \item \textbf{Tests unitaires :} Validation locale de la logique métier via PHPUnit.
+    \item \textbf{Code Review :} Soumission d'une \textit{Merge Request} validée par le \textit{Lead Developer} pour garantir la maintenabilité et la sécurité du code.
+\end{enumerate}
+
+
+
+\section{Réalisations techniques et résultats}
+L'activité principale de cette mission a consisté à intégrer des modules de filtrage avancés dans les rapports de vente.
+
+\subsection{Mise en œuvre technique}
+L'utilisation de Symfony a permis de structurer ces évolutions de manière modulaire. En m'appuyant sur les composants \textit{Form} et \textit{Doctrine} du framework, j'ai pu optimiser les requêtes vers la base de données, réduisant ainsi le temps de chargement des rapports complexes.
+
+\subsection{Contraintes rencontrées}
+Deux contraintes majeures ont jalonné ce projet:
+\begin{itemize}
+    \item \textbf{La courbe d'apprentissage :} La maîtrise de l'injection de dépendances et de l'ORM Doctrine a nécessité une phase d'auto-formation intensive.
+    \item \textbf{La rigueur structurelle :} Sous l'exigence du tuteur, chaque bloc de code a dû être optimisé pour limiter la dette technique, m'imposant une réflexion approfondie sur l'architecture logicielle avant toute implémentation.
+\end{itemize}
+
+\section{Synthèse et perspectives}
+À l'issue de cette période, l'application est actuellement en phase de \textbf{pré-production}. Les tests de recette utilisateur (\textit{UAT}) confirment une amélioration significative de la réactivité de l'interface et de la fiabilité des données extraites.
+
+Cette mission m'a permis de consolider mes bases en développement PHP/Symfony tout en appréhendant les enjeux du travail collaboratif au sein d'une équipe structurée. La prochaine étape visera le déploiement final et le suivi des premiers retours utilisateurs en environnement de production.
+
+\end{document}

@@ -1,0 +1,4 @@
+pytest
+pytest-cov
+httpx
+html2text

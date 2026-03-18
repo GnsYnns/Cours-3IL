@@ -1,0 +1,18 @@
+* {
+    font-family: sans-serif;
+    text-align: center;
+}
+
+h1 {
+    color: midnightblue;
+}
+
+.formLabel {
+    font-weight: bold;
+}
+
+.rawNumbers {
+    font-family: monospace;
+    font-size: larger;
+    background-color: gainsboro;
+}

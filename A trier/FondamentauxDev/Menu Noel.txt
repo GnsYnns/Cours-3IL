@@ -1,0 +1,51 @@
+Menu 1:
+
+- Entrée
+    Le Tartare de Saumon : Tartare de saumon frais coupé au couteau, grenades fraîches, avocats, ciboulette et vinaigrette huile d'olive-citron vert.
+- Plat
+    Dos de Cabillaud en Écaille de Chorizo : Dos de cabillaud rôti avec une croûte de chorizo ibérique. Servi sur une ratatouille niçoise confite et fondante.
+- Fromage
+    Chèvre Cendré et Noix : Selles-sur-Cher servi tiède sur un toast de pain aux noix, avec un filet de miel d'acacia ou de chataigner (j'en ai chez moi).
+- Dessert
+    Tarte Fine aux Clémentines : Pâte sablée noisette, crème d'amande cuite, segments de clémentines corses rôties au four et caramel au beurre salé.
+- Accord Vin
+    Un Chablis Premier Cru ou un Sancerre blanc.
+
+Menu 2 :
+
+- Entrée
+   Ravioles aux Cèpes et Noisettes Torréfiées : Ravioles farcies d'une duxelle de cèpes et champignons des bois. Servies dans un bouillon de champignons brun corsé, avec quelques noisettes torréfiées.
+- Plat
+    Magret de Canard aux Épices Douces : Magret rôti rosé, laqué au miel et 4 épices. Accompagné de pommes de terre grenailles sautées au thym et poêlée de pleurotes.
+- Fromage
+    Brebis des Pyrénées et Pâte de Coing : Ossau-Iraty servi avec une pâte de coing maison.
+- Dessert
+ Le Royal Chocolat-Praliné : Croustillant praliné, mousse chocolat noir intense, glaçage miroir cacao.
+- Accord Vin
+    Un Côte-Rôtie ou un Cahors.
+
+Menu 3 :
+
+- Entrée
+    Velouté de Potimarron aux Éclats de Châtaigne : Velouté onctueux de potimarron, agrémenté de brisures de châtaignes et de croûtons à l'huile de truffe.
+- Plat
+    Grenadin de Veau aux Morilles : Médaillon de veau cuit basse température puis doré. Sauce au fond de veau très réduit infusé aux morilles et déglacé au Cognac. Asperges vertes grillées ou haricots verts fins au beurre noisette. (Frite pour les enfants)
+- Fromage
+    Le Chèvre Frais Aromatique : Fromage de chèvre frais aux herbes fines et éclats de tomates séchées, relevé d'une pointe de piment d'Espelette, servi avec une galette de pain aux céréales.
+- Dessert
+    Dôme Caramel et Poire : Entremets mousse caramel au beurre salé, insert poire pochée à la vanille, sur un biscuit spéculoos. Glaçage caramel ambré.
+- Accord Vin
+    Un Saint-Émilion Grand Cru, ou un Condrieu pour le veau aux morilles.
+
+Menu 4 :
+
+- Entrée
+    Crevettes Saganaki : Crevettes poêlées dans une sauce tomate riche, déglacées à l'Ouzo, parsemées de feta émiettée qui fond légèrement.
+- Plat
+    Agneau Kleftiko : Souris d'agneau (ou épaule maigre dégraissée) marinée citron-origan, cuite longuement en papillote avec pommes de terre, poivrons colorés et tomates. La viande est brune et confite.
+- Fromage
+    Feta Rôtie au Miel et Sésame : Bloc de feta pané aux graines de sésame, poêlé jusqu'à obtenir une croûte dorée et croustillante, arrosé de miel de thym chaud.
+- Dessert
+    Melomakarona : Biscuits traditionnels grecs de Noël à l'orange et à l'huile d'olive, trempés dans un sirop de miel et saupoudrés de noix (couleur brune dorée).
+- Accord Vin
+    Un Nemea, ou un Xinomavro pour l'agneau.

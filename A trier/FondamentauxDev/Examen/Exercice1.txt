@@ -1,0 +1,12 @@
+Exercice 1 - Travail collaboratif avec Git
+
+1. Quel est l’objectif principal de Git ?
+⃝ Gérer l’historique et les versions du code source d’un projet
+2. Qu’est-ce qu’un pipeline dans GitLab ? 
+⃝ Une suite structurée de jobs/stages exécutés automatiquement.
+3. Quelle commande permet de voir l’état des fichiers ?
+⃝ git status
+4. Quelle commande valide les modifications présentes dans la zone de staging ?
+⃝ git commit -m "message"
+5. Avec quelle commande récupérer un dépôt existant dans un serveur GitLab ?
+⃝ git clone <url>

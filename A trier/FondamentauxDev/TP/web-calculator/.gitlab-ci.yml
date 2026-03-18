@@ -1,0 +1,31 @@
+stages:
+  - build
+  - verification
+
+default:
+  image: python:3-slim
+
+build-job:
+  stage: build
+  script:
+    - echo "Build en cours..."
+    - echo "$CI_JOB_STARTED_AT"
+
+unit_testing :
+  stage: verification
+  script:
+    - echo "Unit testic"
+    - pip install -r source/requirements.txt
+    - pip install -r source/tests/requirements.txt
+    - pip install -r acceptance/requirements.txt
+    - cd source/
+    - pytest --cov --cov-report term --cov-report html:reports/test-coverage-html
+
+static_analysis:
+  stage: verification
+  script :
+    - echo "Static analysis"
+    - pip install flake8
+    - cd source
+    - flake8 main tests
+

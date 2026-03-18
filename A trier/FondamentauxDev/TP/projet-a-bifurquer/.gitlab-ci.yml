@@ -1,0 +1,29 @@
+stages:
+    - build
+    - test
+    - deploy
+
+
+build-app:
+    stage: build
+    script:
+        - echo "Bonjour, $GITLAB_USER_LOGIN !"
+
+test-app1:
+    stage: test
+    script:
+        - echo "Ceci est un message associé à un test."
+
+test-app2:
+    stage: test
+    script:
+        - echo "Ceci est un message associé à un test, qui prend plus de temps que test-job1."
+        - echo "Après l'exécution de la commande _echo_, il exécute la commande sleep pendant 20 secondes,"
+        - echo "pour simuler un test qui prend plus de temps que la tâche test-job1."
+        - sleep 20
+
+deploy-prod:
+    stage: deploy
+    script:
+        - echo "Cette tâche déploie un commit issu de la branche $CI_COMMIT_BRANCH."
+    environment: production
