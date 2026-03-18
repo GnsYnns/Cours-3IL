@@ -54,14 +54,19 @@ pdflatex proba_aide-memoire.tex
 
 ### 🍂 Semestre 1
 
-| Matière                        | Cours | Aide-mémoire | Leçon |
-| ------------------------------ | ----- | ------------ | ----- |
-| **Conception SI**              | [📝](./Semestre%201/Conception%20SI/Cours) | [📄](./Semestre%201/Conception%20SI/Aide_memoire) | [🌐](./Semestre%201/Conception%20SI/Lecon) |
-| **Maths**                      | [📝](./Semestre%201/Maths/Cours) | [�](./Semestre%201/Maths/Aide_memoire) | [🌐](./Semestre%201/Maths/Lecon) |
-| **Proba-Stat**                 | [📝](./Semestre%201/Proba-Stat/Cours) | [📄](./Semestre%201/Proba-Stat/Aide_memoire) | [🌐](./Semestre%201/Proba-Stat/Lecon) |
-| **Structure de données**       | [📝](./Semestre%201/Structure%20de%20données/Cours) | [�](./Semestre%201/Structure%20de%20données/Aide_memoire) | [🌐](./Semestre%201/Structure%20de%20données/Lecon) |
-| **Systèmes UNIX**              | [📝](./Semestre%201/Systèmes%20UNIX/Cours) | [📄](./Semestre%201/Systèmes%20UNIX/Aide_memoire) | [🌐](./Semestre%201/Systèmes%20UNIX/Lecon) |
-| **Gestion de projet**          | [�](./Semestre%201/Gestion%20de%20projet/Cours) | [📄](./Semestre%201/Gestion%20de%20projet/Aide_memoire) | [🌐](./Semestre%201/Gestion%20de%20projet/Lecon) |
+| Matière                                      | Cours | Aide-mémoire | Leçon |
+| -------------------------------------------- | ----- | ------------ | ----- |
+| **Base de Données**                          | [📝](./Semestre%201/Base%20de%20Données/Cours) | [📄](./Semestre%201/Base%20de%20Données/Aide_memoire) | [🌐](./Semestre%201/Base%20de%20Données/Lecon) |
+| **Conception de Systèmes d'Information**     | [📝](./Semestre%201/Conception%20de%20Systèmes%20d'Information/Cours) | [📄](./Semestre%201/Conception%20de%20Systèmes%20d'Information/Aide_memoire) | [🌐](./Semestre%201/Conception%20de%20Systèmes%20d'Information/Lecon) |
+| **Structures de données**                    | [📝](./Semestre%201/Structures%20de%20données/Cours) | [📄](./Semestre%201/Structures%20de%20données/Aide_memoire) | [🌐](./Semestre%201/Structures%20de%20données/Lecon) |
+| **Fondamentaux du développeur**              | [📝](./Semestre%201/Fondamentaux%20du%20développeur/Cours) | [📄](./Semestre%201/Fondamentaux%20du%20développeur/Aide_memoire) | [🌐](./Semestre%201/Fondamentaux%20du%20développeur/Lecon) |
+| **Systèmes UNIX**                            | [📝](./Semestre%201/Systèmes%20UNIX/Cours) | [📄](./Semestre%201/Systèmes%20UNIX/Aide_memoire) | [🌐](./Semestre%201/Systèmes%20UNIX/Lecon) |
+| **C/Unix**                                   | [📝](./Semestre%201/C/Unix/Cours) | [📄](./Semestre%201/C/Unix/Aide_memoire) | [🌐](./Semestre%201/C/Unix/Lecon) |
+| **Compléments mathématiques**                | [📝](./Semestre%201/Compléments%20mathématiques/Cours) | [📄](./Semestre%201/Compléments%20mathématiques/Aide_memoire) | [🌐](./Semestre%201/Compléments%20mathématiques/Lecon) |
+| **Probabilités et statistiques**             | [📝](./Semestre%201/Probabilités%20et%20statistiques/Cours) | [📄](./Semestre%201/Probabilités%20et%20statistiques/Aide_memoire) | [🌐](./Semestre%201/Probabilités%20et%20statistiques/Lecon) |
+| **Communication**                            | [📝](./Semestre%201/Communication/Cours) | [📄](./Semestre%201/Communication/Aide_memoire) | [🌐](./Semestre%201/Communication/Lecon) |
+| **Techniques de gestion de projet**          | [📝](./Semestre%201/Techniques%20de%20gestion%20de%20projet/Cours) | [📄](./Semestre%201/Techniques%20de%20gestion%20de%20projet/Aide_memoire) | [🌐](./Semestre%201/Techniques%20de%20gestion%20de%20projet/Lecon) |
+| **Anglais (s5)**                             | [📝](./Semestre%201/Anglais%20(s5)/Cours) | [📄](./Semestre%201/Anglais%20(s5)/Aide_memoire) | [🌐](./Semestre%201/Anglais%20(s5)/Lecon) |
 
 ### 🌱 Semestre 2
 
