@@ -1,0 +1,42 @@
+Mot_Cle,Categorie,Sous_Categorie
+materiel,Actif,Immobilise
+mobilier,Actif,Immobilise
+bureau,Actif,Immobilise
+informatique,Actif,Immobilise
+local,Actif,Immobilise
+batiment,Actif,Immobilise
+construction,Actif,Immobilise
+rayonnage,Actif,Immobilise
+fond commercial,Actif,Immobilise
+fonds commercial,Actif,Immobilise
+brevet,Actif,Immobilise
+logiciel,Actif,Immobilise
+titre,Actif,Immobilise
+machine,Actif,Immobilise
+outillage,Actif,Immobilise
+stock,Actif,Circulant
+marchandise,Actif,Circulant
+matiere premiere,Actif,Circulant
+produit fini,Actif,Circulant
+client,Actif,Circulant
+creance,Actif,Circulant
+banque,Actif,Tresorerie
+caisse,Actif,Tresorerie
+vmp,Actif,Tresorerie
+placement,Actif,Tresorerie
+capital,Passif,Capitaux Propres
+reserve,Passif,Capitaux Propres
+resultat,Passif,Capitaux Propres
+report a nouv,Passif,Capitaux Propres
+emprunt,Passif,Dettes
+fournisseur,Passif,Dettes
+etat,Passif,Dettes
+social,Passif,Dettes
+salaire,Passif,Dettes
+impot,Passif,Dettes
+dette,Passif,Dettes
+immeuble,Actif,Immobilise
+agencement,Actif,Immobilise
+société générale,Actif,Tresorerie
+maison du livre,Passif,Dettes
+librairie,Passif,Dettes

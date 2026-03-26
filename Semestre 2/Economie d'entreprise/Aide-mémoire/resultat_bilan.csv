@@ -1,0 +1,18 @@
+Poste,Montant,Categorie,Sous_Categorie
+Immeuble,700000.0,Actif,Immobilise
+Matériel et mobilier,125000.0,Actif,Immobilise
+Agencement,18435.0,Actif,Immobilise
+Caisse,19564.3,Actif,Tresorerie
+Banque Société Générale,234556.0,Actif,Tresorerie
+Clients,43673.2,Actif,Circulant
+Maison du Livre Français,45634.0,Passif,Dettes
+librairie Fernand Nathan,16342.0,Passif,Dettes
+librairie Flammarion,16534.0,Passif,Dettes
+librairie Picard,8765.0,Passif,Dettes
+librairie Foucher,5435.0,Passif,Dettes
+Capital,1500000.0,Passif,Capitaux Propres
+Marchandises en magasin,451481.5,Actif,Circulant
+,,,
+>>> TOTAL ACTIF,1592710.0,SYNTHESE,
+>>> TOTAL PASSIF (Hors équilibre),1592710.0,SYNTHESE,
+>>> DIFFERENCE (Capital ou Résultat),0.0,EQUILIBRE,
