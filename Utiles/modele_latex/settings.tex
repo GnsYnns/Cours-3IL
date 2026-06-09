@@ -1,0 +1,81 @@
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{amssymb, amsmath, amsthm, amsfonts, amscd, graphicx, subfigure, array, multicol, setspace, caption, color,tikz}
+\usepackage{pgfplots} 
+\usetikzlibrary{intersections, shapes}
+\usetikzlibrary{decorations.pathmorphing}
+ \usetikzlibrary {graphs} 
+\usepackage{pifont} 
+\usepackage{fix-cm}
+\usepackage[style=alphabetic]{biblatex}
+\addbibresource{ref.bib}
+\usepackage{csquotes}
+
+
+%----------------------------------------------
+\usecolortheme{beaver}
+\usetheme{Frankfurt}
+\definecolor{mygreen}{RGB}{0,80,103}
+\setbeamercolor{section in head/foot}{bg=mygreen}
+\setbeamercolor{title}{fg=white, bg=mygreen}
+\setbeamercolor{frametitle}{fg=white,bg=mygreen}
+\setbeamercolor{block title}{fg=white,bg=mygreen}
+\setbeamercolor{item}{fg=gray}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercovered{transparent}
+
+%----------------------------------------------
+\newcommand{\mysection}[1]{\section{#1} \def\sectionname{#1} \SectionFrame}
+%----------------------------------------------
+  \newcommand{\x}[1]{\mathbb{#1}}
+
+\newcommand{\Front}{\thispagestyle{empty}
+\begin{frame}
+    \begin{figure}  
+        \centering
+        \includegraphics[width=0.3\textwidth]{Logos/3ILXENI.PNG}
+    \end{figure}
+    \maketitle
+\end{frame}
+}
+
+\newcommand{\overview}{\begin{frame}{Overview}
+\tableofcontents
+\end{frame}}
+
+\newcommand{\SectionFrame}{\begin{frame}{}
+    \begin{center}
+        {\fontsize{25pt}{36pt}\selectfont \thesection. \sectionname}
+    \end{center}
+\end{frame}}
+
+\newcommand{\Ending}[1]{\begin{frame}{}
+    \begin{center}
+        {\fontsize{35pt}{36pt}\selectfont #1}
+    \end{center}
+\end{frame}}
+
+\newcommand{\References}{\begin{frame}[allowframebreaks]{References}
+    \printbibliography
+\end{frame}}
+
+\usepackage{xcolor}
+\colorlet{myblue}{blue!65!black}
+\colorlet{mydarkblue}{blue!50!black}
+\colorlet{myred}{red!65!black}
+\colorlet{mydarkred}{red!40!black}
+\colorlet{veccol}{green!70!black}
+\colorlet{vcol}{green!70!black}
+\colorlet{xcol}{blue!85!black}
+%\colorlet{projcol}{xcol!60}
+%\colorlet{unitcol}{xcol!60!black!85}
+%\colorlet{myred}{red!90!black}
+%\colorlet{mypurple}{blue!50!red!80!black!80}
+\tikzstyle{vector}=[->,very thick,xcol,line cap=round]
+\tikzstyle{xline}=[myblue,very thick]
+\tikzstyle{yzp}=[canvas is zy plane at x=0]
+\tikzstyle{xzp}=[canvas is xz plane at y=0]
+\tikzstyle{xyp}=[canvas is xy plane at z=0]
+\def\tick#1#2{\draw[thick] (#1) ++ (#2:0.12) --++ (#2-180:0.24)}
+\def\N{100}
+\usetikzlibrary{calc,angles,quotes}
