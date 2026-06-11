@@ -14,9 +14,12 @@
 \usepackage{enumitem}
 \usepackage{array}
 \usepackage{booktabs}
+\usepackage{longtable}
 \usepackage{csquotes}
 \usepackage{tikz}
+\usepackage[bottom]{footmisc}
 \usepackage{pgfplots}
+% Pas de package glossaries - utilisation d'une section manuelle à la place
 \usetikzlibrary{shapes,arrows,positioning,decorations.pathreplacing,calc,fit,backgrounds}
 
 % Configuration des marges
@@ -115,7 +118,7 @@ Iveco (Industrial Vehicles Corporation) est un constructeur automobile majeur, l
 
 \subsubsection{La singularité et l'autonomie opérationnelle du site de Haute-Goulaine}
 
-D'un point de vue purement administratif, mon alternance est rattachée au siège social d'Iveco France, situé à Guyancourt (Yvelines). C'est au sein de ce siège que sont centralisées les fonctions régaliennes du groupe (ressources humaines, direction financière, services juridiques) ainsi que la gouvernance globale de la direction informatique (IT).
+D'un point de vue purement administratif, mon alternance est rattachée au siège social d'Iveco France, situé à Guyancourt (Yvelines). C'est au sein de ce siège que sont centralisées les fonctions régaliennes du groupe (ressources humaines, direction financière, services juridiques) ainsi que la gouvernance globale de la direction informatique (IT\footnote{Information Technology : Technologies de l'Information}).
 
 Cependant, mon activité opérationnelle quotidienne se déroule sur le site indépendant de Haute-Goulaine (Loire-Atlantique). Ce site occupe une place tout à fait singulière et stratégique dans l'organisation de l'entreprise. Loin d'être une simple antenne commerciale, le pôle de Haute-Goulaine fait office de centre d'ingénierie et de développement logiciel totalement autonome.
 
@@ -145,11 +148,11 @@ Pour mener à bien mes tâches de développement, mon poste de travail et mon en
 
 \begin{itemize}[label=\textbullet]
     \item \textbf{Matériel :} Un PC portable d'entreprise configuré aux standards de sécurité d'Iveco, connecté au réseau local filaire/Wi-Fi de Haute-Goulaine et aux périphériques partagés du site (imprimantes, serveurs de fichiers de dev).
-    \item \textbf{Système d'Exploitation (OS) :} L'environnement de base du poste est \textbf{Windows 11 Enterprise}, requis pour la compatibilité avec les outils collaboratifs du groupe. Néanmoins, pour les besoins stricts du développement informatique et pour garantir une reproduction fidèle des environnements serveurs cibles, l'utilisation de \textbf{WSL 2 (Windows Subsystem for Linux)} est systématique.
+    \item \textbf{Système d'Exploitation (OS\footnote{Operating System : Système d'Exploitation}) :} L'environnement de base du poste est \textbf{Windows 11 Enterprise}, requis pour la compatibilité avec les outils collaboratifs du groupe. Néanmoins, pour les besoins stricts du développement informatique et pour garantir une reproduction fidèle des environnements serveurs cibles, l'utilisation de \textbf{WSL 2\footnote{Windows Subsystem for Linux : Sous-système Windows pour Linux} (Windows Subsystem for Linux)} est systématique.
 \end{itemize}
 
 \begin{quote}
-\textbf{Analyse technique de l'environnement :} WSL 2 permet de faire tourner une distribution Linux complète (Ubuntu) de manière totalement transparente et simultanée sur le PC, sans la lourdeur d'une machine virtuelle traditionnelle. En tant que développeur, j'exécute mes scripts, mes runtimes et mes commandes Docker directement dans l'environnement Linux. Cela élimine le syndrome du \enquote{ça fonctionne sur ma machine mais pas sur le serveur}, puisque mon environnement de dev local utilise le même noyau Linux que nos serveurs de production.
+\textbf{Analyse technique de l'environnement :} WSL 2\footnote{Windows Subsystem for Linux : Sous-système Windows pour Linux} permet de faire tourner une distribution Linux complète (Ubuntu) de manière totalement transparente et simultanée sur le PC, sans la lourdeur d'une machine virtuelle traditionnelle. En tant que développeur, j'exécute mes scripts, mes runtimes et mes commandes Docker directement dans l'environnement Linux. Cela élimine le syndrome du \enquote{ça fonctionne sur ma machine mais pas sur le serveur}, puisque mon environnement de dev local utilise le même noyau Linux que nos serveurs de production.
 \end{quote}
 
 \subsubsection{La stack d'outils de développement et de gestion}
@@ -157,10 +160,10 @@ Pour mener à bien mes tâches de développement, mon poste de travail et mon en
 Autour de ce noyau Windows/WSL, mon environnement applicatif s'articule autour de plusieurs outils spécialisés :
 
 \begin{itemize}[label=\textbullet]
-    \item \textbf{IDE (Environnement de développement) : JetBrains PhpStorm.} Le choix de cet IDE haut de gamme indique que la majorité de notre stack logicielle historique et moderne repose sur le langage PHP (notamment avec des frameworks comme Symfony). PhpStorm est installé côté Windows mais communique directement avec le système de fichiers de WSL pour éditer le code.
+    \item \textbf{IDE\footnote{Integrated Development Environment : Environnement de Développement Intégré} (Environnement de développement) : JetBrains PhpStorm.} Le choix de cet IDE haut de gamme indique que la majorité de notre stack logicielle historique et moderne repose sur le langage PHP (notamment avec des frameworks comme Symfony). PhpStorm est installé côté Windows mais communique directement avec le système de fichiers de WSL pour éditer le code.
     \item \textbf{Gestion des bases de données : DBeaver.} Cet outil multi-plateforme me permet de me connecter, de requêter et d'administrer visuellement les différentes bases de données de test et de réplication (MySQL, IBM Informix).
-    \item \textbf{Gestion de version (Versioning) et CI/CD : GitLab.} L'ensemble de notre code source est hébergé sur un serveur GitLab interne. Nous l'utilisons pour le versionnage (Git), les revues de code (Merge Requests) et le déclenchement des pipelines automatisées de tests et de déploiement (CI/CD).
-    \item \textbf{Gestion des tâches : Trello.} L'organisation du travail de l'équipe technique s'appuie sur la méthode Kanban via Trello. Chaque tâche, fonctionnalité ou correction d'incident y est matérialisée sous forme de ticket virtuel permettant de suivre visuellement son état d'avancement (\enquote{À faire, En cours, En test, Validé}).
+    \item \textbf{Gestion de version (Versioning) et CI/CD\footnote{Continuous Integration / Continuous Deployment : Intégration Continue / Déploiement Continu} : GitLab.} L'ensemble de notre code source est hébergé sur un serveur GitLab interne. Nous l'utilisons pour le versionnage (Git\footnote{Système de gestion de versions décentralisé}), les revues de code (Merge Requests\footnote{Demandes de fusion : processus de revue de code avant intégration}) et le déclenchement des pipelines automatisées de tests et de déploiement (CI/CD).
+    \item \textbf{Gestion des tâches : Trello\footnote{Outil de gestion de projet en ligne utilisant la méthode Kanban}.} L'organisation du travail de l'équipe technique s'appuie sur la méthode Kanban\footnote{Méthode de gestion de flux de travail visuelle par cartes} via Trello. Chaque tâche, fonctionnalité ou correction d'incident y est matérialisée sous forme de ticket virtuel permettant de suivre visuellement son état d'avancement (\enquote{À faire, En cours, En test, Validé}).
 \end{itemize}
 
 \newpage
@@ -191,30 +194,30 @@ Enfin, ce rapport fera l'objet d'une démarche critique d'ingénieur visant à �
 
 Au sein du site indépendant de Haute-Goulaine, la réactivité face aux anomalies logicielles est un indicateur de performance critique. Le \textbf{client} de ce flux d'information est le \textbf{réseau des concessionnaires partenaires d'Iveco France} : ce sont les garages et points de vente agréés Iveco répartis sur le territoire national, qui utilisent nos applications au quotidien pour piloter leur activité commerciale et technique (suivi des ventes, gestion des stocks de pièces, facturation). Une interruption de service ou un bug bloquant peut paralyser leurs opérations de livraison ou de facturation.
 
-L'objectif de cette étude est de cartographier de manière rigoureuse le cycle de vie d'un flux d'information métier descendant : le traitement d'un incident signalé par un concessionnaire partenaire, depuis sa déclaration jusqu'au déploiement du correctif en production par l'équipe de développement. Pour formaliser explicitement les responsabilités opérationnelles (le « qui fait quoi »), la notation normalisée BPMN 2.0 (Business Process Model and Notation) a été retenue. Ce formalisme graphique est idéal pour représenter les interactions entre les acteurs humains, les outils de ticketing et les plateformes d'intégration continue de notre service.
+L'objectif de cette étude est de cartographier de manière rigoureuse le cycle de vie d'un flux d'information métier descendant : le traitement d'un incident signalé par un concessionnaire partenaire, depuis sa déclaration jusqu'au déploiement du correctif en production par l'équipe de développement. Pour formaliser explicitement les responsabilités opérationnelles (le « qui fait quoi »), la notation normalisée BPMN 2.0\footnote{Business Process Model and Notation : Modélisation et Notation des Processus Métier} (Business Process Model and Notation) a été retenue. Ce formalisme graphique est idéal pour représenter les interactions entre les acteurs humains, les outils de ticketing et les plateformes d'intégration continue de notre service.
 
 \subsubsection{Conceptualisation du Diagramme BPMN : Gestion des incidents et support}
 
 Pour structurer graphiquement ce flux, le modèle BPMN se compose d'un grand Couloir unique (Pool) intitulé « Processus de Maintenance et Support Iveco France ». Ce couloir est subdivisé verticalement en quatre Lignes d'eau (Lanes) interconnectées, représentant les acteurs du système.
 
-\paragraph{Ligne d'eau 1 : Utilisateur (Collaborateur en Concession Iveco)}
+\paragraph*{Ligne d'eau 1 : Utilisateur (Collaborateur en Concession Iveco)}
 
 \begin{itemize}[label=\textbullet]
-    \item \textbf{Événement de début :} Constat d'un dysfonctionnement ou d'une anomalie graphique sur l'interface du Dashboard applicatif.
+    \item \textbf{Événement de début :} Constat d'un dysfonctionnement ou d'une anomalie graphique sur l'interface du Dashboard\footnote{Tableau de bord informatique : interface graphique présentant des indicateurs et données clés} applicatif.
     \item \textbf{Activité 1.1 :} Choix du canal de déclaration. L'utilisateur clique sur le bouton dédié « Besoin d'assistance » intégré directement sur son interface applicative.
     \item \textbf{Activité 1.2 (Alternative) :} En cas d'indisponibilité totale de l'interface, l'utilisateur se connecte manuellement sur le portail Web de l'outil de ticketing GLPI pour saisir sa demande.
     \item \textbf{Flux de message :} Transmission automatique des données contextuelles vers la plateforme.
 \end{itemize}
 
-\paragraph{Ligne d'eau 2 : Plateforme Technologique (Dashboard \& Portail GLPI)}
+\paragraph*{Ligne d'eau 2 : Plateforme Technologique (Dashboard \& Portail GLPI)}
 
 \begin{itemize}[label=\textbullet]
     \item \textbf{Activité 2.1 (Automatique) :} À la suite du clic sur le Dashboard, un script d'interfaçage backend intercepte le contexte technique de la session utilisateur (identifiants, logs d'erreurs, identifiant de la concession, page active).
-    \item \textbf{Activité 2.2 (Automatique) :} L'application encapsule ces variables dans un payload JSON et exécute instantanément une requête HTTP POST authentifiée via les tokens applicatifs (App-Token / User-Token) vers l'API REST native de GLPI.
+    \item \textbf{Activité 2.2 (Automatique) :} L'application encapsule ces variables dans un payload JSON\footnote{JavaScript Object Notation : Notation d'Objets JavaScript} et exécute instantanément une requête HTTP\footnote{HyperText Transfer Protocol : Protocole de Transfert HyperText} POST\footnote{Méthode de requête HTTP pour envoyer des données} authentifiée via les tokens applicatifs (App-Token / User-Token) vers l'API\footnote{Application Programming Interface : Interface de Programmation Applicative} REST\footnote{Representational State Transfer : Style d'architecture logicielle pour systèmes hypermédia} native de GLPI.
     \item \textbf{Activité 2.3 :} Persistance de l'information et génération automatique du ticket standardisé dans la base de données GLPI, suivi de l'envoi d'une notification push ou d'un indicateur visuel sur la file d'attente des administrateurs.
 \end{itemize}
 
-\paragraph{Ligne d'eau 3 : Management et Supervision (Responsable de site \& Lead Developer)}
+\paragraph*{Ligne d'eau 3 : Management et Supervision (Responsable de site \& Lead Developer)}
 
 \begin{itemize}[label=\textbullet]
     \item \textbf{Activité 3.1 :} Consultation régulière de la file d'attente GLPI pour la qualification technique du ticket (reproduction du bug, vérification de la criticité).
@@ -226,7 +229,7 @@ Pour structurer graphiquement ce flux, le modèle BPMN se compose d'un grand Cou
     \item \textbf{Activité 3.2 :} Estimation de la charge de travail lors de la planification quotidienne et assignation de la carte Trello à un développeur (alternant ou titulaire).
 \end{itemize}
 
-\paragraph{Ligne d'eau 4 : Équipe de Développement (Apprenti Ingénieur)}
+\paragraph*{Ligne d'eau 4 : Équipe de Développement (Apprenti Ingénieur)}
 
 \begin{itemize}[label=\textbullet]
     \item \textbf{Activité 4.1 :} Prise en charge de la carte sur Trello (passage du statut à « En cours ») et analyse de l'anomalie dans l'IDE PhpStorm via l'environnement local WSL 2.
@@ -315,11 +318,11 @@ Pour structurer graphiquement ce flux, le modèle BPMN se compose d'un grand Cou
 
 La modélisation de ce flux met en lumière une transition progressive d'étapes manuelles de management vers des mécanismes fortement automatisés de développement, structurant l'efficacité de notre équipe de cinq personnes.
 
-L'interfaçage direct entre le Dashboard applicatif et l'outil GLPI représente un choix architectural fort. Historiquement, le support utilisateur reposait sur l'envoi de courriels asynchrones ou d'appels téléphoniques non tracés. L'intégration de l'API REST native de GLPI au cœur de notre application résout plusieurs problématiques majeures d'ingénierie des exigences.
+L'interfaçage direct entre le Dashboard\footnote{Tableau de bord informatique : interface graphique présentant des indicateurs et données clés} applicatif et l'outil GLPI représente un choix architectural fort. Historiquement, le support utilisateur reposait sur l'envoi de courriels asynchrones ou d'appels téléphoniques non tracés. L'intégration de l'API REST native de GLPI au cœur de notre application résout plusieurs problématiques majeures d'ingénierie des exigences.
 
 D'une part, le protocole HTTP POST standardisé vers l'endpoint du serveur évite l'utilisation de protocoles de messagerie (SMTP/IMAP) souvent complexes à superviser et sujets à des délais de traitement ou à des blocages antispam. D'autre part, cette méthode élimine le biais de la déclaration humaine : l'utilisateur final n'a plus besoin de décrire techniquement son problème. Le script backend se charge de récolter la donnée brute (les logs d'erreur PHP, la version du navigateur, l'état de la session). Le payload JSON garantit que chaque ticket inséré en base possède la même structure de métadonnées, ce qui accélère drastiquement le temps de pré-qualification par le Lead Developer.
 
-À l'autre extrémité de la chaîne, le couplage entre GitLab et Trello via des webhooks illustre l'alignement de notre environnement informatique sur les pratiques DevOps modernes. L'utilisation de conventions de nommage strictes dans les messages de validation Git (par exemple, inclure l'identifiant court de la tâche Trello dans le texte du commit) automatise la mise à jour des tableaux Kanban de l'équipe.
+À l'autre extrémité de la chaîne, le couplage entre GitLab et Trello via des webhooks\footnote{Mécanisme permettant à une application de notifier automatiquement une autre application via HTTP} illustre l'alignement de notre environnement informatique sur les pratiques DevOps\footnote{Contraction de Development et Operations : approche culturelle et technique visant à intégrer le développement logiciel et l'exploitation informatique} modernes. L'utilisation de conventions de nommage strictes dans les messages de validation Git (par exemple, inclure l'identifiant court de la tâche Trello dans le texte du commit\footnote{Validation de modifications dans un système de gestion de version}) automatise la mise à jour des tableaux Kanban de l'équipe.
 
 Cette synchronisation descendante supprime les tâches administratives chronophages pour les développeurs. Il n'est plus nécessaire de se connecter graphiquement sur l'interface de Trello pour déplacer manuellement une carte à la suite d'un déploiement ; la tuyauterie logicielle sous-jacente (les requêtes HTTP automatisées déclenchées par les serveurs GitLab à la fin d'une pipeline CI/CD réussie) s'en charge de manière déterministe.
 
@@ -329,7 +332,7 @@ Cependant, comme le démontre le diagramme, le maillon central reste le passage 
 
 \subsubsection{Objectifs, contexte et choix du On-Premise}
 
-Le second axe de cette étude de mission consiste à analyser les choix d'infrastructure matérielle et logicielle mis en œuvre sur le site de Haute-Goulaine pour supporter l'écosystème applicatif destiné aux concessions Iveco France. Contrairement à la tendance actuelle de centralisation vers des Cloud publics (AWS, Azure) ou vers les grands Data Centers du groupe Iveco basés au siège de Guyancourt, notre site s'appuie sur un choix architectural fort : un hébergement physique local (On-Premise).
+Le second axe de cette étude de mission consiste à analyser les choix d'infrastructure matérielle et logicielle mis en œuvre sur le site de Haute-Goulaine pour supporter l'écosystème applicatif destiné aux concessions Iveco France. Contrairement à la tendance actuelle de centralisation vers des Cloud publics (AWS, Azure) ou vers les grands Data Centers du groupe Iveco basés au siège de Guyancourt, notre site s'appuie sur un choix architectural fort : un hébergement physique local (On-Premise\footnote{Infrastructure hébergée localement dans les locaux de l'entreprise}).
 
 Les serveurs d'applications et de stockage sont installés physiquement au sein de nos locaux. Ce choix historique et opérationnel garantit une autonomie technique totale à l'équipe de développement locale, nous affranchissant des lourdeurs de validation ou des latences de gouvernance imposées par la DSI globale du groupe lors de la mise en production de nouveaux outils dédiés au réseau français.
 
@@ -337,33 +340,33 @@ Les serveurs d'applications et de stockage sont installés physiquement au sein 
 
 Pour visualiser l'organisation des ressources et des flux, le système d'information local est cartographié selon quatre blocs techniques interconnectés.
 
-\paragraph{Bloc 1 : Le Réseau Extérieur et la Sécurité Périmétrique}
+\paragraph*{Bloc 1 : Le Réseau Extérieur et la Sécurité Périmétrique}
 
 \begin{itemize}[label=\textbullet]
     \item \textbf{Acteur distant :} Le terminal du concessionnaire d'Iveco France (PC ou tablette en concession).
     \item \textbf{Protocole d'accès :} Les requêtes HTTP/HTTPS transitent par le réseau Internet public avant de buter sur la sécurité périmétrique du site de Haute-Goulaine.
-    \item \textbf{Composants de sécurité :} Un pare-feu (Firewall) Orange physique filtre l'ensemble des paquets. L'accès à nos ressources applicatives métiers nécessite l'établissement préalable d'un tunnel VPN (Virtual Private Network) chiffré et sécurisé.
+    \item \textbf{Composants de sécurité :} Un pare-feu (Firewall) Orange physique filtre l'ensemble des paquets. L'accès à nos ressources applicatives métiers nécessite l'établissement préalable d'un tunnel VPN\footnote{Virtual Private Network : Réseau Privé Virtuel} (Virtual Private Network) chiffré et sécurisé.
 \end{itemize}
 
-\paragraph{Bloc 2 : Le Serveur Hôte Physique Linux (On-Premise)}
+\paragraph*{Bloc 2 : Le Serveur Hôte Physique Linux (On-Premise)}
 
 \begin{itemize}[label=\textbullet]
     \item \textbf{Infrastructure matérielle :} Une machine physique serveur unique et robuste, configurée sous un système d'exploitation Linux d'entreprise.
     \item \textbf{Couche d'orchestration logicielle :} Le moteur Docker Engine est installé sur l'hôte et orchestre l'ensemble de notre stack sous forme d'environnements isolés (Conteneurs).
-    \item \textbf{Composant Frontal (Reverse Proxy) : Traefik.} Il est configuré dans son propre conteneur Docker. Connecté au socket Docker de l'hôte (/var/run/docker.sock), il écoute les labels des autres conteneurs. Il intercepte les flux HTTPS (port 443), gère dynamiquement le routage interne vers les bonnes applications et expose une page d'administration privée permettant de valider en temps réel le statut opérationnel (« Up ») des services.
+    \item \textbf{Composant Frontal (Reverse Proxy\footnote{Serveur intermédiaire qui redirige les requêtes clients vers les serveurs appropriés}) : Traefik.} Il est configuré dans son propre conteneur Docker. Connecté au socket Docker de l'hôte (/var/run/docker.sock), il écoute les labels des autres conteneurs. Il intercepte les flux HTTPS (port 443), gère dynamiquement le routage interne vers les bonnes applications et expose une page d'administration privée permettant de valider en temps réel le statut opérationnel (« Up ») des services.
     \item \textbf{Conteneurs Applicatifs :} Les briques logicielles (le Dashboard et le portail GLPI) tournent dans des conteneurs isolés, invisibles depuis l'extérieur, sauf à travers le routage de Traefik.
-    \item \textbf{Conteneurs de Persistance :} Le serveur de bases de données relationnelles MySQL tourne également sous Docker. Pour éviter la perte de données en cas d'arrêt ou de mise à jour d'un conteneur, MySQL s'appuie sur des volumes Docker montés de manière persistante sur le stockage physique (disques SSD en RAID) de l'hôte Linux.
+    \item \textbf{Conteneurs de Persistance :} Le serveur de bases de données relationnelles MySQL tourne également sous Docker. Pour éviter la perte de données en cas d'arrêt ou de mise à jour d'un conteneur, MySQL s'appuie sur des volumes Docker montés de manière persistante sur le stockage physique (disques SSD en RAID\footnote{Redundant Array of Independent Disks : Matrice redondante de disques indépendants}) de l'hôte Linux.
 \end{itemize}
 
-\paragraph{Bloc 3 : La Fédération d'Identité (SSO Global)}
+\paragraph*{Bloc 3 : La Fédération d'Identité (SSO\footnote{Single Sign-On : Authentification Unique} Global)}
 
 \begin{itemize}[label=\textbullet]
     \item \textbf{Composant distant :} Le serveur d'authentification centralisé d'Iveco au siège de Guyancourt.
-    \item \textbf{Flux de contrôle :} Lorsqu'un utilisateur accède au Dashboard local, l'application ne vérifie pas ses identifiants en local. Elle utilise une architecture d'identité fédérée basée sur des protocoles standards (SAML 2.0 ou OAuth 2.0 / OpenID Connect).
-    \item \textbf{Mécanisme :} L'application redirige l'utilisateur vers le portail SSO global du groupe (portail Welcome d'Iveco). Après authentification réussie au siège, le serveur SSO renvoie l'utilisateur vers notre serveur à Haute-Goulaine avec un jeton cryptographique (Token JWT). Le Dashboard valide ce jeton pour autoriser l'accès, garantissant la sécurité des comptes sans surcharger l'équipe locale.
+    \item \textbf{Flux de contrôle :} Lorsqu'un utilisateur accède au Dashboard local, l'application ne vérifie pas ses identifiants en local. Elle utilise une architecture d'identité fédérée basée sur des protocoles standards (SAML\footnote{Security Assertion Markup Language : Langage de Balisage pour la Sécurité des Assertions} 2.0 ou OAuth\footnote{Open Authorization : Protocole d'autorisation ouvert} 2.0 / OpenID Connect\footnote{OIDC : Protocole d'authentification basé sur OAuth}).
+    \item \textbf{Mécanisme :} L'application redirige l'utilisateur vers le portail SSO global du groupe (portail Welcome d'Iveco). Après authentification réussie au siège, le serveur SSO renvoie l'utilisateur vers notre serveur à Haute-Goulaine avec un jeton cryptographique (Token JWT\footnote{JSON Web Token : Jeton Web JSON}). Le Dashboard valide ce jeton pour autoriser l'accès, garantissant la sécurité des comptes sans surcharger l'équipe locale.
 \end{itemize}
 
-\paragraph{Bloc 4 : Le Système d'Information Historique (Progiciel Irium)}
+\paragraph*{Bloc 4 : Le Système d'Information Historique (Progiciel Irium)}
 
 \begin{itemize}[label=\textbullet]
     \item \textbf{Composant de production :} Le progiciel ERP Irium d'Iveco, qui gère l'activité transactionnelle des concessions (ventes, stocks de pièces). Sa base de données principale repose sur le système de gestion de bases de données (SGBD) propriétaire \textbf{IBM Informix}.
@@ -443,7 +446,7 @@ Docker résout cette problématique en isolant chaque brique applicative dans un
 
 Au sommet de cette architecture conteneurisée, le choix de \textbf{Traefik} comme Reverse Proxy et Load Balancer s'avère particulièrement pertinent par rapport à des solutions traditionnelles comme Nginx ou Apache. Traefik a été conçu nativement pour les environnements de conteneurs. Grâce à son mécanisme de découverte de services, il n'est pas nécessaire de modifier manuellement un fichier de configuration réseau à chaque fois qu'un nouveau conteneur Docker est déployé ou mis à jour par l'équipe.
 
-En analysant en continu les métadonnées (labels) définies dans les fichiers d'orchestration Docker, Traefik détecte instantanément l'apparition d'un nouveau conteneur applicatif, génère ou renouvelle le certificat SSL de sécurité, et configure dynamiquement la table de routage réseau. La page d'administration (Dashboard Traefik) offre à notre administrateur système une visibilité en temps réel sur la santé des flux HTTP entrants, simplifiant le diagnostic en cas de rupture de communication avec une concession.
+En analysant en continu les métadonnées (labels) définies dans les fichiers d'orchestration Docker, Traefik détecte instantanément l'apparition d'un nouveau conteneur applicatif, génère ou renouvelle le certificat SSL\footnote{Secure Sockets Layer : Protocole de sécurisation des échanges sur Internet, aujourd'hui remplacé par TLS} de sécurité, et configure dynamiquement la table de routage réseau. La page d'administration (Dashboard Traefik) offre à notre administrateur système une visibilité en temps réel sur la santé des flux HTTP entrants, simplifiant le diagnostic en cas de rupture de communication avec une concession.
 
 \subsubsection{La cohabitation technologique et la stratégie de Réplication d'Irium}
 
@@ -510,13 +513,13 @@ Le mécanisme de synchronisation, orchestré par des outils natifs d'IBM Informi
 
 \subsubsection{Le cloisonnement réseau et le modèle de Fédération d'Identité}
 
-Un autre choix d'infrastructure remarquable concerne la gestion de la sécurité et des accès utilisateurs. Pour éviter que les politiques de sécurité extrêmement restrictives de l'Active Directory (AD) global d'Iveco (géré depuis le siège à Guyancourt) ne paralysent l'activité quotidienne des développeurs à Haute-Goulaine — en bloquant par exemple l'installation de dépendances logicielles, l'usage de lignes de commande Linux sous WSL ou l'accès à certains ports réseaux spécifiques —, notre site dispose d'un \textbf{Active Directory local dédié (AD « DOP/IT »)}.
+Un autre choix d'infrastructure remarquable concerne la gestion de la sécurité et des accès utilisateurs. Pour éviter que les politiques de sécurité extrêmement restrictives de l'Active Directory\footnote{Service d'annuaire et d'authentification centralisé de Microsoft} (AD\footnote{Active Directory : Service d'annuaire de Microsoft}) global d'Iveco (géré depuis le siège à Guyancourt) ne paralysent l'activité quotidienne des développeurs à Haute-Goulaine — en bloquant par exemple l'installation de dépendances logicielles, l'usage de lignes de commande Linux sous WSL ou l'accès à certains ports réseaux spécifiques —, notre site dispose d'un \textbf{Active Directory local dédié (AD « DOP/IT\footnote{Information Technology : Technologies de l'Information} »)}.
 
 Ce cloisonnement offre une liberté d'action indispensable à notre équipe informatique pour administrer les machines locales, configurer les droits d'accès aux imprimantes réseau du site et gérer les partages de fichiers de développement.
 
 Cependant, ce détachement de l'AD du groupe ne doit pas compromettre la sécurité des données d'entreprise ni compliquer l'expérience des utilisateurs finaux en concession. Pour résoudre cette équation, notre architecture sépare strictement l'infrastructure réseau locale de l'identité applicative en s'appuyant sur un modèle de \textbf{Fédération d'Identité}.
 
-Les applications développées à Haute-Goulaine intègrent des protocoles standardisés du marché, tels que \textbf{SAML 2.0} ou \textbf{OAuth 2.0 / OpenID Connect (OIDC)}. Lorsqu'un collaborateur en concession tente de se connecter au Dashboard, le serveur local de Haute-Goulaine n'interroge pas de base d'utilisateurs locale. Il redirige le navigateur de l'utilisateur vers le fournisseur d'identité (IdP) central d'Iveco (le serveur SSO global basé au siège).
+Les applications développées à Haute-Goulaine intègrent des protocoles standardisés du marché, tels que \textbf{SAML 2.0} ou \textbf{OAuth 2.0 / OpenID Connect (OIDC)}. Lorsqu'un collaborateur en concession tente de se connecter au Dashboard, le serveur local de Haute-Goulaine n'interroge pas de base d'utilisateurs locale. Il redirige le navigateur de l'utilisateur vers le fournisseur d'identité (IdP\footnote{Identity Provider : Fournisseur d'Identité}) central d'Iveco (le serveur SSO global basé au siège).
 
 L'utilisateur saisit ses identifiants d'entreprise sur cette interface unique et sécurisée, contrôlée par le groupe. Une fois l'identité validée par le siège, le fournisseur d'identité génère un jeton cryptographique signé (Token JWT ou assertion SAML) et redirige l'utilisateur vers notre Dashboard local en lui transmettant ce token. Notre application valide la signature de ce jeton à l'aide d'une clé publique d'entreprise et autorise l'accès à la session.
 
@@ -528,7 +531,7 @@ Un rapport de mission d'ingénieur ne saurait se limiter à une description fact
 
 \subsubsection{Analyse du SPOF (Single Point of Failure) lié à l'hébergement On-Premise}
 
-Le choix de maintenir une infrastructure 100 \% physique et locale (On-Premise) à Haute-Goulaine offre une réactivité et une liberté de déploiement indispensables à notre équipe de développement. Cependant, d'un point de vue de la haute disponibilité et de la sécurité des systèmes d'information, cette centralisation locale introduit un \textbf{SPOF (Single Point of Failure)} ou point de défaillance unique flagrant.
+Le choix de maintenir une infrastructure 100 \% physique et locale (On-Premise) à Haute-Goulaine offre une réactivité et une liberté de déploiement indispensables à notre équipe de développement. Cependant, d'un point de vue de la haute disponibilité et de la sécurité des systèmes d'information, cette centralisation locale introduit un \textbf{SPOF\footnote{Single Point of Failure : Point de Défaillance Unique} (Single Point of Failure)} ou point de défaillance unique flagrant.
 
 Puisque l'ensemble de nos conteneurs applicatifs (Dashboard, GLPI) et nos bases de données relationnelles (MySQL, réplica IBM Informix) s'exécutent sur une seule et unique machine hôte physique au sein de nos locaux, la moindre panne matérielle ou perturbation environnementale sur le site a des répercussions immédiates et globales.
 
@@ -540,7 +543,7 @@ Plusieurs scénarios critiques ont été identifiés :
     \item \textbf{Panne matérielle du serveur hôte :} Un défaut sur la carte mère ou une corruption critique du disque système de l'unique serveur Linux mettrait hors ligne l'intégralité des conteneurs Docker simultanément.
 \end{itemize}
 
-L'hébergement On-Premise implique donc que notre équipe de cinq personnes porte la responsabilité exclusive et totale du maintien en condition opérationnelle, de la maintenance matérielle et de la supervision de l'infrastructure, une charge de travail qui serait déléguée à un tiers dans le cas d'une architecture Cloud (IaaS/PaaS).
+L'hébergement On-Premise implique donc que notre équipe de cinq personnes porte la responsabilité exclusive et totale du maintien en condition opérationnelle, de la maintenance matérielle et de la supervision de l'infrastructure, une charge de travail qui serait déléguée à un tiers dans le cas d'une architecture Cloud (IaaS\footnote{Infrastructure as a Service : Infrastructure en tant que Service}/PaaS\footnote{Platform as a Service : Plateforme en tant que Service}).
 
 \subsubsection{Stratégie d'atténuation : Le Plan de Reprise d'Activité (PRA) déporté}
 
@@ -554,7 +557,7 @@ La stratégie de sécurisation s'organise de manière automatisée à l'échelle
     \item \textbf{Sauvegarde du Code Source :} Parallèlement, l'utilisation de GitLab pour le versionnage garantit que l'intégralité du code source de nos applications est synchronisée à chaque \textit{push} sur des dépôts distants et partagés au niveau du groupe.
 \end{enumerate}
 
-\textbf{Évaluation d'ingénieur du PRA :} En cas de destruction totale du site de Haute-Goulaine, les données et le code source sont préservés à distance. La limite de ce PRA réside dans son délai de mise en œuvre (le RTO - \textit{Recovery Time Objective}). La reconstruction de l'infrastructure nécessiterait l'achat d'un nouveau serveur physique, son installation, sa configuration (OS, Docker, Traefik) et la restauration des bases de données à partir des sauvegardes de la veille (induisant une perte maximale de données d'une journée, soit le RPO - \textit{Recovery Point Objective}). Ce compromis est un risque accepté par le management, validant le ratio coût financier / criticité métier.
+\textbf{Évaluation d'ingénieur du PRA :} En cas de destruction totale du site de Haute-Goulaine, les données et le code source sont préservés à distance. La limite de ce PRA réside dans son délai de mise en œuvre (le RTO\footnote{Recovery Time Objective : Objectif de Temps de Reprise} - \textit{Recovery Time Objective}). La reconstruction de l'infrastructure nécessiterait l'achat d'un nouveau serveur physique, son installation, sa configuration (OS, Docker, Traefik) et la restauration des bases de données à partir des sauvegardes de la veille (induisant une perte maximale de données d'une journée, soit le RPO\footnote{Recovery Point Objective : Objectif de Point de Reprise} - \textit{Recovery Point Objective}). Ce compromis est un risque accepté par le management, validant le ratio coût financier / criticité métier.
 
 \subsubsection{Gestion de la dette technique : Cohabitation logicielle et interfaçage PHP / PDO}
 
@@ -562,14 +565,14 @@ Sur le plan logiciel, la dette technique de notre système d'information se mat�
 
 Faire communiquer ces deux mondes hétérogènes génère une complexité technique évidente au niveau du code source de nos applications, principalement pour le Dashboard qui doit consolider les données des deux environnements.
 
-Pour manager cette complexité, notre équipe s'appuie sur la flexibilité du langage PHP (justifiant l'utilisation de l'IDE PhpStorm) combinée à la robustesse de frameworks d'entreprise (comme Symfony ou Laravel). L'abstraction de la connexion aux bases de données est confiée à l'extension native \textbf{PDO (PHP Data Objects)}.
+Pour manager cette complexité, notre équipe s'appuie sur la flexibilité du langage PHP (justifiant l'utilisation de l'IDE PhpStorm) combinée à la robustesse de frameworks d'entreprise (comme Symfony ou Laravel). L'abstraction de la connexion aux bases de données est confiée à l'extension native \textbf{PDO\footnote{PHP Data Objects : Objets de Données PHP} (PHP Data Objects)}.
 
 Cependant, l'écriture des connecteurs nécessite l'implémentation de drivers spécifiques et distincts : \texttt{PDO\_MYSQL} pour nos bases locales et \texttt{PDO\_INFORMIX} (fourni par IBM) pour interroger la base réplica d'Irium.
 
 Cette architecture logicielle engendre des coûts de développement et une dette technique mesurable :
 
 \begin{itemize}[label=\textbullet]
-    \item \textbf{Incompatibilités de types de données :} IBM Informix et MySQL possèdent des manières différentes de typer les dates, les grands objets textuels (BLOB/CLOB) ou les encodages de caractères (UTF-8 vs encodages propriétaires). Le code PHP de nos applications doit systématiquement intégrer une couche de mapping et de nettoyage des données pour uniformiser les résultats avant de les afficher sur le Dashboard.
+    \item \textbf{Incompatibilités de types de données :} IBM Informix et MySQL possèdent des manières différentes de typer les dates, les grands objets textuels (BLOB\footnote{Binary Large Object : Grand Objet Binaire}/CLOB\footnote{Character Large Object : Grand Objet Caractère}) ou les encodages de caractères (UTF-8 vs encodages propriétaires). Le code PHP de nos applications doit systématiquement intégrer une couche de mapping et de nettoyage des données pour uniformiser les résultats avant de les afficher sur le Dashboard.
     \item \textbf{Complexité de maintenance :} Les développeurs (et en particulier les alternants) doivent monter en compétences sur la syntaxe SQL spécifique d'Informix, qui diffère par endroits du SQL standard de MySQL (gestion des jointures, fonctions de pagination).
     \item \textbf{Impact modéré sur les performances :} L'exécution de requêtes via des drivers hétérogènes induit une légère surcharge de calcul pour le serveur PHP, qui doit ouvrir des connexions simultanées sur deux SGBD différents.
 \end{itemize}
@@ -577,7 +580,149 @@ Cette architecture logicielle engendre des coûts de développement et une dette
 Heureusement, l'impact sur l'expérience utilisateur du Dashboard reste faible à modéré. Cette performance est directement liée à la décision architecturale — analysée précédemment — d'interroger exclusivement une \textbf{base réplica IBM Informix}. Les requêtes d'agrégation lourdes s'exécutent sur un miroir dédié à la lecture, évitant tout ralentissement de la production et masquant la complexité technique de l'interfaçage derrière une stratégie de persistance efficace.
 
 \newpage
+% GLOSSAIRE
+\newpage
+\section*{Glossaire}
+\addcontentsline{toc}{section}{Glossaire}
+
+Ce glossaire présente les termes techniques, sigles et anglicismes utilisés dans ce rapport, avec leur traduction et définition.
+
+\begin{longtable}{|p{3.5cm}|p{11cm}|}
+\hline
+\textbf{Terme} & \textbf{Définition} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Terme} & \textbf{Définition} \\
+\hline
+\endhead
+\hline
+\endfoot
+AD & Active Directory : Service d'annuaire et d'authentification centralisé de Microsoft \\
+\hline
+API & Application Programming Interface : Interface de Programmation Applicative \\
+\hline
+BLOB & Binary Large Object : Grand Objet Binaire \\
+\hline
+BPMN & Business Process Model and Notation : Modélisation et Notation des Processus Métier \\
+\hline
+CICD & Continuous Integration / Continuous Deployment : Intégration Continue / Déploiement Continu \\
+\hline
+CLOB & Character Large Object : Grand Objet Caractère \\
+\hline
+Dashboard & Tableau de bord informatique : interface graphique présentant des indicateurs et données clés \\
+\hline
+DevOps & Contraction de Development et Operations : approche culturelle et technique visant à intégrer le développement logiciel et l'exploitation informatique \\
+\hline
+ERP & Enterprise Resource Planning : Planification des Ressources de l'Entreprise \\
+\hline
+Git & Système de gestion de versions décentralisé \\
+\hline
+HTTP & HyperText Transfer Protocol : Protocole de Transfert HyperText \\
+\hline
+IaaS & Infrastructure as a Service : Infrastructure en tant que Service \\
+\hline
+IdP & Identity Provider : Fournisseur d'Identité \\
+\hline
+IDE & Integrated Development Environment : Environnement de Développement Intégré \\
+\hline
+IT & Information Technology : Technologies de l'Information \\
+\hline
+JSON & JavaScript Object Notation : Notation d'Objets JavaScript \\
+\hline
+JWT & JSON Web Token : Jeton Web JSON \\
+\hline
+Kanban & Méthode de gestion de flux de travail visuelle par cartes \\
+\hline
+Merge Request & Demande de fusion : processus de revue de code avant intégration \\
+\hline
+OAuth & Open Authorization : Protocole d'autorisation ouvert \\
+\hline
+OIDC & OpenID Connect : Protocole d'authentification basé sur OAuth \\
+\hline
+On-Premise & Infrastructure hébergée localement dans les locaux de l'entreprise \\
+\hline
+OS & Operating System : Système d'Exploitation \\
+\hline
+PaaS & Platform as a Service : Plateforme en tant que Service \\
+\hline
+PDO & PHP Data Objects : Objets de Données PHP \\
+\hline
+RAID & Redundant Array of Independent Disks : Matrice redondante de disques indépendants \\
+\hline
+REST & Representational State Transfer : Style d'architecture logicielle pour systèmes hypermédia \\
+\hline
+Reverse Proxy & Serveur intermédiaire qui redirige les requêtes clients vers les serveurs appropriés \\
+\hline
+RPO & Recovery Point Objective : Objectif de Point de Reprise \\
+\hline
+RTO & Recovery Time Objective : Objectif de Temps de Reprise \\
+\hline
+SAML & Security Assertion Markup Language : Langage de Balisage pour la Sécurité des Assertions \\
+\hline
+SGBD & Système de Gestion de Base de Données \\
+\hline
+SPOF & Single Point of Failure : Point de Défaillance Unique \\
+\hline
+SSL & Secure Sockets Layer : Protocole de sécurisation des échanges sur Internet, aujourd'hui remplacé par TLS \\
+\hline
+SSO & Single Sign-On : Authentification Unique \\
+\hline
+VPN & Virtual Private Network : Réseau Privé Virtuel \\
+\hline
+Webhook & Mécanisme permettant à une application de notifier automatiquement une autre application via HTTP \\
+\hline
+WSL & Windows Subsystem for Linux : Sous-système Windows pour Linux \\
+\hline
+\end{longtable}
+
+% SOURCES ET RÉFÉRENCES
+\newpage
+\section*{Sources et références}
+\addcontentsline{toc}{section}{Sources et références}
+
+\subsection*{Documentation technique interne Iveco}
+
+\begin{itemize}[label=\textbullet]
+    \item Architecture réseau et documentation infrastructure du site de Haute-Goulaine
+    \item Spécifications techniques des interfaces GLPI et API REST
+    \item Documentation Docker et Traefik (configurations internes)
+    \item Procédures de sauvegarde et Plan de Reprise d'Activité (PRA)
+\end{itemize}
+
+\subsection*{Outils et plateformes utilisés}
+
+\begin{itemize}[label=\textbullet]
+    \item JetBrains PhpStorm – \url{https://www.jetbrains.com/phpstorm/}
+    \item GitLab – \url{https://about.gitlab.com/}
+    \item Trello – \url{https://trello.com/}
+    \item DBeaver – \url{https://dbeaver.io/}
+    \item GLPI – \url{https://glpi-project.org/}
+    \item Traefik – \url{https://traefik.io/}
+    \item Docker – \url{https://www.docker.com/}
+\end{itemize}
+
+\subsection*{Protocoles et standards}
+
+\begin{itemize}[label=\textbullet]
+    \item SAML 2.0 – \url{https://saml.xml.org/saml-specifications}
+    \item OAuth 2.0 / OpenID Connect – \url{https://openid.net/connect/}
+    \item BPMN 2.0 – \url{https://www.omg.org/spec/BPMN/}
+    \item IBM Informix Documentation – \url{https://www.ibm.com/informix}
+\end{itemize}
+
+\subsection*{Intelligence artificielle utilisée}
+
+Les assistants IA suivants ont été utilisés comme outils d'aide à la rédaction, à la structuration du document et à la formalisation des concepts techniques :
+\begin{itemize}[label=\textbullet]
+    \item Claude (Anthropic) – Aide à la structuration du rapport et reformulation
+    \item GPT-4 (OpenAI) – Assistance méthodologique et relecture technique
+\end{itemize}
+
+\textit{Note : Ces outils ont été utilisés comme supports d'aide à la rédaction. Le contenu technique, les analyses et les conclusions présentées dans ce rapport sont le fruit de l'expérience personnelle de l'apprenti en entreprise et de sa compréhension du système d'information étudié.}
+
 % CONCLUSION
+\newpage
 \section{Conclusion}
 
 Cette mission de huit semaines, positionnée au cœur de ma première année de formation d'ingénieur, s'est révélée particulièrement formatrice, tant sur le plan technique que sur le plan de la posture professionnelle. En me confrontant à l'analyse de l'infrastructure matérielle, logicielle et à la modélisation des flux du site d'Iveco à Haute-Goulaine, j'ai pu lier mes compétences théoriques en développement informatique à une vision globale et systémique d'un système d'information d'entreprise.

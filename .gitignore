@@ -43,3 +43,11 @@ build/
 
 #Script
 *.sh
+
+#Fichier LaTeX
+*.log
+*.acn
+*.glg
+*.gls
+*.glo
+*.ist
