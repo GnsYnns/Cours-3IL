@@ -1,0 +1,398 @@
+% ============================================================
+%  Diaporama Mission 3 — Yannis GONOS — 3iL Ingénieurs 2025-2026
+%  Étude du SI d'Iveco France : Infrastructure & Flux
+%
+%  DURÉE CIBLE : 10 minutes
+%  Rythme : ~1 min par diapo de contenu
+%
+%  ── TEXTE DE PRÉSENTATION ────────────────────────────────────
+%  Chaque diapositive est accompagnée de son texte oral
+%  dans les commentaires (lignes débutant par %%%).
+% ============================================================
+\documentclass[aspectratio=169, 11pt]{beamer}
+
+% ---------- Thème & couleurs ----------
+\usetheme{Madrid}
+\usecolortheme{default}
+\definecolor{ivecoBlue}{RGB}{0, 56, 117}
+\definecolor{ivecoRed}{RGB}{200, 30, 30}
+\definecolor{lightGray}{RGB}{245, 245, 245}
+
+\setbeamercolor{palette primary}{bg=ivecoBlue, fg=white}
+\setbeamercolor{palette secondary}{bg=ivecoBlue!80, fg=white}
+\setbeamercolor{palette tertiary}{bg=ivecoBlue!60, fg=white}
+\setbeamercolor{palette quaternary}{bg=ivecoBlue, fg=white}
+\setbeamercolor{structure}{fg=ivecoBlue}
+\setbeamercolor{section in toc}{fg=ivecoBlue}
+\setbeamercolor{alerted text}{fg=ivecoRed}
+\setbeamercolor{block title}{bg=ivecoBlue, fg=white}
+\setbeamercolor{block body}{bg=lightGray}
+\setbeamercolor{block title alerted}{bg=ivecoRed, fg=white}
+\setbeamercolor{block body alerted}{bg=ivecoRed!10}
+\setbeamercolor{block title example}{bg=teal, fg=white}
+\setbeamercolor{block body example}{bg=teal!10}
+
+% ---------- Encodage & langue ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+
+% ---------- Packages utilitaires ----------
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds}
+\usepackage{fontawesome5}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{array}
+\usepackage{amsmath}
+
+% ---------- Navigation & numérotation ----------
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.33\paperwidth,ht=2.25ex,dp=1ex,center]{palette primary}%
+      \usebeamerfont{author in head/foot}\insertshortauthor
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.34\paperwidth,ht=2.25ex,dp=1ex,center]{palette secondary}%
+      \usebeamerfont{title in head/foot}\insertshorttitle
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.33\paperwidth,ht=2.25ex,dp=1ex,right]{palette tertiary}%
+      \usebeamerfont{date in head/foot}\insertframenumber{}/\inserttotalframenumber\hspace*{2ex}
+    \end{beamercolorbox}}%
+}
+
+% ---------- Métadonnées ----------
+\title[Mission 3 — Iveco France]{\textbf{Étude du Système d'Information}\\[0.3em]
+  \large Infrastructure, Environnement Logiciel \& Flux}
+\subtitle{Mission 3 — Semestre 2}
+\author[Yannis GONOS]{Yannis \textsc{Gonos}\\[0.3em]
+  \small Encadrant pédagogique : Hervé \textsc{Boisgontier}\\
+  \small Encadrant entreprise : Loris \textsc{Hervieux}}
+\institute[3iL Ingénieurs]{3iL Ingénieurs — Alternance Iveco France}
+\date{Année universitaire 2025--2026}
+
+% ============================================================
+\begin{document}
+% ============================================================
+
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+\begin{frame}{Sommaire}
+  \tableofcontents
+\end{frame}
+
+% ============================================================
+\section{Contexte}
+% ============================================================
+
+\begin{frame}{Contexte — Iveco France, site de Haute-Goulaine}
+  \begin{columns}[T]
+    \column{0.50\textwidth}
+      \begin{block}{\faBuilding\enspace Le site de Haute-Goulaine}
+        \begin{itemize}
+          \item Centre d'ingénierie logicielle \textbf{autonome}
+          \item Outils métiers pour les \textbf{100+ concessions} Iveco France
+          \item Indépendant de la DSI centrale (Guyancourt)
+        \end{itemize}
+      \end{block}
+      \vspace{0.5em}
+      \begin{block}{\faUsers\enspace Équipe — 5 personnes}
+        \begin{itemize}
+          \item Responsable de site / Admin Sys
+          \item Lead Developer (tuteur)
+          \item 2 développeurs + \textbf{moi} (apprenti PHP)
+        \end{itemize}
+      \end{block}
+    \column{0.46\textwidth}
+      \begin{alertblock}{\faClipboardList\enspace Mission 3 — 3 axes}
+        \vspace{0.3em}
+        \begin{enumerate}
+          \item \faProjectDiagram\enspace \textbf{Flux d'information}\\
+                {\small Modélisation BPMN 2.0}
+          \vspace{0.3em}
+          \item \faServer\enspace \textbf{Architecture matérielle}\\
+                {\small Infrastructure On-Premise}
+          \vspace{0.3em}
+          \item \faCogs\enspace \textbf{Environnement logiciel}\\
+                {\small Docker, ERP, SSO}
+        \end{enumerate}
+        \vspace{0.1em}
+      \end{alertblock}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+\section{Flux d'information — BPMN}
+% ============================================================
+
+\begin{frame}{Flux de gestion des incidents — Problématique}
+  \begin{columns}[T]
+    \column{0.44\textwidth}
+      \begin{alertblock}{\faBug\enspace Avant}
+        \begin{itemize}
+          \item E-mails / appels \textbf{non tracés}
+          \item Contexte technique \textbf{perdu}
+          \item Ticket non exploitable
+        \end{itemize}
+      \end{alertblock}
+      \vspace{0.6em}
+      \begin{exampleblock}{\faCheckCircle\enspace Après}
+        \textbf{Dashboard} $\xrightarrow{\text{API REST}}$ \textbf{GLPI}\\[4pt]
+        \textbf{GitLab} $\leftrightarrow$ \textbf{Trello} (Webhook)
+      \end{exampleblock}
+    \column{0.52\textwidth}
+      \begin{block}{\faProjectDiagram\enspace BPMN 2.0 — 4 Lanes}
+        \vspace{0.4em}
+        \begin{tabular}{cl}
+          \textcolor{ivecoBlue}{\faArrowRight} & \textbf{Utilisateur} (concession) \\[6pt]
+          \textcolor{ivecoBlue}{\faArrowRight} & \textbf{Plateforme} (Dashboard / GLPI) \\[6pt]
+          \textcolor{ivecoBlue}{\faArrowRight} & \textbf{Management} \\[6pt]
+          \textcolor{ivecoBlue}{\faArrowRight} & \textbf{Développeur} \\
+        \end{tabular}
+        \vspace{0.3em}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Diagramme BPMN — Processus complet}
+  \vspace{0.2em}
+  \begin{center}
+  \begin{tikzpicture}[
+    every node/.style={font=\scriptsize},
+    lane/.style={draw=ivecoBlue!40, fill=ivecoBlue!8, rounded corners=2pt,
+                 minimum width=1.7cm, minimum height=0.85cm, align=center,
+                 font=\scriptsize\bfseries},
+    act/.style={draw=ivecoBlue, fill=white, rounded corners=3pt,
+                minimum width=1.55cm, minimum height=0.78cm, align=center},
+    gw/.style={draw=ivecoRed, fill=ivecoRed!10, diamond,
+               minimum width=0.95cm, minimum height=0.78cm, inner sep=0pt,
+               align=center, font=\tiny},
+    ev/.style={draw=ivecoBlue, circle, fill=ivecoBlue!20,
+               minimum size=0.42cm, inner sep=0pt},
+    evend/.style={draw=ivecoBlue!80, line width=1pt, circle, fill=ivecoBlue,
+                  minimum size=0.42cm, inner sep=0pt},
+    arr/.style={-Stealth, ivecoBlue, thick},
+    darr/.style={-Stealth, ivecoRed!70, dashed, thick}
+  ]
+    % --- lane bands (background) ---
+    \foreach \y/\name in {3.6/Utilisateur, 2.4/Plateforme, 1.2/Management, 0/Développeur} {
+      \node[lane] at (0, \y) {\name};
+    }
+
+    % --- Utilisateur ---
+    \node[ev]  (S)  at (1.6, 3.6) {};
+    \node[act] (A1) at (3.2, 3.6) {Clic\\\textit{Assistance}};
+    % --- Plateforme ---
+    \node[act] (A2) at (3.2, 2.4) {Capture\\contexte};
+    \node[act] (A3) at (5.0, 2.4) {API POST\\GLPI};
+    \node[act] (A4) at (6.8, 2.4) {Ticket\\créé};
+    % --- Management ---
+    \node[act] (A5) at (6.8, 1.2) {Qualif.};
+    \node[gw]  (GW) at (8.5, 1.2) {Dév\,?};
+    \node[act] (An) at (10.3, 1.2) {Clôture\\\scriptsize(Non)};
+    \node[act] (Ay) at (8.5, 0)   {Trello\\\scriptsize(Oui)};
+    % --- Développeur ---
+    \node[act]  (B1) at (10.3, 0) {Correctif};
+    \node[act]  (B2) at (12.1, 0) {Git Push\\CI/CD};
+    \node[evend](F)  at (13.5, 0) {};
+
+    % --- flux séquentiels ---
+    \draw[arr] (S)  -- (A1);
+    \draw[arr] (A1) -- (A2);
+    \draw[arr] (A2) -- (A3);
+    \draw[arr] (A3) -- (A4);
+    \draw[arr] (A4) -- (A5);
+    \draw[arr] (A5) -- (GW);
+    \draw[arr] (GW) -- node[above,font=\tiny]{non} (An);
+    \draw[arr] (GW) -- node[right,font=\tiny]{oui} (Ay);
+    \draw[arr] (Ay) -- (B1);
+    \draw[arr] (B1) -- (B2);
+    \draw[arr] (B2) -- (F);
+    % --- webhook retour (boucle profonde sous la ligne) ---
+    \draw[darr] (B2.south) to[out=-90,in=-90,looseness=0.8]
+      node[below,font=\tiny,text=ivecoRed,pos=0.5]{Webhook CI/CD} (Ay.south);
+  \end{tikzpicture}
+  \end{center}
+  \vspace{0.3em}
+  \begin{columns}
+    \column{0.5\textwidth}
+      \small\textcolor{ivecoBlue}{\faLock}\enspace
+      GLPI\,$\to$\,Trello : \textbf{manuel} (filtre qualité)
+    \column{0.5\textwidth}
+      \small\textcolor{ivecoRed}{\faBolt}\enspace
+      GitLab\,$\to$\,Trello : \textbf{automatisé} (Webhook)
+  \end{columns}
+\end{frame}
+
+% ============================================================
+\section{Architecture matérielle \& logicielle}
+% ============================================================
+
+\begin{frame}{Architecture technique — Vue d'ensemble}
+  \begin{center}
+  \begin{tikzpicture}[
+    every node/.style={font=\small},
+    bloc/.style={draw=ivecoBlue, line width=0.8pt, rounded corners=5pt,
+                 fill=ivecoBlue!8, minimum width=2.7cm, minimum height=2.3cm,
+                 align=center, text width=2.55cm},
+    arr/.style={-Stealth, ivecoBlue!80, very thick},
+    lbl/.style={font=\scriptsize\itshape, text=ivecoBlue, fill=white,
+                inner sep=1pt}
+  ]
+    \node[bloc] (b1) at (0,0) {
+      \textbf{\faGlobe\ Réseau}\\[6pt]
+      \faLaptop\ Concession\\
+      \faFire\ Firewall\\
+      \faLock\ VPN
+    };
+    \node[bloc] (b2) at (4.0,0) {
+      \textbf{\faServer\ Serveur}\\[6pt]
+      Linux On-Premise\\
+      \faDocker\ Docker\\
+      \faRoute\ Traefik
+    };
+    \node[bloc] (b3) at (8.0,0) {
+      \textbf{\faCubes\ Conteneurs}\\[6pt]
+      Dashboard Iveco\\
+      GLPI · GitLab\\
+      MySQL · Irium
+    };
+    \node[bloc] (b4) at (12.0,0) {
+      \textbf{\faUserShield\ Identité}\\[6pt]
+      SSO Azure AD\\
+      SAML 2.0\\
+      OAuth / OIDC
+    };
+    \draw[arr] (b1) -- node[lbl,above=2pt]{HTTPS+VPN} (b2);
+    \draw[arr] (b2) -- node[lbl,above=2pt]{Routing} (b3);
+    \draw[arr] (b3) -- node[lbl,above=2pt]{Auth} (b4);
+    \draw[arr, dashed, bend left=30] (b4.south) to
+      node[lbl,below=2pt]{Token JWT} (b3.south);
+  \end{tikzpicture}
+  \end{center}
+  \vspace{0.6em}
+  \begin{columns}
+    \column{0.5\textwidth}
+      \begin{exampleblock}{\faDocker\enspace Docker}
+        Conteneurs \textbf{isolés} — déploiement sans coupure de service
+      \end{exampleblock}
+    \column{0.5\textwidth}
+      \begin{exampleblock}{\faRoute\enspace Traefik}
+        Reverse proxy — TLS automatique, routage déclaratif
+      \end{exampleblock}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Environnement logiciel — Dette technique}
+  \begin{columns}[T]
+    \column{0.50\textwidth}
+      \begin{block}{\faCogs\enspace Deux mondes hétérogènes}
+        \vspace{0.3em}
+        \begin{tabular}{ll}
+          \textcolor{teal}{\faCheckCircle} & Stack moderne : Docker, PHP, MySQL \\[5pt]
+          \textcolor{ivecoRed}{\faTimes} & ERP historique : Irium (IBM Informix) \\
+        \end{tabular}
+        \vspace{0.5em}
+
+        \textbf{Solution :} PHP PDO
+        \begin{itemize}
+          \item \texttt{PDO\_MYSQL} $\to$ bases locales
+          \item \texttt{PDO\_INFORMIX} $\to$ réplica Irium
+        \end{itemize}
+      \end{block}
+    \column{0.46\textwidth}
+      \begin{alertblock}{\faExclamationTriangle\enspace Impacts}
+        \begin{itemize}
+          \item Types incompatibles\\{\small (dates, encodages UTF-8 vs IBM)}
+          \item Couche de \textbf{mapping} systématique
+          \item Évolution d'Irium \textbf{peut casser} nos connecteurs
+        \end{itemize}
+      \end{alertblock}
+      \vspace{0.4em}
+      \begin{exampleblock}{\faDatabase\enspace Réplication Irium}
+        Base répliquée \textbf{localement}\\
+        $\Rightarrow$ latence réduite, production protégée
+      \end{exampleblock}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+\section{Recul critique}
+% ============================================================
+
+\begin{frame}{Analyse critique — SPOF \& Plan de Reprise d'Activité}
+  \begin{columns}[T]
+    \column{0.46\textwidth}
+      \begin{alertblock}{\faExclamationTriangle\enspace SPOF — 1 seul serveur}
+        \begin{itemize}
+          \item Sinistre $\Rightarrow$ \textbf{perte totale}
+          \item Panne $\Rightarrow$ \textbf{100+ concessions coupées}
+        \end{itemize}
+        \vspace{0.4em}
+        \begin{tabular}{@{}lcc@{}}
+          \toprule
+          \textbf{Stratégie} & \textbf{RTO} & \textbf{Coût} \\
+          \midrule
+          PCA actif-actif & $\approx 0$ & \textcolor{ivecoRed}{$\uparrow\uparrow$} \\
+          Cloud IaaS & min. & \textcolor{orange}{$\uparrow$} \\
+          \textbf{PRA déporté} & \textbf{jours} & \textcolor{teal}{$\downarrow$} \\
+          \bottomrule
+        \end{tabular}
+      \end{alertblock}
+    \column{0.50\textwidth}
+      \begin{block}{\faUmbrellaBeach\enspace PRA — 3 mécanismes auto}
+        \begin{enumerate}
+          \item \faHdd\enspace \textbf{Backups nocturnes} (cron)\\
+                {\small snapshots Docker + dumps MySQL}
+          \vspace{0.3em}
+          \item \faNetworkWired\enspace \textbf{VPN} vers siège Guyancourt\\
+                {\small archives chiffrées}
+          \vspace{0.3em}
+          \item \faCodeBranch\enspace \textbf{GitLab} distants du groupe\\
+                {\small code sauvegardé à chaque commit}
+        \end{enumerate}
+      \end{block}
+      \vspace{0.3em}
+      \begin{exampleblock}{\faBalanceScale\enspace Compromis accepté}
+        RPO $\leq$ 24h · RTO = quelques jours\\
+        \textbf{Ratio coût / criticité validé}
+      \end{exampleblock}
+    \end{columns}
+\end{frame}
+
+% ============================================================
+\section{Conclusion}
+% ============================================================
+
+\begin{frame}{Conclusion}
+  \begin{columns}[T]
+    \column{0.52\textwidth}
+      \begin{block}{\faTrophy\enspace Ce que j'en retire}
+        \begin{itemize}
+          \item \textbf{BPMN} — formaliser les responsabilités est essentiel
+          \item \textbf{On-Premise} — autonomie forte, mais SPOF réel
+          \item \textbf{Dette technique} — Informix impose un coût permanent
+          \item Vision \textbf{systémique} du SI, au-delà du code
+        \end{itemize}
+      \end{block}
+    \column{0.44\textwidth}
+      \begin{exampleblock}{\faRoad\enspace Perspective}
+        Architecture \textbf{hybride}\\
+        Maîtrise locale \textbf{+} redondance déportée\\[6pt]
+        $\Rightarrow$ Éliminer le SPOF sans perdre l'autonomie
+      \end{exampleblock}
+  \end{columns}
+  \vspace{1.2em}
+  \begin{center}
+    \Large\textcolor{ivecoBlue}{\textbf{Merci — Questions ?}}
+  \end{center}
+\end{frame}
+
+\end{document}
