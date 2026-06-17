@@ -1,0 +1,270 @@
+\documentclass[aspectratio=169]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{fontawesome5}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc}
+
+\usetheme{Madrid}
+\usecolortheme{whale}
+\setbeamertemplate{navigation symbols}{}
+
+\definecolor{riotred}{RGB}{200, 50, 50}
+\definecolor{riotgold}{RGB}{200, 170, 90}
+\definecolor{darkbg}{RGB}{20, 25, 35}
+\setbeamercolor{title}{fg=riotgold}
+\setbeamercolor{frametitle}{fg=riotgold,bg=darkbg}
+\setbeamercolor{structure}{fg=riotred}
+
+\title[LoL Engineering]{\textbf{League of Legends:}\\A Masterclass in Software Engineering}
+\subtitle{Legacy Code \textbullet{} Zero Trust \textbullet{} Ultra-Low Latency}
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+% === INTRODUCTION ===
+\begin{frame}{What is League of Legends?}
+\begin{center}
+\begin{tikzpicture}[
+    box/.style={draw, rounded corners, minimum width=2.5cm, minimum height=0.9cm, fill=darkbg, text=white, font=\small},
+    number/.style={circle, draw=riotgold, fill=riotgold, text=darkbg, font=\bfseries, minimum size=0.7cm}
+]
+% Centrer le schéma : positions relatives au centre (0,0)
+\node[number] (n1) at (-4.5,0) {5};
+\node[box] (t1) at (-2.5,0) {Team A};
+\node[draw, dashed, rounded corners, minimum width=1.2cm, minimum height=0.5cm, fill=riotred!20] (vs) at (0,0) {\textbf{VS}};
+\node[number] (n2) at (4.5,0) {5};
+\node[box] (t2) at (2.5,0) {Team B};
+
+\draw[-{Stealth}] (t1) -- (vs);
+\draw[-{Stealth}] (vs) -- (t2);
+
+\node at (0,-1.2) {\large\textbf{Multiplayer Online Battle Arena (MOBA)}};
+\node at (0,-2) {\faBullseye\ Objective: Destroy the enemy base};
+\end{tikzpicture}
+\end{center}
+\vspace{0.3cm}
+\begin{columns}
+\begin{column}{0.5\textwidth}
+\centering
+\faUsers\ \textbf{100M+}\\Monthly Active Players
+\end{column}
+\begin{column}{0.5\textwidth}
+\centering
+\faClock\ \textbf{2009}\\Launch Year
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The 3 Engineering Challenges}
+\begin{center}
+\begin{tikzpicture}[
+    challenge/.style={draw, rounded corners, minimum width=4cm, minimum height=2.5cm, fill=darkbg, text=white, align=center},
+    icon/.style={font=\Huge, color=riotgold}
+]
+\node[challenge] (c1) at (0,0) {\color{riotgold}\Huge\faCode\\[0.3cm]\textbf{Legacy Code}\\Managing 15+ years\\of technical debt};
+\node[challenge] (c2) at (5.5,0) {\color{riotgold}\Huge\faShieldAlt\\[0.3cm]\textbf{Zero Trust}\\Guaranteed security\\in a hostile environment};
+\node[challenge] (c3) at (11,0) {\color{riotgold}\Huge\faBolt\\[0.3cm]\textbf{Low Latency}\\Sub-20ms response\\for competitive play};
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+% === DUAL ARCHITECTURE ===
+\begin{frame}{Dual Architecture}
+\begin{center}
+\begin{tikzpicture}[
+    lcu/.style={draw, fill=blue!20, rounded corners, minimum width=4.5cm, minimum height=2.5cm},
+    engine/.style={draw, fill=red!20, rounded corners, minimum width=4.5cm, minimum height=2.5cm},
+    label/.style={font=\normalsize\bfseries}
+]
+\node[lcu] (lcu) at (-2.5,0) {};
+\node[label] at (-2.5,1) {\faDesktop\ Out-of-Game (LCU)};
+\node at (-2.5,0.2) {\small\faShoppingCart\ Shop};
+\node at (-2.5,-0.2) {\small\faUserFriends\ Matchmaking};
+\node at (-2.5,-0.6) {\small Chromium + React};
+
+\node[engine] (eng) at (2.5,0) {};
+\node[label] at (2.5,1) {\faGamepad\ In-Game Engine};
+\node at (2.5,0.2) {\small Proprietary C++};
+\node at (2.5,-0.2) {\small Raw Performance};
+\node at (2.5,-0.6) {\small\faServer\ Authoritative};
+
+\draw[-{Stealth}, thick] (lcu) -- node[above, font=\small] {Launch} (eng);
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+\begin{frame}{Authoritative Server Model}
+\begin{center}
+\begin{tikzpicture}[
+    player/.style={draw, rounded corners, fill=green!20, minimum width=2.5cm, minimum height=1cm},
+    server/.style={draw, rounded corners, fill=riotred!30, minimum width=3cm, minimum height=1.5cm},
+    dumb/.style={draw, dashed, rounded corners, fill=gray!20, minimum width=2.5cm, minimum height=1cm}
+]
+\node[player] (p) at (0,0) {\faDesktop\ Player PC};
+\node[dumb] (d) at (0,-1.5) {``Dumb Client''};
+\node at (0,-2.2) {\faMousePointer\ Sends inputs only};
+
+\node[server] (s) at (8,0) {\faServer\ Game Server};
+\node at (8,-1.2) {\faCogs\ Calculates everything};
+\node at (8,-1.8) {Damage \textbullet{} Collisions \textbullet{} Position};
+
+\draw[-{Stealth}, thick] (p) -- node[above, sloped, font=\small] {Inputs} (s);
+\draw[-{Stealth}, thick] (s) -- node[below, sloped, font=\small] {Game State} (p);
+\end{tikzpicture}
+\end{center}
+\vfill
+\centering
+\faLock\ Prevents basic cheating by design
+\end{frame}
+
+% === ANTI-CHEAT ===
+\begin{frame}{The Threat: Scripts}
+\begin{center}
+\begin{tikzpicture}[
+    threat/.style={draw, fill=riotred!20, rounded corners, minimum width=4cm, minimum height=1.5cm}
+]
+\node[threat] (t1) at (0,0) {\faRobot\ Aimbot};
+\node[threat] (t2) at (5,0) {\faRunning\ Auto-Dodge};
+\node[threat] (t3) at (10,0) {\faEye\ Vision Hacks};
+\end{tikzpicture}
+\end{center}
+\vspace{1cm}
+\centering
+\large Even with authoritative servers, client-side automation breaks competitive integrity
+\end{frame}
+
+\begin{frame}{The Solution: Vanguard}
+\begin{center}
+\begin{tikzpicture}[
+    kernel/.style={draw, fill=darkbg, text=white, rounded corners, minimum width=4cm, minimum height=4cm},
+    driver/.style={draw, fill=riotred, text=white, rounded corners, minimum width=3cm, minimum height=0.8cm, font=\small},
+    user/.style={draw, fill=gray!30, rounded corners, minimum width=4cm, minimum height=1.5cm},
+    ring/.style={font=\small\bfseries, color=riotgold}
+]
+% Kernel level
+\node[kernel] (k) at (0,0) {};
+\node[ring] at (0,1.5) {RING 0 (Kernel)};
+\node[driver] at (0,0) {\faMicrochip\ vgk.sys};
+\node at (0,-0.8) {Boot-time driver};
+\node at (0,-1.3) {Memory monitoring};
+
+% User level
+\node[user] (u) at (6,0) {\faGamepad\ League of Legends};
+
+\draw[-{Stealth}, thick, color=riotgold] (k) -- (u) node[midway, above, font=\small] {Protects};
+\end{tikzpicture}
+\end{center}
+\vfill
+\centering
+\faExclamationTriangle\ \textbf{Q\&A Hook:} Kernel-level = Privacy implications?
+\end{frame}
+
+% === NETWORK ===
+\begin{frame}{The Problem: Standard Internet Routing}
+\begin{center}
+\begin{tikzpicture}[
+    node/.style={circle, draw, fill=blue!20, minimum size=0.8cm},
+    bad/.style={circle, draw, fill=riotred!30, minimum size=0.8cm},
+    label/.style={font=\small}
+]
+\node[node] (p) at (0,0) {\faDesktop};
+\node[label] at (0,-0.8) {Player};
+
+\node[bad] (n1) at (2.5,1.5) {};
+\node[bad] (n2) at (4,0.5) {};
+\node[bad] (n3) at (5.5,-0.8) {};
+\node[bad] (n4) at (7,1) {};
+\node[bad] (n5) at (8.5,0) {};
+
+\node[node] (s) at (11,0) {\faServer};
+\node[label] at (11,-0.8) {Game Server};
+
+\draw[-{Stealth}] (p) -- (n1);
+\draw[-{Stealth}] (n1) -- (n2);
+\draw[-{Stealth}] (n2) -- (n3);
+\draw[-{Stealth}] (n3) -- (n4);
+\draw[-{Stealth}] (n4) -- (n5);
+\draw[-{Stealth}] (n5) -- (s);
+
+\node at (5.5,2.5) {\large\faExclamationTriangle\ Inefficient ISP routing = High ping + Packet loss};
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+\begin{frame}{The Solution: Riot Direct}
+\begin{center}
+\begin{tikzpicture}[
+    node/.style={circle, draw, fill=blue!20, minimum size=0.8cm},
+    riot/.style={circle, draw, fill=riotgold, minimum size=0.8cm},
+    label/.style={font=\small}
+]
+\node[node] (p) at (0,0) {\faDesktop};
+\node[label] at (0,-0.8) {Player};
+
+\node[label, color=riotred] at (2.5,-1.5) {ISP Handoff};
+\draw[-{Stealth}] (p) -- (2.5,0);
+
+\node[riot] (r1) at (3,0) {};
+\node[riot] (r2) at (5,0) {};
+\node[riot] (r3) at (7,0) {};
+\node[riot] (r4) at (9,0) {};
+
+\node[node] (s) at (11,0) {\faServer};
+\node[label] at (11,-0.8) {Game Server};
+
+\draw[-{Stealth}, ultra thick, color=riotgold] (3,0) -- (5,0) -- (7,0) -- (9,0);
+\draw[-{Stealth}] (2.5,0) -- (r1);
+\draw[-{Stealth}] (r4) -- (s);
+
+\node at (6,2) {\large\faRoad\ Private fiber-optic backbone};
+\node at (6,1.3) {\faRocket\ BGP routing optimization};
+\end{tikzpicture}
+\end{center}
+\vfill
+\centering
+\faCheckCircle\ Result: Minimal latency, maximum stability
+\end{frame}
+
+% === CONCLUSION ===
+\begin{frame}{Summary: Engineering Stack}
+\vspace{0.5cm}
+\begin{center}
+\begin{tikzpicture}[
+    layer/.style={draw, rounded corners, minimum width=12cm, minimum height=1.3cm, font=\normalsize, align=center},
+    desc/.style={font=\footnotesize, align=center}
+]
+% Chaque bloc contient le texte principal + description alignée à droite
+\node[layer, fill=blue!20] (l1) at (0,2.8) {\faChrome\ Web Tech (React/CEF) | \hfill {\footnotesize Agility \& Updates}};
+
+\node[layer, fill=red!20] (l2) at (0,1.3) {\faCogs\ C++ Game Engine | \hfill {\footnotesize Raw Performance}};
+
+\node[layer, fill=darkbg, text=white] (l3) at (0,-0.2) {\faMicrochip\ Kernel Driver (Vanguard) | \hfill {\footnotesize Security}};
+
+\node[layer, fill=riotgold] (l4) at (0,-1.7) {\faGlobe\ Riot Direct Network | \hfill {\footnotesize Speed}};
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+\begin{frame}{}
+\begin{center}
+\Huge\textbf{Thank You}
+\vspace{1cm}
+
+\large Questions?
+\vspace{0.5cm}
+
+\normalsize
+\faShieldAlt\ Vanguard privacy concerns\\[0.3cm]
+\faGlobe\ BGP routing details\\[0.3cm]
+\faCode\ Legacy code management
+\end{center}
+\end{frame}
+
+\end{document}
