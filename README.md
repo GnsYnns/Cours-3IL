@@ -4,7 +4,7 @@
 ### *Notes de cours, fiches de révision et ressources pédagogiques*
 
 [![Semestre](https://img.shields.io/badge/Semestre-1%20%7C%202-blue?style=for-the-badge)]()
-[![Matières](https://img.shields.io/badge/Matières-23-green?style=for-the-badge)]()
+[![Matières](https://img.shields.io/badge/Matières-24-green?style=for-the-badge)]()
 [![Status](https://img.shields.io/badge/Status-En%20cours-orange?style=for-the-badge)]()
 
 </div>
@@ -44,17 +44,21 @@ Ce dépôt privé centralise l'ensemble de mes ressources pédagogiques pour mon
  ┃
  ┣ 📂 Semestre 1/
  ┃ ┗ 📂 [Matière]/
- ┃   ┣ � Cours/              ← Notes de cours (Markdown, PDF)
- ┃   ┣ � Aide-mémoire/       ← Fiches LaTeX compilables
+ ┃   ┣ 📝 Cours/              ← Notes de cours (Markdown, PDF)
+ ┃   ┣ 📄 Aide-mémoire/       ← Fiches LaTeX compilables
  ┃   ┗ 🌐 Cours interactif/   ← Mini-sites web (HTML/CSS)
  ┃
  ┣ 📂 Semestre 2/
  ┃ ┗ 📂 [Matière]/
- ┃   ┣ � Cours/
- ┃   ┣ � Aide-mémoire/
+ ┃   ┣ 📝 Cours/
+ ┃   ┣ 📄 Aide-mémoire/
  ┃   ┗ 🌐 Cours interactif/
  ┃
- ┗ 📄 README.md
+ ┣ 📂 Semestre 3/       ← Contenu à venir (Semestre3.md)
+ ┃
+ ┣ 📂 Semestre 4/       ← Contenu à venir (Semestre4.md)
+ ┃
+ ┗ 📂 Utiles/           ← Modèles et ressources communes (LaTeX, logos)
 ```
 
 ### 📌 Légende des dossiers
@@ -67,7 +71,7 @@ Ce dépôt privé centralise l'ensemble de mes ressources pédagogiques pour mon
 
 ---
 
-## � Navigation rapide
+## 🚀 Navigation rapide
 
 ### 🍂 Semestre 1
 
@@ -151,6 +155,9 @@ Ce dépôt privé centralise l'ensemble de mes ressources pédagogiques pour mon
 | **Economie d'entreprise** | [→](./Semestre%202/Economie%20d'entreprise/Cours) | [→](./Semestre%202/Economie%20d'entreprise/Aide-mémoire) | [→](./Semestre%202/Economie%20d'entreprise/Cours%20interactif) |
 | **Présentation juridique et institutionnelle** | [→](./Semestre%202/Présentation%20juridique%20et%20institutionnelle/Cours) | [→](./Semestre%202/Présentation%20juridique%20et%20institutionnelle/Aide-mémoire) | [→](./Semestre%202/Présentation%20juridique%20et%20institutionnelle/Cours%20interactif) |
 | **Transition écologique et développement soutenable** | [→](./Semestre%202/Transition%20écologique%20et%20développement%20soutenable/Cours) | [→](./Semestre%202/Transition%20écologique%20et%20développement%20soutenable/Aide-mémoire) | [→](./Semestre%202/Transition%20écologique%20et%20développement%20soutenable/Cours%20interactif) |
+| **Missions d'entreprise** | [→](./Semestre%202/Missions%20d'entreprise) | — | — |
+
+> 📄 **Ressource transversale** : le sujet [TD01.pdf](./Semestre%202/TD01.pdf) est disponible à la racine du semestre 2.
 
 </details>
 
@@ -159,18 +166,20 @@ Ce dépôt privé centralise l'ensemble de mes ressources pédagogiques pour mon
 ### 🌿 Semestre 3
 
 > 🚧 **En cours de construction...**  
-> *Les ressources seront ajoutées progressivement au fil du semestre.*
+> *Les ressources seront ajoutées progressivement au fil du semestre.*  
+> Fichier de suivi : [Semestre3.md](./Semestre%203/Semestre3.md)
 
 ---
 
 ### 🌳 Semestre 4
 
 > 🚧 **En cours de construction...**  
-> *Les ressources seront ajoutées progressivement au fil du semestre.*
+> *Les ressources seront ajoutées progressivement au fil du semestre.*  
+> Fichier de suivi : [Semestre4.md](./Semestre%204/Semestre4.md)
 
 ---
 
-## � Guide d'utilisation
+## 📝 Guide d'utilisation
 
 ### 📚 Consulter les cours
 
