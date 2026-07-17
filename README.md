@@ -1,260 +1,313 @@
 <div align="center">
 
-# 📚 Cours 3IL - Ingénierie Informatique
-### *Notes de cours, fiches de révision et ressources pédagogiques*
+# 📚 Cours 3IL — Ingénierie informatique
 
-[![Semestre](https://img.shields.io/badge/Semestre-1%20%7C%202-blue?style=for-the-badge)]()
-[![Matières](https://img.shields.io/badge/Matières-24-green?style=for-the-badge)]()
-[![Status](https://img.shields.io/badge/Status-En%20cours-orange?style=for-the-badge)]()
+### Supports de cours, travaux dirigés, travaux pratiques, examens et fiches de révision
+
+![Semestres](https://img.shields.io/badge/Semestres-2-2563eb?style=for-the-badge)
+![Matières](https://img.shields.io/badge/Matières-16-16a34a?style=for-the-badge)
+![Documents](https://img.shields.io/badge/Documents-163-f59e0b?style=for-the-badge)
+![Statut](https://img.shields.io/badge/Statut-En%20cours-8b5cf6?style=for-the-badge)
 
 </div>
 
 ---
 
-## 📖 Table des matières
+## 📑 Sommaire
 
-- [🎯 À propos](#-à-propos)
-- [🗂️ Structure du projet](#️-structure-du-projet)
-- [🚀 Navigation rapide](#-navigation-rapide)
-  - [🍂 Semestre 1](#-semestre-1)
-  - [🌱 Semestre 2](#-semestre-2)
-  - [🌿 Semestre 3](#-semestre-3)
-  - [🌳 Semestre 4](#-semestre-4)
-- [📝 Guide d'utilisation](#-guide-dutilisation)
-- [💡 Conseils & Astuces](#-conseils--astuces)
+- [À propos](#-à-propos)
+- [Le dépôt en quelques chiffres](#-le-dépôt-en-quelques-chiffres)
+- [Organisation](#-organisation)
+- [Nomenclature](#-nomenclature)
+- [Navigation par matière](#-navigation-par-matière)
+  - [Semestre 1](#-semestre-1)
+  - [Semestre 2](#-semestre-2)
+- [Contenu des récapitulatifs](#-contenu-des-récapitulatifs)
+- [Guide d’utilisation](#-guide-dutilisation)
+- [Ajouter de nouveaux documents](#-ajouter-de-nouveaux-documents)
+- [Formats et ressources techniques](#-formats-et-ressources-techniques)
+- [Méthode de révision](#-méthode-de-révision)
+- [Droits d’utilisation](#-droits-dutilisation)
 
 ---
 
 ## 🎯 À propos
 
-Ce dépôt privé centralise l'ensemble de mes ressources pédagogiques pour mon cursus d'ingénieur à 3IL. Vous y trouverez :
+Ce dépôt privé centralise mes ressources pédagogiques du cursus d’ingénieur à **3IL**. Il a pour objectifs de conserver les supports distribués pendant la formation, de regrouper les travaux réalisés et de fournir une base claire pour les révisions.
 
-- 📝 **Notes de cours** complètes et structurées
-- 📄 **Fiches de révision** optimisées pour les examens
-- 🌐 **Cours interactifs** pour un apprentissage dynamique
+Le contenu est organisé selon trois niveaux :
 
-> **Organisation** : Chaque matière dispose de 3 espaces dédiés pour une navigation intuitive et efficace.
+1. Le **semestre** situe la période d’enseignement.
+2. La **matière** regroupe toutes les ressources d’une unité d’enseignement.
+3. Le **type de document** distingue cours, exercices, pratiques et évaluations.
 
----
-
-## 🗂️ Structure du projet
-
-```
-📦 Cours-3IL
- ┃
- ┣ 📂 Semestre 1/
- ┃ ┗ 📂 [Matière]/
- ┃   ┣ 📝 Cours/              ← Notes de cours (Markdown, PDF)
- ┃   ┣ 📄 Aide-mémoire/       ← Fiches LaTeX compilables
- ┃   ┗ 🌐 Cours interactif/   ← Mini-sites web (HTML/CSS)
- ┃
- ┣ 📂 Semestre 2/
- ┃ ┗ 📂 [Matière]/
- ┃   ┣ 📝 Cours/
- ┃   ┣ 📄 Aide-mémoire/
- ┃   ┗ 🌐 Cours interactif/
- ┃
- ┣ 📂 Semestre 3/       ← Contenu à venir (Semestre3.md)
- ┃
- ┣ 📂 Semestre 4/       ← Contenu à venir (Semestre4.md)
- ┃
- ┗ 📂 Utiles/           ← Modèles et ressources communes (LaTeX, logos)
-```
-
-### 📌 Légende des dossiers
-
-| Icône | Dossier | Description |
-|:-----:|---------|-------------|
-| 📝 | **Cours** | Notes de cours complètes en Markdown et PDF |
-| 📄 | **Aide-mémoire** | Fiches de révision LaTeX (format imprimable) |
-| 🌐 | **Cours interactif** | Sites web interactifs pour réviser |
+Chaque matière dispose également d’un fichier `Récapitulatif.md` détaillé. Celui-ci synthétise les définitions, méthodes, formules, algorithmes, outils et points importants réellement présents dans les supports.
 
 ---
 
-## 🚀 Navigation rapide
+## 📊 Le dépôt en quelques chiffres
+
+| Élément | Quantité |
+|---|---:|
+| Semestres documentés | 2 |
+| Matières disponibles | 16 |
+| Documents normalisés | 163 |
+| Récapitulatifs détaillés | 16 |
+| Documents du semestre 1 | 59 |
+| Documents du semestre 2 | 104 |
+
+Les fichiers techniques associés aux TP — code source, archives, jeux de données, modèles entraînés ou images — sont conservés séparément dans des dossiers `Ressources/` et ne sont pas inclus dans le total des documents normalisés.
+
+---
+
+## 🗂️ Organisation
+
+```text
+Cours-3IL/
+├── README.md
+├── Semestre 1/
+│   └── Matière/
+│       ├── CM/
+│       │   ├── CM_01.pdf
+│       │   └── Ressources/
+│       ├── TD/
+│       │   └── TD_01.pdf
+│       ├── TP/
+│       │   ├── TP_01.ipynb
+│       │   └── Ressources/
+│       ├── Exam/
+│       │   └── Exam_01.pdf
+│       └── Récapitulatif.md
+└── Semestre 2/
+    └── Matière/
+        ├── CM/
+        ├── TD/
+        ├── TP/
+        ├── Exam/
+        └── Récapitulatif.md
+```
+
+Seuls les dossiers correspondant à des ressources existantes sont créés.
+
+| Dossier | Contenu |
+|---|---|
+| `CM/` | Cours magistraux, supports théoriques, diaporamas et fiches de cours |
+| `TD/` | Exercices, études dirigées, énoncés et corrections |
+| `TP/` | Manipulations, notebooks, projets et mises en pratique |
+| `Exam/` | Examens, partiels, contrôles, QCM, annales et corrections |
+| `Ressources/` | Code, données, modèles, images ou archives nécessaires à un document |
+| `Récapitulatif.md` | Synthèse structurée des notions de la matière |
+
+---
+
+## 🏷️ Nomenclature
+
+Tous les documents pédagogiques suivent le format :
+
+```text
+Type_Numero.format
+```
+
+| Élément | Signification | Exemple |
+|---|---|---|
+| `Type` | Catégorie du document : `CM`, `TD`, `TP` ou `Exam` | `TP` |
+| `Numero` | Position logique sur deux chiffres | `03` |
+| `format` | Extension d’origine du document | `ipynb` |
+
+Exemples complets :
+
+- `CM_01.pdf` : premier support de cours magistral.
+- `TD_02.docx` : deuxième travail dirigé.
+- `TP_03.ipynb` : troisième notebook de travaux pratiques.
+- `Exam_01.pdf` : première ressource d’évaluation.
+
+Plusieurs fichiers représentant le même support peuvent partager un numéro lorsqu’ils utilisent des formats différents, par exemple `CM_01.pdf` et `CM_01.tex`.
+
+---
+
+## 🚀 Navigation par matière
 
 ### 🍂 Semestre 1
 
-<details open>
-<summary><b>💻 Informatique & Développement</b></summary>
+#### Informatique et conception
 
-| Matière | 📝 Cours | 📄 Aide-mémoire | 🌐 Cours interactif |
-|---------|:--------:|:---------------:|:-------------------:|
-| **Base de Données** | [→](./Semestre%201/Base%20de%20Données/Cours) | [→](./Semestre%201/Base%20de%20Données/Aide-mémoire) | [→](./Semestre%201/Base%20de%20Données/Cours%20interactif) |
-| **Conception de Systèmes d'Information** | [→](./Semestre%201/Conception%20de%20Systèmes%20d'Information/Cours) | [→](./Semestre%201/Conception%20de%20Systèmes%20d'Information/Aide-mémoire) | [→](./Semestre%201/Conception%20de%20Systèmes%20d'Information/Cours%20interactif) |
-| **Structures de données** | [→](./Semestre%201/Structures%20de%20données/Cours) | [→](./Semestre%201/Structures%20de%20données/Aide-mémoire) | [→](./Semestre%201/Structures%20de%20données/Cours%20interactif) |
-| **Fondamentaux du développeur** | [→](./Semestre%201/Fondamentaux%20du%20développeur/Cours) | [→](./Semestre%201/Fondamentaux%20du%20développeur/Aide-mémoire) | [→](./Semestre%201/Fondamentaux%20du%20développeur/Cours%20interactif) |
-| **Systèmes UNIX** | [→](./Semestre%201/Systèmes%20UNIX/Cours) | [→](./Semestre%201/Systèmes%20UNIX/Aide-mémoire) | [→](./Semestre%201/Systèmes%20UNIX/Cours%20interactif) |
-| **C-Unix** | [→](./Semestre%201/C-Unix/Cours) | [→](./Semestre%201/C-Unix/Aide-mémoire) | [→](./Semestre%201/C-Unix/Cours%20interactif) |
+| Matière | Récapitulatif | CM | TD | TP | Exam |
+|---|:---:|:---:|:---:|:---:|:---:|
+| **Base de données** | [📝](./Semestre%201/Base%20de%20données/Récapitulatif.md) | [1](./Semestre%201/Base%20de%20données/CM/) | — | — | — |
+| **C-Unix** | [📝](./Semestre%201/C-Unix/Récapitulatif.md) | [1](./Semestre%201/C-Unix/CM/) | [3](./Semestre%201/C-Unix/TD/) | — | — |
+| **Conception de Systèmes d’Information** | [📝](./Semestre%201/Conception%20de%20Systèmes%20d%27Information/Récapitulatif.md) | [2](./Semestre%201/Conception%20de%20Systèmes%20d%27Information/CM/) | — | — | — |
 
-</details>
+#### Mathématiques et statistiques
 
-<details open>
-<summary><b>📐 Mathématiques & Statistiques</b></summary>
+| Matière | Récapitulatif | CM | TD | TP | Exam |
+|---|:---:|:---:|:---:|:---:|:---:|
+| **Compléments mathématiques** | [📝](./Semestre%201/Compléments%20mathématiques/Récapitulatif.md) | [11](./Semestre%201/Compléments%20mathématiques/CM/) | — | [13](./Semestre%201/Compléments%20mathématiques/TP/) | [8](./Semestre%201/Compléments%20mathématiques/Exam/) |
+| **Probabilités et statistiques** | [📝](./Semestre%201/Probabilités%20et%20statistiques/Récapitulatif.md) | [14](./Semestre%201/Probabilités%20et%20statistiques/CM/) | — | — | [2](./Semestre%201/Probabilités%20et%20statistiques/Exam/) |
 
-| Matière | 📝 Cours | 📄 Aide-mémoire | 🌐 Cours interactif |
-|---------|:--------:|:---------------:|:-------------------:|
-| **Compléments mathématiques** | [→](./Semestre%201/Compléments%20mathématiques/Cours) | [→](./Semestre%201/Compléments%20mathématiques/Aide-mémoire) | [→](./Semestre%201/Compléments%20mathématiques/Cours%20interactif) |
-| **Probabilités et statistiques** | [→](./Semestre%201/Probabilités%20et%20statistiques/Cours) | [→](./Semestre%201/Probabilités%20et%20statistiques/Aide-mémoire) | [→](./Semestre%201/Probabilités%20et%20statistiques/Cours%20interactif) |
+#### Sciences humaines
 
-</details>
-
-<details open>
-<summary><b>🎓 Sciences Humaines & Langues</b></summary>
-
-| Matière | 📝 Cours | 📄 Aide-mémoire | 🌐 Cours interactif |
-|---------|:--------:|:---------------:|:-------------------:|
-| **Communication** | [→](./Semestre%201/Communication/Cours) | [→](./Semestre%201/Communication/Aide-mémoire) | [→](./Semestre%201/Communication/Cours%20interactif) |
-| **Techniques de gestion de projet** | [→](./Semestre%201/Techniques%20de%20gestion%20de%20projet/Cours) | [→](./Semestre%201/Techniques%20de%20gestion%20de%20projet/Aide-mémoire) | [→](./Semestre%201/Techniques%20de%20gestion%20de%20projet/Cours%20interactif) |
-| **Anglais (S5)** | [→](./Semestre%201/Anglais%20(s5)/Cours) | [→](./Semestre%201/Anglais%20(s5)/Aide-mémoire) | [→](./Semestre%201/Anglais%20(s5)/Cours%20interactif) |
-
-</details>
-
----
+| Matière | Récapitulatif | CM | TD | TP | Exam |
+|---|:---:|:---:|:---:|:---:|:---:|
+| **Communication** | [📝](./Semestre%201/Communication/Récapitulatif.md) | [4](./Semestre%201/Communication/CM/) | — | — | — |
 
 ### 🌱 Semestre 2
 
-<details open>
-<summary><b>💻 Développement & Architecture</b></summary>
+#### Développement et architecture
 
-| Matière | 📝 Cours | 📄 Aide-mémoire | 🌐 Cours interactif |
-|---------|:--------:|:---------------:|:-------------------:|
-| **Concepts orientés objets avancés** | [→](./Semestre%202/Concepts%20orientés%20objets%20avancés/Cours) | [→](./Semestre%202/Concepts%20orientés%20objets%20avancés/Aide-mémoire) | [→](./Semestre%202/Concepts%20orientés%20objets%20avancés/Cours%20interactif) |
-| **Architectures micro-services** | [→](./Semestre%202/Architectures%20micro-services/Cours) | [→](./Semestre%202/Architectures%20micro-services/Aide-mémoire) | [→](./Semestre%202/Architectures%20micro-services/Cours%20interactif) |
+| Matière | Récapitulatif | CM | TD | TP | Exam |
+|---|:---:|:---:|:---:|:---:|:---:|
+| **Architectures micro-services** | [📝](./Semestre%202/Architectures%20micro-services/Récapitulatif.md) | — | [3](./Semestre%202/Architectures%20micro-services/TD/) | [3](./Semestre%202/Architectures%20micro-services/TP/) | — |
+| **Concepts orientés objets avancés** | [📝](./Semestre%202/Concepts%20orientés%20objets%20avancés/Récapitulatif.md) | [1](./Semestre%202/Concepts%20orientés%20objets%20avancés/CM/) | — | [1](./Semestre%202/Concepts%20orientés%20objets%20avancés/TP/) | [2](./Semestre%202/Concepts%20orientés%20objets%20avancés/Exam/) |
 
-</details>
+#### Mathématiques, données et intelligence artificielle
 
-<details open>
-<summary><b>🔒 Sécurité & Réseaux</b></summary>
+| Matière | Récapitulatif | CM | TD | TP | Exam |
+|---|:---:|:---:|:---:|:---:|:---:|
+| **Méthodes linéaires multivariées** | [📝](./Semestre%202/Méthodes%20linéaires%20multivariées/Récapitulatif.md) | — | [1](./Semestre%202/Méthodes%20linéaires%20multivariées/TD/) | [7](./Semestre%202/Méthodes%20linéaires%20multivariées/TP/) | [2](./Semestre%202/Méthodes%20linéaires%20multivariées/Exam/) |
+| **Optimisation** | [📝](./Semestre%202/Optimisation/Récapitulatif.md) | [5](./Semestre%202/Optimisation/CM/) | [1](./Semestre%202/Optimisation/TD/) | [3](./Semestre%202/Optimisation/TP/) | — |
+| **Réseaux de neurones** | [📝](./Semestre%202/Réseaux%20de%20neurones/Récapitulatif.md) | [4](./Semestre%202/Réseaux%20de%20neurones/CM/) | — | [6](./Semestre%202/Réseaux%20de%20neurones/TP/) | [1](./Semestre%202/Réseaux%20de%20neurones/Exam/) |
+| **Théorie des graphes** | [📝](./Semestre%202/Théorie%20des%20graphes/Récapitulatif.md) | [4](./Semestre%202/Théorie%20des%20graphes/CM/) | [4](./Semestre%202/Théorie%20des%20graphes/TD/) | [3](./Semestre%202/Théorie%20des%20graphes/TP/) | [2](./Semestre%202/Théorie%20des%20graphes/Exam/) |
 
-| Matière | 📝 Cours | 📄 Aide-mémoire | 🌐 Cours interactif |
-|---------|:--------:|:---------------:|:-------------------:|
-| **Fondamentaux en sécurité informatique** | [→](./Semestre%202/Fondamentaux%20en%20sécurité%20informatique/Cours) | [→](./Semestre%202/Fondamentaux%20en%20sécurité%20informatique/Aide-mémoire) | [→](./Semestre%202/Fondamentaux%20en%20sécurité%20informatique/Cours%20interactif) |
-| **Réseaux TCP/IP** | [→](./Semestre%202/Réseaux%20TCP-IP/Cours) | [→](./Semestre%202/Réseaux%20TCP-IP/Aide-mémoire) | [→](./Semestre%202/Réseaux%20TCP-IP/Cours%20interactif) |
+#### Réseaux
 
-</details>
+| Matière | Récapitulatif | CM | TD | TP | Exam |
+|---|:---:|:---:|:---:|:---:|:---:|
+| **Réseaux TCP-IP** | [📝](./Semestre%202/Réseaux%20TCP-IP/Récapitulatif.md) | [3](./Semestre%202/Réseaux%20TCP-IP/CM/) | — | [6](./Semestre%202/Réseaux%20TCP-IP/TP/) | — |
 
-<details open>
-<summary><b>📊 Mathématiques & IA</b></summary>
+#### Économie, anglais et expérience professionnelle
 
-| Matière | 📝 Cours | 📄 Aide-mémoire | 🌐 Cours interactif |
-|---------|:--------:|:---------------:|:-------------------:|
-| **Méthodes linéaires multivariées** | [→](./Semestre%202/Méthodes%20linéaires%20multivariées/Cours) | [→](./Semestre%202/Méthodes%20linéaires%20multivariées/Aide-mémoire) | [→](./Semestre%202/Méthodes%20linéaires%20multivariées/Cours%20interactif) |
-| **Théorie des graphes** | [→](./Semestre%202/Théorie%20des%20graphes/Cours) | [→](./Semestre%202/Théorie%20des%20graphes/Aide-mémoire) | [→](./Semestre%202/Théorie%20des%20graphes/Cours%20interactif) |
-| **Optimisation** | [→](./Semestre%202/Optimisation/Cours) | [→](./Semestre%202/Optimisation/Aide-mémoire) | [→](./Semestre%202/Optimisation/Cours%20interactif) |
-| **Réseaux de neurones** | [→](./Semestre%202/Réseaux%20de%20neurones/Cours) | [→](./Semestre%202/Réseaux%20de%20neurones/Aide-mémoire) | [→](./Semestre%202/Réseaux%20de%20neurones/Cours%20interactif) |
+| Matière | Récapitulatif | CM | TD | TP | Exam |
+|---|:---:|:---:|:---:|:---:|:---:|
+| **Anglais (S6)** | [📝](./Semestre%202/Anglais%20%28S6%29/Récapitulatif.md) | — | — | [2](./Semestre%202/Anglais%20%28S6%29/TP/) | — |
+| **Économie d’entreprise** | [📝](./Semestre%202/Economie%20d%27entreprise/Récapitulatif.md) | [9](./Semestre%202/Economie%20d%27entreprise/CM/) | [6](./Semestre%202/Economie%20d%27entreprise/TD/) | [16](./Semestre%202/Economie%20d%27entreprise/TP/) | [4](./Semestre%202/Economie%20d%27entreprise/Exam/) |
+| **Missions d’entreprise** | [📝](./Semestre%202/Missions%20d%27entreprise/Récapitulatif.md) | — | — | [5](./Semestre%202/Missions%20d%27entreprise/TP/) | — |
 
-</details>
-
-<details open>
-<summary><b>🌍 Sciences Humaines & Économie</b></summary>
-
-| Matière | 📝 Cours | 📄 Aide-mémoire | 🌐 Cours interactif |
-|---------|:--------:|:---------------:|:-------------------:|
-| **Anglais (S6)** | [→](./Semestre%202/Anglais%20(S6)/Cours) | [→](./Semestre%202/Anglais%20(S6)/Aide-mémoire) | [→](./Semestre%202/Anglais%20(S6)/Cours%20interactif) |
-| **Economie d'entreprise** | [→](./Semestre%202/Economie%20d'entreprise/Cours) | [→](./Semestre%202/Economie%20d'entreprise/Aide-mémoire) | [→](./Semestre%202/Economie%20d'entreprise/Cours%20interactif) |
-| **Présentation juridique et institutionnelle** | [→](./Semestre%202/Présentation%20juridique%20et%20institutionnelle/Cours) | [→](./Semestre%202/Présentation%20juridique%20et%20institutionnelle/Aide-mémoire) | [→](./Semestre%202/Présentation%20juridique%20et%20institutionnelle/Cours%20interactif) |
-| **Transition écologique et développement soutenable** | [→](./Semestre%202/Transition%20écologique%20et%20développement%20soutenable/Cours) | [→](./Semestre%202/Transition%20écologique%20et%20développement%20soutenable/Aide-mémoire) | [→](./Semestre%202/Transition%20écologique%20et%20développement%20soutenable/Cours%20interactif) |
-| **Missions d'entreprise** | [→](./Semestre%202/Missions%20d'entreprise) | — | — |
-
-> 📄 **Ressource transversale** : le sujet [TD01.pdf](./Semestre%202/TD01.pdf) est disponible à la racine du semestre 2.
-
-</details>
+Le nombre affiché dans chaque colonne correspond au nombre de documents directement disponibles dans la catégorie.
 
 ---
 
-### 🌿 Semestre 3
+## 🧠 Contenu des récapitulatifs
 
-> 🚧 **En cours de construction...**  
-> *Les ressources seront ajoutées progressivement au fil du semestre.*  
-> Fichier de suivi : [Semestre3.md](./Semestre%203/Semestre3.md)
+Les fichiers `Récapitulatif.md` ne sont pas de simples listes de chapitres. Ils sont conçus comme des fiches de révision et contiennent selon la matière :
+
+- Les définitions et le vocabulaire essentiels.
+- Les formules et relations à connaître.
+- Les méthodes de résolution étape par étape.
+- Les algorithmes et leurs conditions d’application.
+- Les outils, bibliothèques ou commandes utilisés en TP.
+- Les erreurs fréquentes et contrôles de cohérence.
+- Une section **Points à maîtriser** avant une évaluation.
+
+Il est conseillé de commencer chaque révision par cette fiche, puis d’ouvrir le support correspondant lorsqu’un point nécessite davantage de détails.
 
 ---
 
-### 🌳 Semestre 4
+## 📖 Guide d’utilisation
 
-> 🚧 **En cours de construction...**  
-> *Les ressources seront ajoutées progressivement au fil du semestre.*  
-> Fichier de suivi : [Semestre4.md](./Semestre%204/Semestre4.md)
+### Consulter une matière
 
----
+1. Choisir le semestre dans la navigation ci-dessus.
+2. Ouvrir le `Récapitulatif.md` pour obtenir une vue d’ensemble.
+3. Lire les `CM` dans l’ordre numérique.
+4. Vérifier sa compréhension avec les `TD`.
+5. Mettre les notions en pratique avec les `TP`.
+6. Terminer par les ressources du dossier `Exam` en temps limité.
 
-## 📝 Guide d'utilisation
-
-### 📚 Consulter les cours
-
-1. Naviguez vers le semestre souhaité
-2. Cliquez sur la matière de votre choix
-3. Accédez au dossier **Cours** pour les notes complètes
-
-### 📄 Compiler les fiches LaTeX
+### Utiliser un notebook Jupyter
 
 ```bash
-# Naviguer vers le dossier Aide-mémoire
-cd "Semestre 1/[Matière]/Aide-mémoire"
-
-# Compiler le fichier .tex
-pdflatex fiche.tex
-
-# Le PDF sera généré automatiquement
+jupyter notebook
 ```
 
-> **Note** : Les fichiers temporaires (`.aux`, `.log`, etc.) sont automatiquement ignorés par Git.
+Ouvrir ensuite le fichier `TP_XX.ipynb` souhaité. Les données ou modèles nécessaires se trouvent, lorsqu’ils existent, dans le sous-dossier `Ressources/` de la même catégorie.
 
-### 🌐 Utiliser les cours interactifs
+### Compiler une source LaTeX
 
-1. Ouvrez le dossier **Cours interactif** de la matière
-2. Lancez le fichier `index.html` dans votre navigateur
-3. Profitez d'une expérience d'apprentissage interactive !
+```bash
+pdflatex CM_01.tex
+```
 
----
+Les fichiers temporaires de compilation comme `.aux`, `.log` ou `.out` sont ignorés par Git.
 
-## 💡 Conseils & Astuces
+### Lire un document bureautique
 
-### ✅ Bonnes pratiques
-
-- **Format Markdown** (`.md`) : Idéal pour les notes rapides et le code
-- **Format PDF** : Privilégié pour les schémas, cartes mentales et fiches imprimables
-- **Organisation** : Chaque ressource est classée par type pour un accès rapide
-
-### 🎯 Méthode de révision recommandée
-
-1. 📖 **Lire** les notes de cours complètes
-2. 📝 **Réviser** avec les aide-mémoires synthétiques
-3. 🌐 **Pratiquer** avec les cours interactifs
-4. ✍️ **Tester** ses connaissances régulièrement
+Les fichiers PDF sont directement consultables. Les formats DOCX, PPTX, ODT, XLSX et ODS nécessitent une suite bureautique compatible telle que LibreOffice ou Microsoft Office.
 
 ---
 
-## 📜 Licence et droits d'auteur
+## ➕ Ajouter de nouveaux documents
 
-### ⚖️ Utilisation du contenu
+Pour conserver une arborescence homogène :
 
-Ce dépôt contient des ressources pédagogiques issues de mon cursus à **3IL Ingénieurs**. Le contenu est soumis aux conditions suivantes :
+1. Identifier la matière et la catégorie du nouveau document.
+2. Créer le dossier `CM`, `TD`, `TP` ou `Exam` uniquement s’il n’existe pas encore.
+3. Repérer le dernier numéro utilisé dans cette catégorie.
+4. Renommer le fichier avec le numéro suivant sur deux chiffres.
+5. Placer les dépendances techniques dans un sous-dossier `Ressources/`.
+6. Mettre à jour le `Récapitulatif.md` avec les nouvelles notions.
+7. Actualiser les compteurs du tableau de navigation et les statistiques globales.
 
-- **Cours et supports officiels** : Les documents fournis par l'école (PDF de cours, supports de TP, sujets d'examens) restent la propriété intellectuelle de **3IL Ingénieurs** et de leurs auteurs respectifs.
+Exemple : après `TP_03.ipynb`, le notebook suivant devient `TP_04.ipynb`.
 
-- **Notes personnelles et fiches** : Mes notes de cours, fiches de révision et synthèses personnelles sont mises à disposition pour un usage éducatif uniquement.
+### Règles de classement
 
-- **Cours interactifs** : Les sites web et contenus interactifs que j'ai créés sont sous licence personnelle.
+- Un document explicitement nommé examen, partiel, contrôle, DS, QCM ou annale est placé dans `Exam/` en priorité.
+- Un support théorique ou un diaporama de cours va dans `CM/`.
+- Une feuille d’exercices ou un énoncé dirigé va dans `TD/`.
+- Un notebook, une manipulation, un projet ou un fichier nécessitant des données va dans `TP/`.
+- Une correction reste dans la même catégorie que son énoncé.
 
-### 📋 Conditions d'utilisation
+---
 
-✅ **Autorisé** :
-- Consultation personnelle à des fins d'apprentissage
-- Utilisation par les étudiants de 3IL pour leurs révisions
+## 🧰 Formats et ressources techniques
 
-❌ **Interdit** :
-- Redistribution commerciale
-- Publication publique sans autorisation
-- Utilisation en dehors du cadre éducatif de 3IL
+Le dépôt contient plusieurs types de fichiers :
 
-> **Note** : Ce dépôt est privé et destiné à un usage personnel dans le cadre de ma formation d'ingénieur.
+| Format | Usage principal |
+|---|---|
+| `.pdf` | Supports finalisés, exercices et examens |
+| `.docx`, `.odt` | Documents bureautiques modifiables |
+| `.pptx` | Diaporamas de cours ou de présentation |
+| `.ipynb` | Travaux pratiques Python et analyses interactives |
+| `.xlsx`, `.ods` | Exercices de comptabilité et feuilles de calcul |
+| `.tex` | Sources LaTeX de documents compilés |
+| `.py`, `.java` | Scripts, exercices et projets de programmation |
+| `.zip`, `.7z` | Ressources distribuées avec certains TP |
+| `.keras` | Modèles de réseaux de neurones entraînés |
+
+Les noms des ressources techniques internes ne sont pas normalisés lorsqu’ils sont référencés directement par du code. Les renommer pourrait casser les chemins utilisés dans les notebooks, scripts ou projets.
+
+---
+
+## ✅ Méthode de révision
+
+Une progression recommandée pour chaque matière :
+
+1. **Repérage** — Lire le récapitulatif complet et identifier les notions inconnues.
+2. **Compréhension** — Revenir aux CM concernés et reformuler les définitions avec ses propres mots.
+3. **Application** — Refaire les TD sans consulter immédiatement les solutions.
+4. **Pratique** — Exécuter les TP, modifier les paramètres et expliquer les résultats obtenus.
+5. **Mémorisation** — Construire une fiche courte avec formules, commandes et pièges principaux.
+6. **Évaluation** — Traiter un examen ou une annale dans les conditions réelles.
+7. **Correction** — Noter les erreurs récurrentes et mettre à jour la fiche de révision.
+
+---
+
+## ⚖️ Droits d’utilisation
+
+Ce dépôt contient des ressources pédagogiques issues du cursus **3IL Ingénieurs** ainsi que des travaux et synthèses personnels.
+
+- Les supports officiels restent la propriété intellectuelle de leurs auteurs et de l’établissement.
+- Les notes, récapitulatifs et travaux personnels sont destinés à un usage éducatif.
+- Les documents ne doivent pas être redistribués commercialement.
+- Toute diffusion publique doit respecter les droits des auteurs et les éventuelles informations confidentielles.
 
 ---
 
 <div align="center">
 
-*Étudiant en Ingénierie Informatique - 3IL*
+**Dépôt de travail personnel — cursus d’ingénieur informatique à 3IL**
+
+*Organisation par semestre, matière et type de ressource.*
 
 </div>

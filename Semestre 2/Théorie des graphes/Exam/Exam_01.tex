@@ -1,0 +1,368 @@
+\documentclass[9pt,a4paper]{extarticle}
+
+\usepackage[margin=0.9cm,top=0.7cm,bottom=0.7cm,landscape]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{multicol}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{mdframed}
+
+\setlength{\parindent}{0pt}
+\setlength{\columnsep}{0.5cm}
+\setlength{\columnseprule}{0.4pt}
+\raggedcolumns
+
+\definecolor{titlecol}{RGB}{20,50,110}
+\definecolor{boxbg}{RGB}{237,242,250}
+\definecolor{mstcol}{RGB}{190,30,30}
+
+\titleformat{\section}{\normalfont\bfseries\color{titlecol}\large}{\thesection}{0.4em}{}
+\titlespacing{\section}{0pt}{4pt}{2pt}
+\titleformat{\subsection}{\normalfont\bfseries\color{titlecol}\footnotesize}{}{0em}{}
+\titlespacing{\subsection}{0pt}{3pt}{1pt}
+
+\setlist{nosep,leftmargin=1.1em,topsep=1pt,itemsep=0pt,parsep=0pt}
+
+\newmdenv[backgroundcolor=boxbg,linecolor=titlecol,linewidth=0.5pt,innertopmargin=2pt,
+innerbottommargin=2pt,innerleftmargin=3pt,innerrightmargin=3pt,skipabove=2pt,skipbelow=2pt]{formule}
+
+\tikzset{
+  sm/.style={circle,draw=titlecol,fill=boxbg,minimum size=5mm,inner sep=0pt,font=\scriptsize},
+  ed/.style={-},
+  wt/.style={font=\scriptsize,fill=white,inner sep=1pt},
+  mst/.style={line width=1.3pt,draw=mstcol}
+}
+
+\pagestyle{empty}
+
+\begin{document}
+\footnotesize
+
+\begin{center}
+{\Large\bfseries\color{titlecol} Fiche récap -- Théorie des graphes (L1)}\\[1pt]
+{\scriptsize Définitions, algorithmes, schémas et types d'exercices -- recto-verso}
+\end{center}
+\vspace{-4pt}
+
+\begin{multicols}{3}
+
+\section*{1. Vocabulaire de base}
+\textbf{Graphe} $G=(S,A)$ : $S$ sommets (ordre $=|S|$), $A$ arêtes/arcs.
+\textbf{Non orienté} : arête $\{u,v\}$. \textbf{Orienté} : arc $(u,v)$ (a un sens).
+\textbf{Pondéré} : poids sur chaque arête/arc.
+
+\textbf{Degré} $d(v)$ = nb d'arêtes incidentes à $v$. Orienté : $d^+(v)$ (sortant), $d^-(v)$ (entrant).
+\textbf{Lemme des poignées de main} : $\sum_v d(v) = 2|A|$ $\Rightarrow$ le nombre de sommets de degré impair est pair.
+
+\textbf{Chaîne} : suite de sommets reliés par arêtes, sans répéter une \emph{arête} (non orienté).
+\textbf{Chemin} : idem en orienté, sans répéter un \emph{arc}.
+\textbf{Chaîne/chemin élémentaire} : ne repasse jamais par le même \emph{sommet}.
+\textbf{Cycle / circuit} : chaîne/chemin dont premier = dernier sommet.
+
+\textbf{Graphe simple} : pas de boucle, au plus 1 arête entre 2 sommets.
+\textbf{Graphe complet} $K_n$ : toutes les paires reliées.
+\textbf{Graphe $k$-régulier} : tous les sommets ont degré $k$.
+\textbf{Biparti complet} $K_{i,j}$ : sommets partagés en $U,V$, toutes les arêtes $U$--$V$ présentes.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.62,transform shape]
+\node[sm] (a) at (0,1) {A};
+\node[sm] (b) at (1,1) {B};
+\node[sm] (c) at (0,0) {C};
+\node[sm] (d) at (1,0) {D};
+\node[sm] (e) at (2,0.5) {E};
+\draw[ed] (a)--(b) (a)--(c) (b)--(d) (c)--(d) (b)--(e) (d)--(e);
+\node[font=\scriptsize] at (1,-0.55) {$K_{2,2}$-like + $E$};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{Connexité}
+\textbf{Connexe} (non orienté) : il existe une chaîne entre toute paire de sommets.
+\textbf{Composante connexe} : classe maximale de sommets mutuellement reliés.
+\textbf{Fortement connexe} (orienté) : il existe un chemin de $u$ à $v$ \emph{et} de $v$ à $u$, pour toute paire.
+\emph{Méthode} : pour chaque paire $(u,v)$ vérifier chemin $u\to v$ et $v\to u$; ou Tarjan/Kosaraju.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.62,transform shape,>=Stealth]
+\node[sm] (a) at (0,0) {A};
+\node[sm] (b) at (1,0.6) {B};
+\node[sm] (c) at (1,-0.6) {C};
+\node[sm] (d) at (2,0) {D};
+\draw[->] (a)--(b); \draw[->] (b)--(c); \draw[->] (c)--(a); \draw[->] (b)--(d);
+\node[font=\scriptsize] at (1,-1.2) {A,B,C fortement connexes; D non};
+\end{tikzpicture}
+\end{center}
+
+\section*{2. Représentations}
+\textbf{Matrice d'adjacence} $M$ : $M_{ij}=1$ si arête/arc $i\to j$ (poids si pondéré), 0 sinon. Symétrique si non orienté.
+\textbf{Matrice d'incidence} : lignes = sommets, colonnes = arêtes ; $1$ si extrémité (orienté : $-1$ départ, $+1$ arrivée).
+\textbf{Liste d'adjacence} : pour chaque sommet, liste de ses voisins.
+
+\begin{formule}
+\textbf{Puissances de $M$} : $(M^k)_{ij}$ = nombre de chemins de longueur \emph{exactement} $k$ de $i$ à $j$.
+\end{formule}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.62,transform shape]
+\node[sm] (a) at (0,0) {A};
+\node[sm] (b) at (1,0) {B};
+\node[sm] (c) at (2,0) {C};
+\draw[ed] (a)--(b)--(c);
+\end{tikzpicture}
+\end{center}
+$M=\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}$ (ordre $A,B,C$). $(M^2)_{AC}=1$ : un seul chemin de longueur 2 ($A$-$B$-$C$).
+
+\section*{3. Matrice laplacienne}
+$L = D - M$ où $D$ = matrice diagonale des degrés, $M$ = matrice d'adjacence.
+\begin{itemize}
+\item $L$ symétrique, valeurs propres réelles $\ge 0$.
+\item Nb de valeurs propres nulles = nb de composantes connexes.
+\item Graphe connexe $\Leftrightarrow$ une seule valeur propre nulle.
+\end{itemize}
+
+\section*{4. Parcours de graphes}
+\subsection*{BFS -- parcours en largeur}
+\textbf{File (FIFO)}. Depuis $s$ : marquer $s$, l'enfiler. Tant que la file n'est pas vide : défiler $u$, visiter ses voisins non marqués \emph{dans l'ordre alphabétique}, les marquer et enfiler.
+Tableau : sommet \textbar\ distance \textbar\ prédécesseur. \emph{Donne le plus court chemin (en nb d'arêtes) en graphe non pondéré.}
+
+\subsection*{DFS -- parcours en profondeur}
+\textbf{Pile} (ou récursion). Depuis $s$ : visiter $s$, puis pour chaque voisin non visité (ordre alpha.), aller en profondeur avant de revenir en arrière (backtrack).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.68,transform shape]
+\node[sm] (a) at (0,1) {A};
+\node[sm] (b) at (1,1) {B};
+\node[sm] (c) at (0,0) {C};
+\node[sm] (d) at (1,0) {D};
+\draw[ed] (a)--(b) (a)--(c) (b)--(d) (c)--(d);
+\end{tikzpicture}
+\end{center}
+\textbf{BFS(A)} : File $[A]\to[B,C]\to[C,D]\to[D]\to[\,]$. Résultat $A(0,-),B(1,A),C(1,A),D(2,B)$.\\
+\textbf{DFS(A)} : $A\to B\to D\to C$ (backtrack sur $D$ pour atteindre $C$).
+
+\subsection*{Diamètre d'un graphe}
+= plus grande distance entre deux sommets. Algo : pour \emph{chaque} sommet $v$, BFS pour obtenir l'excentricité $e(v)=\max_u d(v,u)$; diamètre $=\max_v e(v)$. Complexité $O(n(n+m))$.
+
+\section*{5. Arbre couvrant minimum (ACM)}
+Arbre (connexe, sans cycle, $n-1$ arêtes) reliant tous les sommets, de poids total minimal.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.68,transform shape]
+\node[sm] (a) at (0,0.8) {A};
+\node[sm] (b) at (1,0.8) {B};
+\node[sm] (c) at (0.5,0) {C};
+\draw[ed,mst] (a)--(b) node[wt,midway]{1};
+\draw[ed,mst] (b)--(c) node[wt,midway]{2};
+\draw[ed] (a)--(c) node[wt,midway]{4};
+\end{tikzpicture}
+\end{center}
+\textit{Kruskal sur ce graphe} : arêtes triées $AB(1),BC(2),AC(4)$. On ajoute $AB$ (ok), $BC$ (ok), $AC$ rejetée (cycle) $\to$ ACM $=\{AB,BC\}$ (en rouge), poids $=3$.
+
+\subsection*{Algorithme de Prim}
+Partir d'un sommet, faire croître l'arbre en ajoutant à chaque étape l'arête de poids minimal reliant l'arbre au reste du graphe (glouton, style Dijkstra).
+
+\subsection*{Algorithme de Kruskal}
+Trier toutes les arêtes par poids croissant. Ajouter une arête si elle ne crée pas de cycle (Union-Find), jusqu'à $n-1$ arêtes.
+
+\subsection*{Propriétés}
+\begin{itemize}
+\item Poids tous distincts $\Rightarrow$ ACM \textbf{unique}.
+\item Multiplier tous les poids par $c>0$ (ou ajouter une constante) ne change pas l'ACM : l'ordre relatif des poids est préservé, Kruskal fait les mêmes choix.
+\item Si $(u,v)$ est l'arête de poids minimal \textbf{unique} du graphe, elle appartient forcément à tout ACM (sinon on pourrait l'ajouter et retirer une arête plus lourde du cycle créé $\Rightarrow$ poids total plus petit, contradiction).
+\item Si on \textbf{diminue} le poids d'une arête $e \notin T$ : recalculer seulement si $e$ crée un cycle où elle devient la plus légère $\Rightarrow$ mise à jour en $O(n)$.
+\item Si on \textbf{augmente} le poids d'une arête $e \in T$ : retirer $e$ scinde $T$ en 2 parties ; chercher l'arête de poids minimal reliant ces 2 parties dans $G$.
+\item Graphe complet à $n$ sommets, poids identiques : nombre d'ACM $=n^{n-2}$ (Cayley); pour $n=4$ : $16$.
+\end{itemize}
+
+\section*{6. Plus court chemin pondéré}
+\subsection*{Algorithme de Dijkstra}
+Poids \textbf{positifs} uniquement. Depuis $s$ : $d(s)=0$, $d(v)=\infty$ sinon. Répéter : choisir le sommet \emph{non visité} $u$ de plus petite distance $d(u)$ (alphabétique si égalité), le marquer visité, puis \textbf{relâcher} ses voisins $v$ : si $d(u)+w(u,v)<d(v)$, mettre à jour $d(v)$ et prédécesseur$(v)=u$. Résultat : arborescence des plus courts chemins.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.68,transform shape]
+\node[sm] (a) at (0,0.8) {A};
+\node[sm] (b) at (1,0.8) {B};
+\node[sm] (c) at (0,0) {C};
+\node[sm] (d) at (1,0) {D};
+\draw[ed] (a)--(b) node[wt,midway]{3};
+\draw[ed] (b)--(d) node[wt,midway]{4};
+\draw[ed] (a)--(c) node[wt,midway]{5};
+\draw[ed] (c)--(d) node[wt,midway]{1};
+\end{tikzpicture}
+\end{center}
+\textit{Trace} (s=A) :
+{\tiny\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}lllll@{}}
+Vu & $d(A)$ & $d(B)$ & $d(C)$ & $d(D)$\\
+$A$ & 0 & 3 & 5 & $\infty$\\
+$B$ & 0 & 3 & 5 & 7\\
+$C$ & 0 & 3 & 5 & 6\\
+$D$ & 0 & 3 & 5 & 6\\
+\end{tabular}}\\
+$\to$ à chaque ligne on fixe le sommet de distance min, puis on relâche ses voisins ($D$ final $=6$ via $C$, pas $7$ via $B$).
+
+\subsection*{Limites de Dijkstra}
+\begin{itemize}
+\item \textbf{Ajouter une constante} à tous les arcs change la solution optimale : pénalise les chemins avec \emph{plus d'arcs}. Ex : direct $s\to t$ poids 10 vs $s\to a\to t$ poids $4+4=8$ : avec $+5$/arc, direct $=15$, l'autre $=18$ : l'optimal change.
+\item Avec des poids \textbf{négatifs} (sans circuit négatif), Dijkstra peut se tromper : un sommet fermé trop tôt n'est jamais remis à jour. Ex : $s\to a$ (2), $s\to b$ (3), $b\to a$ ($-2$) : Dijkstra fixe $d(a)=2$ en visitant $a$ avant $b$, alors que $s\to b\to a=1<2$.
+\item Sinon utiliser \textbf{Bellman-Ford}.
+\end{itemize}
+
+\end{multicols}
+
+\newpage
+\begin{multicols}{3}
+
+\section*{7. Ordonnancement (PERT)}
+\textbf{Tâche} = activité avec durée et antériorités (tâches à finir avant).
+\textbf{Niveau} d'une tâche : $0$ si pas d'antériorité, sinon $1+\max$(niveau des tâches antérieures).
+\textbf{Graphe PERT} (tâches-sur-sommets) : un sommet par tâche $+$ \emph{Début}/\emph{Fin}; arc $i\to j$ si $i$ antériorité de $j$, valué par la durée de $i$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.68,transform shape,>=Stealth]
+\node[sm] (deb) at (0,0) {D};
+\node[sm] (a) at (1,0.6) {A};
+\node[sm] (b) at (1,-0.6) {B};
+\node[sm] (c) at (2,0) {C};
+\node[sm] (fin) at (3,0) {F};
+\draw[->] (deb)--(a) node[wt,midway]{0};
+\draw[->] (deb)--(b) node[wt,midway]{0};
+\draw[->] (a)--(c) node[wt,midway]{5};
+\draw[->] (b)--(c) node[wt,midway]{3};
+\draw[->] (c)--(fin) node[wt,midway]{4};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{Dates au plus tôt (forward)}
+$t_{tot}(\text{Début})=0$. Dans l'ordre des niveaux :
+$$t_{tot}(j)=\max_{i \to j}\big(t_{tot}(i)+d(i)\big)$$
+
+\subsection*{Dates au plus tard (backward)}
+$t_{tard}(\text{Fin})=t_{tot}(\text{Fin})$. En partant de la fin :
+$$t_{tard}(i)=\min_{i\to j}\big(t_{tard}(j)-d(i)\big)$$
+
+\subsection*{Marge et chemin critique}
+Marge$(i) = t_{tard}(i) - t_{tot}(i)$.
+\textbf{Chemin critique} = tâches de marge \textbf{nulle}, du Début à la Fin : tout retard dessus retarde le projet entier.
+
+\begin{formule}
+\textbf{Méthode} : niveaux $\to$ $t_{tot}$ en avançant $\to$ $t_{tard}$ en reculant depuis la durée totale $\to$ marge $=t_{tard}-t_{tot}$ $\to$ chemin critique = marges nulles.
+\end{formule}
+
+\textit{Exemple (graphe ci-dessus)} : A,B niveau 0; C niveau 1.
+{\tiny\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}lccccc@{}}
+T. & n. & d. & $t_o$ & $t_a$ & m. \\
+A & 0 & 5 & 0 & 0 & 0 \\
+B & 0 & 3 & 0 & 2 & 2 \\
+C & 1 & 4 & 5 & 5 & 0 \\
+\end{tabular}}\\
+Durée totale $=9$. Chemin critique : A $\to$ C (marges nulles); B a une marge de 2.
+
+\subsection*{Exercice guidé complet (échelle examen)}
+Projet à 8 tâches -- antériorités : $B\!\to\!A$, $C\!\to\!B$, $D\!\to\!C$, $F\!\to\!E$, $G\!\to\!\{D,E\}$, $H\!\to\!\{E,F\}$ (A et E sans antériorité).
+{\tiny\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}lcccccc@{}}
+T. & d. & n. & $t_o$ & $t_a$ & m. \\
+A & 5 & 0 & 0 & 0 & \textbf{0} \\
+B & 3 & 1 & 5 & 5 & \textbf{0} \\
+C & 4 & 2 & 8 & 8 & \textbf{0} \\
+D & 4 & 3 & 12 & 12 & \textbf{0} \\
+E & 5 & 0 & 0 & 9 & 9 \\
+F & 2 & 1 & 5 & 12 & 7 \\
+G & 2 & 4 & 16 & 16 & \textbf{0} \\
+H & 4 & 2 & 7 & 14 & 7 \\
+\end{tabular}}\\
+Durée totale du projet $=18$. \textbf{Chemin critique} : $A\to B\to C\to D\to G$ (marges nulles). $E,F,H$ ont de la marge : ils peuvent glisser sans retarder le projet.
+\emph{Astuce} : calculer $t_{tot}$ en suivant les niveaux croissants, puis $t_{tard}$ en repartant de la fin (18) et en reculant selon les niveaux décroissants.
+
+\section*{8. Modélisation par un graphe}
+\textbf{Problème du berger} (loup/chèvre/chou...) : sommets = états valides (positions des éléments sur chaque rive), arêtes = trajets possibles du bac. Chercher un chemin de l'état initial à l'état final $\Rightarrow$ parcours (BFS = solution la plus courte).
+
+\textbf{Preuve classique (assemblée)} : $n$ personnes, degrés $\in\{0,\dots,n-1\}$. $0$ et $n-1$ ne peuvent coexister (si qqn connaît tout le monde, personne n'a 0 ami) $\Rightarrow$ au plus $n-1$ valeurs possibles pour $n$ degrés $\Rightarrow$ tiroirs : deux personnes ont même degré.
+
+\textbf{Câblage minimal} (« relier toutes les maisons avec le moins de câble ») = poids total de l'\textbf{ACM} du graphe pondéré (Prim ou Kruskal).
+
+\subsection*{Exercice guidé : Laplacienne \& connexité}
+Graphe à 3 sommets, 2 arêtes : $A$--$B$--$C$ (chemin). Degrés : $d(A){=}1,d(B){=}2,d(C){=}1$.
+{\tiny\setlength{\arraycolsep}{2pt}$$M=\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix} \ L=D-M=\begin{pmatrix}1&-1&0\\-1&2&-1\\0&-1&1\end{pmatrix}$$}
+Valeurs propres de $L$ : $\{0,\,1,\,3\}$ (calcul via $\det(L-\lambda I)=0$).
+\textbf{Une seule} valeur propre nulle $\Rightarrow$ le graphe est \textbf{connexe} (1 seule composante), ce qui est cohérent : $A,B,C$ sont bien tous reliés.
+
+\section*{9. Aide-mémoire complexités}
+\begin{tabularx}{\columnwidth}{@{}lX@{}}
+\toprule
+Algo & Complexité \\
+\midrule
+BFS / DFS & $O(n+m)$ \\
+Dijkstra (naïf) & $O(n^2)$ \\
+Dijkstra (tas) & $O(m\log n)$ \\
+Prim & $O(m\log n)$ \\
+Kruskal & $O(m\log m)$ \\
+Bellman-Ford & $O(nm)$ \\
+\bottomrule
+\end{tabularx}
+
+\section*{10. Répartition par TD (exemples types)}
+\begin{itemize}
+\item \textbf{TD01} : listes/matrices (adj., incidence), lemme des poignées de main, connexité forte, modélisation (berger), puissances de matrice, biparti/$k$-régulier, matrice laplacienne \& valeurs propres, chaîne vs chemin élémentaire.
+\item \textbf{TD02} : BFS/DFS à la main (ordre alphabétique !), plus court chemin non pondéré, diamètre d'un graphe, câblage minimal (ACM), composantes fortement connexes.
+\item \textbf{TD03} : Dijkstra à la main + arborescence, nombre d'ACM d'un graphe complet, propriétés de l'ACM (invariances, mise à jour), Kruskal/Prim à la main, contre-exemples (constante ajoutée, poids négatifs).
+\item \textbf{TD04} : PERT complet -- niveaux, graphe PERT, dates au plus tôt/tard, marges, chemin critique, sur 2 projets différents.
+\end{itemize}
+
+\section*{11. Check-list examen}
+\begin{itemize}
+\item Toujours préciser \textbf{ordre alphabétique} en cas d'égalité (BFS, DFS, Dijkstra, Kruskal).
+\item PERT : bien distinguer dates au \textbf{plus tôt} (avant) et au \textbf{plus tard} (arrière), ne pas oublier Début/Fin.
+\item ACM : vérifier absence de cycle à chaque ajout d'arête (Kruskal).
+\item Dijkstra : jamais de poids négatif ; sinon Bellman-Ford.
+\item Fortement connexe : uniquement pour les graphes \textbf{orientés}.
+\item Toujours donner l'arbre/l'arborescence des prédécesseurs si demandé, pas juste les distances.
+\item Relire l'énoncé : orienté ou non ? pondéré ou non ? cela change l'algo à utiliser.
+\end{itemize}
+
+\section*{12. Exercice guidé combiné (ACM + Dijkstra)}
+Même graphe pondéré pour illustrer les deux algorithmes :
+
+\begin{center}
+\begin{tikzpicture}[scale=0.72,transform shape]
+\node[sm] (a) at (0,1) {A};
+\node[sm] (b) at (1.3,1) {B};
+\node[sm] (c) at (0,0) {C};
+\node[sm] (d) at (1.3,0) {D};
+\node[sm] (e) at (2.4,0.5) {E};
+\draw[ed] (a)--(b) node[wt,midway]{2};
+\draw[ed] (a)--(c) node[wt,midway]{6};
+\draw[ed] (b)--(c) node[wt,midway]{3};
+\draw[ed] (b)--(d) node[wt,midway]{8};
+\draw[ed] (c)--(d) node[wt,midway]{1};
+\draw[ed] (c)--(e) node[wt,midway]{5};
+\draw[ed] (d)--(e) node[wt,midway]{4};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{ACM (Kruskal)}
+{\scriptsize Arêtes triées : $CD_1, AB_2, BC_3, DE_4, CE_5, AC_6, BD_8$.}\\
+Ajout : $CD$ ok, $AB$ ok, $BC$ ok (relie les 2 composantes), $DE$ ok (relie $E$) $\to$ 4 arêtes $=n-1$, terminé.\\
+\textbf{ACM} $=\{CD,AB,BC,DE\}$, poids total $=\mathbf{10}$.
+
+\subsection*{Dijkstra depuis A}
+{\scriptsize\begin{tabular}{@{}lllll@{}}
+Visité & $d(A)$ & $d(B)$ & $d(C)$ & $d(D)$/$d(E)$\\
+$A$ & 0 & 2 & 6 & $\infty$ / $\infty$\\
+$B$ & 0 & 2 & 5 & 10 / $\infty$\\
+$C$ & 0 & 2 & 5 & 6 / 10\\
+$D$ & 0 & 2 & 5 & 6 / 10\\
+$E$ & 0 & 2 & 5 & 6/10\\
+\end{tabular}}\\
+Distances finales depuis $A$ : $B{=}2$, $C{=}5$, $D{=}6$, $E{=}10$ (via $A\to B\to C\to D\to E$).\\
+\emph{Remarque} : l'ACM et l'arbre des plus courts chemins depuis $A$ ne sont \textbf{pas les mêmes} ici (l'ACM ne dépend pas d'une origine, Dijkstra si) -- piège classique d'examen.
+
+\end{multicols}
+\end{document}

@@ -25,6 +25,7 @@
 Thumbs.db
 *~
 .directory
+.venv/
 
 # Fichiers web et développement
 node_modules/
