@@ -1,0 +1,46 @@
+•	Complexité(A) = 2n² + 7n + 24
+Suppression des coefficients multiplicateurs :
+n² + n + 24
+Suppression des ajouts ou des soustractions de valeurs constantes :
+n² + n
+Suppression des termes qui ne sont pas dominants :
+n²
+Complexité(A) = Ο(n²)
+L'algorithme A a une complexité quadratique.
+
+•	Complexité(B) = 4n + 3n log(n) + n²
+Suppression des coefficients multiplicateurs :
+n + n log(n) + n²
+Suppression des ajouts ou des soustractions de valeurs constantes :
+n + n log(n) + n²
+Suppression des termes qui ne sont pas dominants :
+n²
+L'algorithme B a une complexité quadratique.
+
+•	Complexité(C) = 7n + 3n log(n) - 2
+Suppression des coefficients multiplicateurs :
+n + n log(n) - 2
+Suppression des ajouts ou des soustractions de valeurs constantes :
+n + n log(n)
+Suppression des termes qui ne sont pas dominants :
+n log(n)
+L'algorithme C a une complexité linéarithmique.
+
+•	Complexité(D) = 7n + log(n) - 7
+Suppression des coefficients multiplicateurs :
+n + log(n) - 7
+Suppression des ajouts ou des soustractions de valeurs constantes :
+n + log(n)
+Suppression des termes qui ne sont pas dominants :
+n
+L'algorithme D a une complexité linéaire.
+
+•	Complexité(E) = 4 + log(n) - 3n(2 + log(n))
+                  = 4 + log(n) - 6n - 3n log(n)
+Suppression des coefficients multiplicateurs :
+4 + log(n) + n + n log(n)
+Suppression des ajouts ou des soustractions de valeurs constantes :
+log(n) + n + n log(n)
+Suppression des termes qui ne sont pas dominants :
+n log(n)
+L'algorithme E a une complexité linéarithmique.

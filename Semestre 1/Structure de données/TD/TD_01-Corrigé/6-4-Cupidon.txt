@@ -1,0 +1,30 @@
+	Est-ce que ces algorithmes réalisent bien le travail souhaité ?
+
+Oui ! Ces 3 algorithmes réalisent bien le travail souhaité.
+Justification : C’est moi qui les ai conçus et codés ;-)… Plus sérieusement : une campagne de tests a été menée et a été concluante.
+
+	Quel est l’ordre de grandeur de la complexité algorithmique de ces trois fonctions ? Réponse justifiée attendue…
+
+•	Méthode 1 :
+La première méthode commence par regarder la première valeur du tableau et recherche à partir de la fin si une valeur permet d’obtenir la somme souhaitée. Si la somme des deux valeurs devient plus petite que l’objectif, ce n’est pas avec la première valeur du tableau que le couple sera réalisé puisqu’il n’y a que des valeurs plus petites que celles déjà testées dans le reste du tableau. Dans ce cas, la seconde valeur du tableau est testée mais plutôt que de recommencer depuis la fin du tableau, la comparaison reprend avec la dernière valeur testée car comme la seconde valeur est plus grande ou égale par rapport à la première, toutes les valeurs qui étaient trop grandes pour la première le sont pour la seconde. Et ainsi de suite.
+Ainsi dans le pire des cas, il y aura autant d’itérations que de valeurs dans le tableau. C’est donc une complexité de l’ordre de O(N) : une complexité linéaire.
+
+•	Méthode 2 :
+La seconde méthode n’utilise pas l’information que le tableau est ordonné par valeurs croissantes. Il prend donc les valeurs les unes après les autres et recherche parmi toutes les valeurs suivantes si l’une d’elle permet d’obtenir la valeur souhaitée. Ainsi, s’il n’existe aucun couple de valeurs dont la somme est la valeur souhaitée : pour la première valeur du tableau, elle est testée avec toutes les valeurs à sa suite (c’est-à-dire N-1 valeurs) ; la seconde avec celles qui la suive (N-2 valeurs)… Jusqu’à l’avant dernière valeur comparée avec la dernière (1 valeur).
+ComplexitéAuPire(Méthode 2) = N-1 + N-2 + … + 1 = ½ ×N×(N-2) = ½N² - N
+Suppression des coefficients multiplicateurs :
+N² + N
+Suppression des ajouts ou des soustractions de valeurs constantes : 
+N² + N
+Suppression des termes qui ne sont pas dominants :
+N²
+Ainsi la complexité au pire est de l’ordre de O(N²) : une complexité quadratique.
+
+•	Méthode 3 :
+La troisième méthode comprend une première boucle parcourant chaque élément du tableau à moins qu’un couple de valeurs permette d’obtenir la somme souhaitée (Ce qui dans le pire des cas n’arrive pas). La seconde boucle effectue une recherche dichotomique pour rechercher la seconde valeur du couple.
+Une recherche dichotomique consiste à tester une valeur au milieu des valeurs à tester. Si la valeur testée est celle recherchée, la boucle se termine. Sinon une nouvelle itération est effectuée avec précédant celle-ci dans le tableau si la valeur tester est trop grande ou avec les valeurs suivantes dans le cas contraire. Ainsi à chaque itération la zone de recherche est divisée par deux. Une recherche dichotomique a une complexité de l’ordre de O(log₂(N)).
+Ainsi la complexité au pire de la méthode 3 est de l’ordre de O(N log₂(N) puisqu’une recherche dichotomique est effectuée pour chaque case du tableau. C’est une complexité linéarithmique ou quasi-linéaire.
+
+	Quel est l’algorithme à privilégier ? Réponse justifiée attendue…
+
+Dans la pratique, si le nombre de valeurs dans le tableau est faible, les trois méthodes réalisent le travail quasiment instantanément. Néanmoins, lorsque le nombre de valeurs devient très conséquent, les temps de traitement sont sensiblement différents. Il faut alors privilégier la méthode 1 ayant la complexité algorithmique la plus faible.

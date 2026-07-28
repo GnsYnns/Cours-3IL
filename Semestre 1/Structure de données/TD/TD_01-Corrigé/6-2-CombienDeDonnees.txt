@@ -1,0 +1,58 @@
+    | 0,1 seconde | 10 minutes      | 1 jour
+----+-------------+-----------------+--------------------
+N   | 100 000 000 | 600 000 000 000 | 86 400 000 000 000
+N²  |      10 000 |         774 596 |          9 295 160
+N³  |         464 |           8 434 |             44 208
+N⁴  |         100 |             880 |              3 048
+N⁵  |          39 |             226 |                612
+2^N |          26 |              39 |                 46
+3^N |          16 |              24 |                 29
+N!  |          11 |              14 |                 16
+
+•	N
+1 000 000 000 opérations / seconde
+1 000 000 000 * 0,1 = 100 000 000 opérations pour 0,1s
+1 000 000 000 * 10 * 60 =  600 000 000 000 opérations pour 10m
+1 000 000 000 * 60 * 60 * 24 = 86 400 000 000 000 opérations pour 1j
+
+•	N²
+1 000 000 000 opérations / seconde
+√100 000 000 = 10 000 opérations pour 0,1s
+√600 000 000 000 ≈ 774 596 opérations pour 10m
+√86 400 000 000 000 ≈ 9 295 160 opérations pour 1j
+
+•	N³
+1 000 000 000 opérations / seconde
+³√100 000 000 ≈ 464 opérations pour 0,1s
+³√600 000 000 000 ≈ 8 434 opérations pour 10m
+³√86 400 000 000 000 ≈ 44 208 opérations pour 1j
+
+•	N⁴
+1 000 000 000 opérations / seconde
+⁴√100 000 000 = 100 opérations pour 0,1s
+⁴√600 000 000 000 ≈ 880 opérations pour 10m
+⁴√86 400 000 000 000 ≈ 3 048 opérations pour 1j
+
+•	N⁵
+1 000 000 000 opérations / seconde
+⁵√100 000 000 ≈ 39 opérations pour 0,1s
+⁵√600 000 000 000 ≈ 226 opérations pour 10m
+⁵√86 400 000 000 000 ≈ 612 opérations pour 1j
+
+•	2^N
+1 000 000 000 opérations / seconde
+log₂(100 000 000) ≈ 26 opérations pour 0,1s
+log₂(600 000 000 000) ≈ 39 opérations pour 10m
+log₂(86 400 000 000 000) ≈ 46 opérations pour 1j
+
+•	3^N
+1 000 000 000 opérations / seconde
+log₃(100 000 000) ≈ 16 opérations pour 0,1s
+log₃(600 000 000 000) ≈ 24 opérations pour 10m
+log₃(86 400 000 000 000) ≈ 29 opérations pour 1j
+
+•	N!
+1 000 000 000 opérations / seconde
+11! = 39 916 800  et 12! = 479 001 600 : 11 opérations pour 0,1s
+14! = 87 178 291 200 et 15! = 1 307 674 368 000 : 14 opérations pour 10m
+16! = 20 922 789 888 000 et 17! = 355 687 428 096 000 : 16 opérations pour 1j

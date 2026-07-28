@@ -1,0 +1,68 @@
+1-a : l'indice de l'enfant gauche est indice du nœud x 2 + 1 : enfantGauche(i) = 2i+1
+1-b : l'indice de l'enfant droit est indice du nœud x 2 + 2 : enfantDroit(i) = 2i+2
+1-c : l'indice du parent est indice du nœud - 1 division enttière par 2 : parent(i) = (i-1)/2
+
+4-a :
+
+Ajout de 7
+7
+
+Ajout de 12
+  12
+ /
+7
+
+Ajout de 8
+  12
+ /  \
+7    8
+
+Ajout de 3
+    12
+   /  \
+  7    8
+ /
+3
+
+Ajout de 15
+    15
+   /  \
+  12   8
+ /  \
+3    7
+
+Ajout de -2
+     15
+   /    \
+  12     8
+ /  \   /
+3    7 -2
+
+Déracinement de 15
+    12
+   /  \
+  7    8
+ / \ 
+3  -2
+
+Déracinement de 12
+    8
+   / \
+  7  -2
+ / 
+3
+
+Déracinement de 8
+  7
+ / \
+3  -2
+
+Déracinement de 7
+  3
+ /
+-2
+
+Déracinement de 3
+-2
+
+Déracinement de -2
