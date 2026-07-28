@@ -1,0 +1,31 @@
+# Python environment for Cours-3IL
+# Usage: python3 setup_python.py   (Linux / macOS)
+#        python setup_python.py    (Windows)
+
+# Core data & visualization
+numpy
+matplotlib
+pandas
+scipy
+
+# Machine learning
+scikit-learn
+
+# TensorFlow/Keras ne sont pas disponibles sur Python 3.13+ pour le moment.
+# Si tu veux les installer, lance le script avec Python 3.12 ou inférieur.
+tensorflow; python_version < "3.13"
+keras; python_version < "3.13"
+
+# Graphs
+networkx
+
+# Statistics
+statsmodels
+
+# Jupyter support
+jupyterlab
+ipykernel
+
+# Utilities
+openpyxl          # Excel export for pandas
+Pillow            # Image loading for keras/tensorflow

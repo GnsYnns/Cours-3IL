@@ -26,10 +26,11 @@ Thumbs.db
 *~
 .directory
 .venv/
+__pycache__/
+*.py[cod]
 
 # Fichiers web et développement
 node_modules/
-.vscode/
 .idea/
 *.swp
 *.swo
@@ -42,11 +43,20 @@ build/
 *.bak
 *.backup
 
+# Fichiers de compilation Java / JVM
+*.class
+*.jar
+*.war
+*.ear
+out/
+target/
+bin/
+.gradle/
+
 #Script
 *.sh
 
 #Fichier LaTeX
-*.log
 *.acn
 *.glg
 *.gls

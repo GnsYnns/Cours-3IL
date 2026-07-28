@@ -1,0 +1,67 @@
+{
+    // ==========================================
+    // 🛡️ OPTIMISATION DISQUE (Vital pour ta VM)
+    // ==========================================
+    // Empêche l'IDE de surveiller les modifications de ces fichiers lourds
+    "files.watcherExclude": {
+        "**/.git/objects/**": true,
+        "**/.git/subtree-cache/**": true,
+        "**/.venv/**": true, // Ignore l'environnement Python
+        "**/__pycache__/**": true,
+        "**/target/**": true,
+        "**/build/**": true,
+        "**/.gradle/**": true,
+        "**/out/**": true,
+        "**/bin/**": true,
+        "**/dist/**": true,
+        "**/.cache/**": true,
+        "**/node_modules/**": true
+    },
+
+    // ==========================================
+    // 🙈 FICHIERS MASQUÉS DE L'ARBORESCENCE
+    // ==========================================
+    // Cache les fichiers de compilation pour garder tes dossiers de cours propres
+    "files.exclude": {
+        // Python
+        "**/__pycache__": true,
+        "**/.venv": false, // On le garde visible s'il faut le modifier
+        // Java
+        "**/*.class": true,
+        "**/*.jar": true,
+        "**/*.war": true,
+        "**/*.ear": true,
+        "**/target": true,
+        "**/build": true,
+        "**/.gradle": true,
+        "**/out": true,
+        "**/bin": true,
+        // LaTeX (Cache tous les fichiers temporaires de compilation)
+        "**/*.aux": true,
+        "**/*.bbl": true,
+        "**/*.blg": true,
+        "**/*.fls": true,
+        "**/*.log": true,
+        "**/*.out": true,
+        "**/*.fdb_latexmk": true,
+        "**/*.synctex.gz": true,
+        "**/*.toc": true,
+
+        // Autres répertoires de build
+        "**/node_modules": true,
+        "**/dist": true,
+        "**/.cache": true
+    },
+
+    // ==========================================
+    // 📓 CONFIGURATION JUPYTER (NOTEBOOKS)
+    // ==========================================
+    // Exécute les notebooks à partir du dossier où ils se trouvent (et non à la racine du projet)
+    "jupyter.notebookFileRoot": "${fileDirname}",
+    
+    // ==========================================
+    // ✍️ CONFIGURATION LATEX
+    // ==========================================
+    // Nettoie automatiquement les fichiers temporaires LaTeX à la fermeture
+    "latex-workshop.latex.autoClean.run": "onBuilt"
+}
