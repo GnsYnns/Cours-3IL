@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """setup_python.py
 
-Crée ou met à jour l'environnement virtuel `.venv` à la racine du repo,
-puis installe/maj les paquets listés dans `requirements.txt`.
+Crée ou met à jour l'environnement virtuel `.venv` dans le dossier parent
+(de setup/env_python), puis installe/maj les paquets listés dans
+`setup/env_python/requirements.txt`.
 
 Gère la contrainte Python de TensorFlow/Keras :
 - Si Python >= 3.13, cherche un interpréteur 3.12/3.11/3.10/3.9.
-- S'il n'en trouvé pas, les paquets TensorFlow/Keras sont ignorés
+- S'il n'en trouve pas, les paquets TensorFlow/Keras sont ignorés
   grâce aux conditions dans requirements.txt.
 
 Usage :
@@ -24,9 +25,10 @@ import subprocess
 import sys
 import venv
 
-REPO_ROOT = os.path.dirname(os.path.abspath(__file__))
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.dirname(SCRIPT_DIR)
 VENV_DIR = os.path.join(REPO_ROOT, ".venv")
-REQUIREMENTS = os.path.join(REPO_ROOT, "requirements.txt")
+REQUIREMENTS = os.path.join(SCRIPT_DIR, "requirements.txt")
 ML_PACKAGES = {"tensorflow", "keras"}
 TF_MAX_PY = (3, 12)
 

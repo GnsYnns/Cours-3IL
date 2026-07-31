@@ -55,6 +55,7 @@ bin/
 
 #Script
 *.sh
+!setup/**/*.sh
 
 #Fichier LaTeX
 *.acn
