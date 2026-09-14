@@ -22,6 +22,7 @@
 - [Navigation par matière](#-navigation-par-matière)
   - [Semestre 1](#-semestre-1)
   - [Semestre 2](#-semestre-2)
+  - [Semestre 3](#-semestre-3)
 - [Contenu des récapitulatifs](#-contenu-des-récapitulatifs)
 - [Guide d’utilisation](#-guide-dutilisation)
 - [Ajouter de nouveaux documents](#-ajouter-de-nouveaux-documents)
@@ -50,12 +51,13 @@ Chaque matière dispose également d’un fichier `Récapitulatif.md` détaillé
 
 | Élément                  | Quantité |
 | ------------------------ | -------: |
-| Semestres documentés     |        2 |
-| Matières disponibles     |       16 |
-| Documents normalisés     |      163 |
+| Semestres documentés     |        3 |
+| Matières disponibles     |       17 |
+| Documents normalisés     |      165 |
 | Récapitulatifs détaillés |       16 |
 | Documents du semestre 1  |       59 |
 | Documents du semestre 2  |      104 |
+| Documents du semestre 3  |        2 |
 
 Les fichiers techniques associés aux TP — code source, archives, jeux de données, modèles entraînés ou images — sont conservés séparément dans des dossiers `Ressources/` et ne sont pas inclus dans le total des documents normalisés.
 
@@ -182,6 +184,14 @@ Plusieurs fichiers représentant le même support peuvent partager un numéro lo
 | **Anglais (S6)**          |    [📝](./Semestre%202/Anglais%20%28S6%29/Récapitulatif.md)     |                         —                         |                         —                         |     [2](./Semestre%202/Anglais%20%28S6%29/TP/)     |                          —                          |
 | **Économie d’entreprise** | [📝](./Semestre%202/Economie%20d%27entreprise/Récapitulatif.md) | [9](./Semestre%202/Economie%20d%27entreprise/CM/) | [6](./Semestre%202/Economie%20d%27entreprise/TD/) | [16](./Semestre%202/Economie%20d%27entreprise/TP/) | [4](./Semestre%202/Economie%20d%27entreprise/Exam/) |
 | **Missions d’entreprise** | [📝](./Semestre%202/Missions%20d%27entreprise/Récapitulatif.md) |                         —                         |                         —                         | [5](./Semestre%202/Missions%20d%27entreprise/TP/)  |                          —                          |
+
+### 🌿 Semestre 3
+
+#### Développement et programmation
+
+| Matière                       |                             Récapitulatif                             |                                       CM                                       | TD  |                                       TP                                       | Exam |
+| ----------------------------- | :-------------------------------------------------------------------: | :----------------------------------------------------------------------------: | :-: | :----------------------------------------------------------------------------: | :--: |
+| **Programmation professionnelle** |                                   —                                   | [1](./Semestre%203/Programmation%20professionnelle/CM/) |  —  | [1](./Semestre%203/Programmation%20professionnelle/TP/) |  —   |
 
 Le nombre affiché dans chaque colonne correspond au nombre de documents directement disponibles dans la catégorie.
 

@@ -6,7 +6,7 @@ echo "========================================================"
 
 # La commande CLI de ton IDE. 
 # Si la commande "devin" ne marche pas, remplace par "code" ou "windsurf" selon l'alias créé par ton IDE.
-CMD="devin --install-extension"
+CMD="windsurf --install-extension"
 
 echo -e "\n🐍 Python & Machine Learning (Keras)"
 $CMD ms-python.python
