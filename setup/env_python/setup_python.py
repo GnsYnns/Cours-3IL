@@ -6,7 +6,7 @@ Crée ou met à jour l'environnement virtuel `.venv` à la racine du dépôt
 `setup/env_python/requirements.txt`.
 
 Gère la contrainte Python de TensorFlow/Keras :
-- Si Python >= 3.13, cherche un interpréteur 3.12/3.11/3.10/3.9.
+- Si Python >= 3.14, cherche un interpréteur 3.13/3.12/3.11/3.10.
 - S'il n'en trouve pas, les paquets TensorFlow/Keras sont ignorés
   grâce aux conditions dans requirements.txt.
 
@@ -31,7 +31,7 @@ REPO_ROOT = os.path.dirname(os.path.dirname(SCRIPT_DIR))
 VENV_DIR = os.path.join(REPO_ROOT, ".venv")
 REQUIREMENTS = os.path.join(SCRIPT_DIR, "requirements.txt")
 ML_PACKAGES = {"tensorflow", "keras"}
-TF_MAX_PY = (3, 12)
+TF_MAX_PY = (3, 13)
 
 
 def run(command, check=True):
@@ -62,13 +62,13 @@ def get_python_version(python):
 def find_compatible_python():
     """Cherche un interpréteur Python compatible avec TensorFlow/Keras."""
     # Du plus récent au plus ancien supporté par TF
-    candidates = ["python3.12", "python3.11", "python3.10", "python3.9"]
+    candidates = ["python3.13", "python3.12", "python3.11", "python3.10"]
     for candidate in candidates:
         path = shutil.which(candidate)
         if not path:
             continue
         version = get_python_version(path)
-        if version and (3, 9) <= version <= TF_MAX_PY:
+        if version and (3, 10) <= version <= TF_MAX_PY:
             print(
                 f"Interpréteur compatible trouvé : {path} ({'.'.join(map(str, version[:3]))})"
             )
@@ -88,7 +88,7 @@ def choose_python():
     parser.add_argument(
         "--force-ml",
         action="store_true",
-        help="Force l'installation de TensorFlow/Keras même sur un venv 3.13+",
+        help="Force l'installation de TensorFlow/Keras même sur un venv 3.14+",
     )
     args = parser.parse_args()
 

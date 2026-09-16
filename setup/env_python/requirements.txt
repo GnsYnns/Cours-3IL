@@ -11,10 +11,10 @@ scipy
 # Machine learning
 scikit-learn
 
-# TensorFlow/Keras ne sont pas disponibles sur Python 3.13+ pour le moment.
-# Si tu veux les installer, lance le script avec Python 3.12 ou inférieur.
-tensorflow; python_version < "3.13"
-keras; python_version < "3.13"
+# TensorFlow/Keras sont disponibles jusqu'à Python 3.13 inclus.
+# Sur une version plus récente, ces dépendances sont ignorées.
+tensorflow; python_version < "3.14"
+keras; python_version < "3.14"
 
 # Graphs
 networkx
