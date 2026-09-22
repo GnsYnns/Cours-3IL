@@ -1,0 +1,93 @@
+\documentclass[10pt,a4paper]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[provide=*,french]{babel}
+\usepackage[expansion=false]{microtype}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage[margin=1.15cm,top=0.95cm,bottom=0.95cm]{geometry}
+\definecolor{hydro}{HTML}{145A75}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.2pt}
+\renewcommand{\arraystretch}{1.08}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{3.5pt}{1.2pt}{\normalfont\normalsize\bfseries\color{hydro}}}
+\makeatother
+\pagestyle{plain}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{hydro} Note de cadrage --- Mise en place du SMSI}\\[-1pt]
+{\bfseries HYDROVAL SA \;|\; Direction générale et Direction financière}\\[-1pt]
+{\small Version du 22 septembre 2026 --- Décision attendue : lancement d'une trajectoire de douze mois}
+\end{center}
+\vspace{-2mm}
+
+\section{Objet de la mission et périmètre retenu}
+\textbf{Objet.} Installer un SMSI proportionné aux risques réels, conforme aux exigences attendues de NIS~2 et pilotable sans poste supplémentaire : gouvernance, analyse et traitement des risques, preuves de contrôle, continuité et amélioration. Le succès n'est pas la certification mais la réduction vérifiable des interruptions, compromissions et pertes de données.
+
+\textbf{Inclus.} Les six processus métier et le processus SI ; 210\,400 dossiers abonnés ; les six sites ; SI de gestion, AQUABILL, annuaire, cloud, réseaux, sauvegardes ; télégestion/SCADA et ses 140 points ; accès distants ; ORVAL, SOFELEC, AQUABILL et Microsoft ; interfaces DPO, RH, QHSE et exploitation. Ce périmètre couvre les actifs dont dépendent eau, assainissement, facturation et obligations contractuelles.
+
+\textbf{Exclus de la première année.} Certification ISO/IEC~27001, refonte complète des automates anciens et sûreté/sécurité sanitaire hors dépendances numériques. Ces chantiers excèdent les moyens et cycles industriels ; ils sont enregistrés comme risques, avec mesures compensatoires et décisions tracées. La frontière IT/OT, les accès physiques aux équipements et la continuité restent inclus : les exclure créerait un angle mort.
+
+\section{Obligations applicables --- synthèse du tableau en dix lignes}
+{\scriptsize
+\begin{tabularx}{\linewidth}{@{}rX@{}}
+1. & RGPD art. 5, 24--25 : responsabilité, intégrité/confidentialité et protection dès la conception.\\
+2. & RGPD art. 28 et 32 : sous-traitants encadrés ; sécurité, résilience, restauration et contrôles adaptés.\\
+3. & RGPD art. 33--35 : registre ; CNIL sous 72 h si risque ; information si risque élevé ; AIPD à jour.\\
+4. & NIS~2 annexe I : eau potable et eaux usées sont des secteurs hautement critiques.\\
+5. & Avec 380 salariés, HYDROVAL est une grande entreprise : \textbf{entité essentielle} au sens de la directive.\\
+6. & NIS~2 art. 20--21 : direction responsable et formée ; dix domaines de gestion des risques à couvrir.\\
+7. & NIS~2 art. 23 : alerte 24 h, notification 72 h, rapport final un mois après connaissance de l'incident.\\
+8. & Réserve au 22/09/2026 : loi française non promulguée ; statut établi, opposabilité/décrets à confirmer.\\
+9. & DSP : continuité, pénalités et exigences cyber des deux renouvellements prévus sous trente mois.\\
+10. & Fournisseurs/assurance : clauses exactes et preuves ; ISO 27001 structure le SMSI mais reste volontaire.\\
+\end{tabularx}
+}
+
+\section{État de maturité constaté}
+Échelle du cours : \textbf{0 non fait ; 1 en cours ; 2 partiellement fait ; 3 fait ; 4 fait et contrôlé}. Une note n'est accordée que si le dossier fournit une preuve ; le tableur annoncé en annexe du CM n'est pas embarqué, donc cette restitution documentaire doit être confirmée en atelier.
+
+{\scriptsize
+\begin{tabularx}{\linewidth}{|X|c|X|}
+\hline
+\textbf{Axe} & \textbf{Niv.} & \textbf{Critère factuel justifiant la note}\\ \hline
+Gouvernance et politique & \textbf{0} & Ni PSSI, RSSI, mandat, instance transverse, objectifs ni revue de direction.\\ \hline
+Risques et conformité & \textbf{0} & Aucune analyse de risques ; registre RGPD ancien ; AIPD non close.\\ \hline
+Sensibilisation et compétences & \textbf{0} & Aucune mission SSI en fiche de poste ni formation sécurité structurée.\\ \hline
+Actifs et documentation & 1 & Inventaire et réseau partiels, non validés, hors OT/cloud ; procédures obsolètes.\\ \hline
+Incidents, détection, réponse & 1 & Incidents enregistrés mais sans cause/impact ; journaux 6--9 j, pas de corrélation.\\ \hline
+Tiers et contrats & 1 & Fournisseurs identifiés, mais clauses sécurité, audit, notification et réversibilité absentes.\\ \hline
+Continuité, sauvegarde, crise & 1 & Sauvegardes existantes ; PRA brouillon, pas d'immuabilité, test complet, PCA ou crise cyber.\\ \hline
+Protection et identités & 2 & Pare-feu/antivirus/MFA partiel, mais 27 admins, comptes dormants et accès distants sans MFA.\\ \hline
+\end{tabularx}
+}
+Les \textbf{trois axes les plus faibles} sont donc gouvernance, risques/conformité et sensibilisation/compétences. Le niveau global est initial et réactif : des outils existent, mais ni maîtrise transverse ni preuve d'efficacité.
+
+\section{Organisation des responsabilités}
+La matrice cible reste légère : \textbf{DG (A)} approuve PSSI, risques résiduels et crise ; \textbf{DAF (A/R sponsor)} tient budget, assurance et contrats ; \textbf{RSSI externe (R méthode/contrôle)} anime risques, conformité et reporting, sans exploiter ; \textbf{RSI (R IT)} met en œuvre ; \textbf{Exploitation (R OT/PCA métier)} répond de la télégestion et des modes dégradés ; \textbf{DPO (R RGPD)}, RH, QHSE et Achats sont consultés selon leur mandat. Le CODIR consacre un point mensuel au risque cyber ; une revue opérationnelle trimestrielle réutilise les instances existantes.
+
+Trois responsabilités sont aujourd'hui non attribuées : \textbf{pilotage du SMSI et alerte DG} ; \textbf{coordination des incidents et notifications} ; \textbf{propriété du PCA/PRA et des exercices}. Elles sont affectées au RSSI externe, au binôme RSSI--DPO sous autorité DG, et à l'exploitation assistée du RSI.
+
+\section{Contraintes et hypothèses}
+\textbf{Contraintes :} cinq personnes au SI, déjà occupées à 70\,\% par l'exploitation ; aucun recrutement ; 24\,000~\texteuro{}/an de dépenses cyber identifiées ; production d'eau prioritaire ; arbitrage par lots indépendants ; deux appels d'offres sous trente mois. La charge interne est donc plafonnée à environ deux jours par mois, planifiée et validée par le DAF.
+
+\textbf{Hypothèses :} aucun statut OIV/OSE antérieur ni exigence inconnue ; inventaires et incidents transmis complets ; TJM externe 1\,100~\texteuro{} HT et valorisation interne 500~\texteuro{}/j ; l'estimation technique réutilise le devis historique de 45\,000~\texteuro{} pour MFA généralisé et sauvegarde immuable. \textbf{À obtenir sous quinze jours :} PJ-01/02/12--14, bilan, contrats et avenants, assurance et questionnaire à rectifier, cahiers des charges DSP, schémas IT/OT, preuves de restauration, coûts/licences et disponibilité nominative des métiers.
+
+\section{Suite proposée --- trajectoire réaliste, non 35 jours consécutifs}
+Le séquencement reprend les échecs observés : HYDRIA a perdu sa facturation cinq semaines ; chez HYDROVAL, MFA et sauvegarde ont été reportés, les incidents sont clos sans cause et le PRA n'est pas testé. On sécurise donc d'abord décision, accès et capacité de reprise, puis on industrialise les preuves.
+
+{\scriptsize
+\begin{tabularx}{\linewidth}{|p{2.05cm}|X|p{1.8cm}|p{1.85cm}|X|}
+\hline
+\textbf{Échéance / jalon} & \textbf{Actions et résultat vérifiable} & \textbf{Charge ext./int.} & \textbf{Budget HT} & \textbf{Exigences couvertes}\\ \hline
+J0--J30\newline \textbf{Décider puis protéger} & Mandats DG/RSSI ; corriger déclaration assureur ; fermer comptes dormants/admins injustifiés ; MFA admins, VPN et tiers ; procédure d'escalade 24/72 h. & 5 j / 3 j, étalés sur 1 mois & 5\,500 \texteuro{} conseil ; licences à chiffrer & ISO 5--6 ; NIS2 20, 21(i--j), 23 ; RGPD 24, 32--34.\\ \hline
+M1--M3\newline \textbf{Connaître puis prioriser} & Périmètre et inventaire IT, OT et cloud validés ; BIA et analyse de risques ; PSSI signée ; RACI, registre d'exigences et plan de traitement arbitrés. & 10 j / 6 j, soit 2 j int./mois & 11\,000 \texteuro{} conseil & ISO 4--7 ; NIS2 21(a,i) ; RGPD 5, 24, 35.\\ \hline
+M3--M6\newline \textbf{Reprendre puis encadrer} & Sauvegarde immuable hors domaine et test complet ; PRA prioritaire AQUABILL et AD ; revue des habilitations ; avenants ORVAL et SOFELEC ; traitement des causes d'incidents. & 10 j / 6 j, soit 2 j int./mois & 11\,000 \texteuro{} + enveloppe technique \textbf{45\,000 \texteuro{}} à revalider & ISO 8 ; NIS2 21(b--d,i--j) ; RGPD 28, 32.\\ \hline
+M6--M12\newline \textbf{Tester puis contrôler} & Pilote segmentation IT/OT ; centralisation des journaux critiques ; PCA/modes dégradés ; exercice rançongiciel ; audit d'efficacité, revue DG et feuille année 2. & 10 j / 4 j, étalés sur 6 mois & 11\,000 \texteuro{} conseil ; IT/OT après étude & ISO 8--10 ; NIS2 21(a--c,f), 23 ; RGPD 32--34.\\ \hline
+\end{tabularx}
+}
+\textbf{Total année 1 : 35 j externes et 19 j internes répartis sur douze mois}, soit 38\,500~\texteuro{} de conseil, 9\,500~\texteuro{} de charge interne valorisée et une enveloppe technique initiale de 45\,000~\texteuro{} à confirmer après devis. Chaque jalon produit une amélioration autonome ; le CODIR peut différer un lot sans annuler les protections précédentes. Décision immédiate demandée : financer J0--J30 et autoriser la collecte des preuves ; décision M3 sur les investissements après analyse de risques.
+
+\end{document}
