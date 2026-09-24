@@ -1,0 +1,68 @@
+Fiche entreprise - MediStock
+IA pour l’entreprise, I2 FA
+
+1
+
+Contexte
+
+MediStock est une entreprise française de 90 salariés qui distribue des dispositifs médicaux et du
+petit matériel médical à environ 600 établissements de santé. Elle possède trois entrepôts régionaux
+et gère environ 15 000 références.
+Depuis quelques années, l’entreprise rencontre des difficultés de gestion des stocks :
+— certaines références sont régulièrement en rupture ;
+— d’autres sont commandées en trop grande quantité et restent longtemps en stock ;
+— certains produits ont une durée de conservation limitée ;
+— les commandes urgentes entraînent des coûts logistiques importants ;
+Le directeur général estime que près de 800 000 € de stock pourraient être optimisés chaque
+année. La direction souhaite lancer un projet d’IA afin d’améliorer la gestion des stocks. Elle dispose
+d’un budget initial de 180 000 € pour un pilote.
+
+2
+
+Données disponibles
+
+Données
+Commandes clients
+Stocks quotidiens
+Achats fournisseurs
+Délais fournisseurs
+Ruptures de stock
+Produits périmés
+Prix des produits
+Promotions
+Informations clients
+
+3
+
+Historique
+6 ans
+5 ans
+5 ans
+4 ans
+3 ans
+4 ans
+5 ans
+2 ans
+5 ans
+
+Qualité
+Bonne
+Bonne
+Bonne
+Moyenne
+Moyenne
+Bonne
+Bonne
+Bonne
+Bonne
+
+Contraintes
+La direction souhaite :
+— réduire les ruptures sans augmenter globalement le niveau de stock ;
+— conserver la possibilité pour les responsables de modifier les recommandations de l’IA ;
+— commencer par un seul entrepôt ;
+— obtenir des résultats en moins de 9 mois ;
+— éviter une solution nécessitant de remplacer l’ERP existant.
+1
+
+

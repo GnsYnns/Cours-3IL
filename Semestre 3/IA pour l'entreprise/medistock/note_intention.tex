@@ -1,0 +1,142 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{\textbf{Note d'intention -- Projet IA MediStock}\\[0.3em]
+\large Optimisation de la gestion des stocks par intelligence artificielle}
+\author{IA pour l'entreprise -- I2 FA}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Contexte et besoin métier}
+
+MediStock est une entreprise française de 90 salariés qui distribue des dispositifs
+médicaux et du petit matériel médical à environ 600 établissements de santé. Elle
+exploite trois entrepôts régionaux et gère environ 15\,000 références.
+
+L'entreprise rencontre des difficultés récurrentes de gestion des stocks :
+\begin{itemize}
+    \item ruptures régulières sur certaines références ;
+    \item surstock sur d'autres références (immobilisation financière) ;
+    \item produits à durée de conservation limitée (pertes par péremption) ;
+    \item commandes urgentes générant des coûts logistiques importants.
+\end{itemize}
+
+La direction estime qu'environ \textbf{800\,000~€ de stock} pourraient être
+optimisés chaque année et alloue un budget de \textbf{180\,000~€} pour un pilote.
+
+\section{Problème formulé}
+
+Conformément à la démarche de cadrage vue en cours, nous partons du besoin métier
+plutôt que de la technologie :
+
+\begin{quote}
+\textit{Comment prévoir la demande et ajuster les niveaux de réapprovisionnement
+afin de réduire les ruptures et les pertes par péremption, sans augmenter le niveau
+global de stock ?}
+\end{quote}
+
+Le problème est répétitif (réapprovisionnement quotidien de 15\,000 références),
+les données historiques existent, et une solution purement déterministe (règles
+fixes) peine à capter la saisonnalité, les promotions et les aléas fournisseurs :
+l'apport d'une IA est donc justifié.
+
+\section{Solution envisagée}
+
+Nous proposons un pilote limité à \textbf{un seul entrepôt}, fondé sur de
+l'\textbf{apprentissage automatique (machine learning)} :
+
+\begin{itemize}
+    \item \textbf{Prévision de la demande} par référence (séries temporelles :
+    modèles de type gradient boosting ou réseaux de neurones selon les résultats) ;
+    \item \textbf{Recommandation de réapprovisionnement} : calcul de stocks de
+    sécurité et points de commande optimisés à partir des prévisions, des délais
+    fournisseurs et des dates de péremption ;
+    \item \textbf{Détection d'alertes} : risques de rupture et de péremption.
+\end{itemize}
+
+Les recommandations restent \textbf{validables et modifiables} par les responsables
+stocks : l'IA propose, l'humain dispose. La solution s'intègre à l'ERP existant par
+échange de données (flux d'import/export ou API), sans remplacement de l'ERP.
+
+\section{Données mobilisées}
+
+\begin{center}
+\begin{tabular}{lcc}
+\hline
+\textbf{Données} & \textbf{Historique} & \textbf{Qualité} \\
+\hline
+Commandes clients      & 6 ans & Bonne \\
+Stocks quotidiens      & 5 ans & Bonne \\
+Achats fournisseurs    & 5 ans & Bonne \\
+Délais fournisseurs    & 4 ans & Moyenne \\
+Ruptures de stock      & 3 ans & Moyenne \\
+Produits périmés       & 4 ans & Bonne \\
+Prix des produits      & 5 ans & Bonne \\
+Promotions             & 2 ans & Bonne \\
+Informations clients   & 5 ans & Bonne \\
+\hline
+\end{tabular}
+\end{center}
+
+L'historique disponible est suffisant pour entraîner des modèles de prévision. Les
+points de vigilance portent sur la qualité des données de délais fournisseurs et de
+ruptures (historique plus court, qualité moyenne).
+
+\section{Contraintes prises en compte}
+
+\begin{itemize}
+    \item Réduire les ruptures \textbf{sans augmenter globalement} le stock ;
+    \item Garder l'humain dans la boucle de décision ;
+    \item Démarrer sur un seul entrepôt (approche incrémentale) ;
+    \item Résultats en moins de \textbf{9 mois} ;
+    \item Pas de remplacement de l'ERP existant.
+\end{itemize}
+
+\section{Indicateurs de succès}
+
+\begin{itemize}
+    \item Taux de rupture de stock (objectif : réduction mesurable) ;
+    \item Valeur moyenne du stock et nombre de références en surstock ;
+    \item Pertes par péremption (en €) ;
+    \item Nombre et coût des commandes urgentes ;
+    \item Taux d'acceptation des recommandations par les responsables ;
+    \item Précision des prévisions (MAPE / WAPE par référence).
+\end{itemize}
+
+Une baseline sera mesurée sur l'entrepôt pilote avant déploiement afin de quantifier
+le gain réel et le retour sur investissement.
+
+\section{Risques identifiés}
+
+\begin{itemize}
+    \item \textbf{Données} : qualité moyenne des délais fournisseurs et ruptures ;
+    historique promotions court (2 ans) ;
+    \item \textbf{Adoption} : rejet possible par les équipes si les recommandations
+    ne sont pas explicables ou trop souvent écartées ;
+    \item \textbf{Dérive} : changement de catalogue, nouveaux fournisseurs,
+    événements exceptionnels (crise sanitaire) dégradant les modèles ;
+    \item \textbf{Périmètre} : tentation d'étendre le pilote avant validation des
+    résultats sur l'entrepôt test.
+\end{itemize}
+
+\section{Calendrier prévisionnel (9 mois)}
+
+\begin{enumerate}
+    \item \textbf{Mois 1--2} : cadrage détaillé, audit et préparation des données,
+    mesure de la baseline ;
+    \item \textbf{Mois 3--5} : développement des modèles de prévision et des règles
+    de recommandation ;
+    \item \textbf{Mois 6--7} : intégration ERP, interface de validation pour les
+    responsables ;
+    \item \textbf{Mois 8--9} : expérimentation en conditions réelles sur l'entrepôt
+    pilote, évaluation et décision de généralisation.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,607 @@
+IA pour l’entreprise
+
+Marie Le Guilly
+leguilly@3il.fr
+
+17 Septembre 2026
+
+Présentation générale du cours
+
+Généralités sur l’IA
+
+Overview
+
+1
+
+Présentation générale du cours
+
+2
+
+Généralités sur l’IA
+
+3
+
+Démarrage d’un projet IA
+
+4
+
+Les phases d’un projet IA
+
+Démarrage d’un projet IA
+
+Les phases d’un projet IA
+
+Présentation générale du cours
+
+Généralités sur l’IA
+
+Démarrage d’un projet IA
+
+Les phases d’un projet IA
+
+1. Présentation générale du
+cours
+
+Présentation générale du cours
+
+Généralités sur l’IA
+
+Format
+
+12 séances de 1h45 au total :
+3 séances de cours
+8 séances de TP
+1 évaluation individuelle
+
+Démarrage d’un projet IA
+
+Les phases d’un projet IA
+
+Présentation générale du cours
+
+Généralités sur l’IA
+
+Démarrage d’un projet IA
+
+Les phases d’un projet IA
+
+Objectifs
+
+Objectifs généraux du cours :
+Réaliser un projet d’intelligence artificielle sous un angle stratégique
+Analyser le contexte opérationnel
+Mesurer la disponibilité des données
+Estimer les coûts et le potentiel de retour sur investissement
+Maı̂triser les différents types d’IA, des techniques d’ingénierie des données
+et des méthodes d’intégration des solutions IA aux processus métier
+
+Présentation générale du cours
+
+Généralités sur l’IA
+
+Démarrage d’un projet IA
+
+2. Généralités sur l’IA
+
+Les phases d’un projet IA
+
+Présentation générale du cours
+
+Généralités sur l’IA
+
+On met quoi derrière le terme “IA” ?
+
+“IA” = Intelligence artificielle ! (incroyable)
+En pratique, on met quoi derrière ce terme ?
+
+Démarrage d’un projet IA
+
+Les phases d’un projet IA
+
+Présentation générale du cours
+
+Généralités sur l’IA
+
+Exemples
+
+ChatGPT est une IA
+Google est une IA
+Terminator est une IA
+
+Démarrage d’un projet IA
+
+Les phases d’un projet IA
+
+Présentation générale du cours
+
+Généralités sur l’IA
+
+Démarrage d’un projet IA
+
+Autres exemples
+
+Netflix utilise de l’IA
+Un thermostat intelligent utilise forcément de l’IA
+Un GPS calcule toujours son itinéraire grâce à l’IA
+
+Les phases d’un projet IA
+
+Présentation générale du cours
+
+Généralités sur l’IA
+
+Démarrage d’un projet IA
+
+Les phases d’un projet IA
+
+Les différents niveaux de l’iA
+
+IA faible programme informatique entraı̂né pour effectuer une tâche
+spécifique
+IA forte IA hypothétique, qui serait doté de toutes les capacités de
+l’intelligence humaine
+Différences
+Existence
+
+Capacités
+
+Apprentissage
+
+IA faible
+Réelle
+Une ou plusieurs tâches
+spécifiques pour lesquelles
+elle a été programmée
+Exemples : traitement du langage
+naturel, analyse de données,
+prédictions ou recommandations,
+génération de contenus
+Basé sur des données créées
+et fournies par l’humain
+
+IA forte
+À l’état théorique
+
+Toutes les tâches dont
+l’humain est capable
+
+Basé sur des données créées
+et fournies par l’humain
++ Apprend de son environnement
+et de ses expériences propres
+
+Présentation générale du cours
+
+Généralités sur l’IA
+
+Démarrage d’un projet IA
+
+Les phases d’un projet IA
+
+Petite histoire de l’IA
+
+Figure – Source : wikipédia (Par Tarjomyar — Travail personnel, CC BY-SA 4.0,
+https ://commons.wikimedia.org/w/index.php ?curid=158857967)
+
+Présentation générale du cours
+
+Généralités sur l’IA
+
+Démarrage d’un projet IA
+
+Les phases d’un projet IA
+
+IA Symbolique
+Principe :
+Utilise des règles logiques codées par l’humain pour raisonner
+Très populaire dans les années 70
+Approche assez rigide, avec formalisation d’un ensemble de règles
+Applications : systèmes experts, calcul symbolique, ontologies,
+démonstrateurs de théorèmes, etc
+Exemples :
+Traduction automatique à partir de règles de
+grammaire et de syntaxe (SYSTRAN 1960)
+Raisonnement logique (prolog)
+Diagnostic médical (MYCIN, 1970)
+Principale limite : rigide, du mal à gérer la compléxité
+
+Présentation générale du cours
+
+Généralités sur l’IA
+
+Démarrage d’un projet IA
+
+Les phases d’un projet IA
+
+IA statistique (bayésienne)
+
+Principe :
+Basée sur les probabilités et
+statistiques
+Prédit ou classe l’incertitude
+Utilisée pour l’analyse de risque et
+la prédiction
+Exemple : utilisation du théorème de
+Bayes pour faire de modèles prédictifs
+
+Figure – Source : wikipédia. By Cmglee Own work, CC BY-SA 3.0, https ://commons.wikimedia.org/w/index.php ?curid=33268427
+
+Présentation générale du cours
+
+Généralités sur l’IA
+
+Démarrage d’un projet IA
+
+Les phases d’un projet IA
+
+Machine Learning
+
+Principe :
+Algorithmes qui apprennent des motifs dans les données pour en tirer des
+inférences
+Nécessaite d’entraı̂ner les modèles sur des données
+ne nécessite pas d’instructions spécifiques
+Peut se baser sur des réseaux de neurones
+Approche très utilisée même si moins populaire que l’IA générative !
+
+Présentation générale du cours
+
+Généralités sur l’IA
+
+Démarrage d’un projet IA
+
+IA connexionniste
+
+Principe :
+Basée sur du deep learning
+Imite le cerveau humain avec les réseaux de neurones
+Approche très utilisée
+En théorie vous êtes déjà experts !
+
+Les phases d’un projet IA
+
+Présentation générale du cours
+
+Généralités sur l’IA
+
+Démarrage d’un projet IA
+
+IA générative
+
+Principe :
+Capable de créer des contenus : images, son, vidéos, code
+Approche la plus populaire en ce moment
+Exemples :
+Générations de textes ou d’images avec ChatGPT
+Dall-E
+⇒ beaucoup d’opportunités, peu de recul sur les risques
+
+Les phases d’un projet IA
+
+Présentation générale du cours
+
+Généralités sur l’IA
+
+Démarrage d’un projet IA
+
+Les phases d’un projet IA
+
+IA agentique
+
+Principe :
+Approche assez récente
+Framework architectural permettant de créer des agents et des systèmes
+multi-agents qui planifient, agissent et apprennent de manière autonome
+Les agents sont spécialisés sur des tâches, et peuvent intéragir
+capacités de raisonnement, de mémoire contextuelle et de prise d’initiative
+en boucle fermée
+⇒ également un manque de recul
+
+Présentation générale du cours
+
+Généralités sur l’IA
+
+Démarrage d’un projet IA
+
+Les phases d’un projet IA
+
+Synthèse
+
+L’IA est une boite à outils, pas une technologie unique
+Tendance à aller sur la dernière techno développée
+Nécessaire de réfléchir au type d’IA la plus adaptée à la tâche considérée
+
+Présentation générale du cours
+
+Généralités sur l’IA
+
+Démarrage d’un projet IA
+
+Les phases d’un projet IA
+
+3. Démarrage d’un projet IA
+
+Présentation générale du cours
+
+Généralités sur l’IA
+
+Démarrage d’un projet IA
+
+Les phases d’un projet IA
+
+Risques et opportunités
+
+Le potentiel de l’IA n’est plus à démontrer :
+Mais les entreprises ont des niveaux de maturité très différents
+Chaque projet va demander de mobiliser des types d’IA spécifiques
+Il faut identifier un retour sur investissement
+⇒ comment mettre en place des projets IA pertinents ?
+
+Présentation générale du cours
+
+Généralités sur l’IA
+
+Démarrage d’un projet IA
+
+Cibler le besoin
+
+Première problématique : réussir à formuler le problème
+Risque principal : foncer pour pouvoir dire “On fait de l’IA”
+Il faut répondre à un besoin réel pour avoir un ROI
+Ne pas choisir le problème en partant de la technologie
+
+Les phases d’un projet IA
+
+Présentation générale du cours
+
+Généralités sur l’IA
+
+Démarrage d’un projet IA
+
+Partir du besoin métier
+
+Un projet doit partir d’un besoin métier ! Attention à différencier :
+Ce que le client dit qu’il veut
+Ce dont il a réellement besoin
+On peut alors :
+le vrai problème à résoudre
+le projet IA à mettre en place
+
+Les phases d’un projet IA
+
+Présentation générale du cours
+
+Généralités sur l’IA
+
+Cadrage de projet IA
+
+Tous les problèmes ne nécessites pas de l’IA !
+Exemple : IA ou pas IA ? et quelle IA ?
+envoyer un mail automatiquement
+générer des devis
+prévoir les ventes
+retrouver un document
+répondre à un client
+détecter une fraude
+
+Démarrage d’un projet IA
+
+Les phases d’un projet IA
+
+Présentation générale du cours
+
+Généralités sur l’IA
+
+Démarrage d’un projet IA
+
+Exemple d’une grille de décision
+
+Une fois le problème identifié, vérifier si on le choisit ou non.
+Liste (non exhaustive) de questions pertinentes :
+Le problème est-il répétitif ?
+Existe-t-il des règles simples ?
+Une IA apportera-t-elle un gain réel ?
+Le coût est-il justifié ?
+
+Les phases d’un projet IA
+
+Présentation générale du cours
+
+Généralités sur l’IA
+
+Démarrage d’un projet IA
+
+Les phases d’un projet IA
+
+Les 5 pourquoi ?
+
+Règle simple : creuser avec cinq pourquoi en partant de la demande initiale.
+Exemple : “on veut un chatbot”
+
+Présentation générale du cours
+
+Généralités sur l’IA
+
+Démarrage d’un projet IA
+
+Les phases d’un projet IA
+
+Cadrage du projet
+
+Avant de foncer bille en tête sur la technique, nécessité de cadrer au
+maximum :
+Quel problème ?
+Qui est concerné ?
+Quelle valeur ?
+Quelles données ?
+Quel type d’IA ?
+Quels risques ?
+Comment mesurer le succès ?
+Exemple : notre service après-vente reçoit une grosse quantité de mail, on veut
+pouvoir automatiquement les trier par importance et les envoyer aux personnes
+concernées, et faire des réponses automatisées sur les cas les plus simples.
+
+Présentation générale du cours
+
+Généralités sur l’IA
+
+Démarrage d’un projet IA
+
+Les phases d’un projet IA
+
+4. Les phases d’un projet IA
+
+Présentation générale du cours
+
+Généralités sur l’IA
+
+Démarrage d’un projet IA
+
+Les phases d’un projet IA
+
+Les niveaux de management du projet
+
+Trois niveaux de gestion du projet :
+Stratégique : chef de projets, chief AI officers, data pilot, etc
+⇒ pour aligner l’IA avec l’organisation globale de l’entreprise
+Tactique : chefs de de projet, product owner, etc
+⇒ pour la gestion court et moyen terme des projets IA
+Technique : architectes, développeurs, etc
+⇒ pour la réalisation concrète
+
+Présentation générale du cours
+
+Généralités sur l’IA
+
+Démarrage d’un projet IA
+
+Définition de la stack technique
+
+Figure – Exemple d’une architecture Azure (source : microsoft)
+
+Les phases d’un projet IA
+
+Présentation générale du cours
+
+Généralités sur l’IA
+
+Démarrage d’un projet IA
+
+Les phases d’un projet IA
+
+Intégration et ingestion des données
+Gestion périodique ou en continue de l’apport de nouvelles données
+Intégration de différentes sources et de formats variés (rapport, ERP,
+CRM, etc)
+Fondamental pour pouvoir nourrir des modèles de données par la suite
+Mise en place de pipeline et d’actions pour faciliter l’intégration
+
+Figure – Des niveaux de qualité variable (source : xkcd)
+
+Présentation générale du cours
+
+Généralités sur l’IA
+
+Démarrage d’un projet IA
+
+Gestion et stockage de données
+Mélange de technos : SQL, NoSQL, DataLakes, etc
+Gestion de l’accès aux données (sécurité, confidentialité)
+Mise en place de catalgogues, de métadonnées
+
+Figure – Exemple d’une architecture de stockage
+
+Les phases d’un projet IA
+
+Présentation générale du cours
+
+Généralités sur l’IA
+
+Démarrage d’un projet IA
+
+Développement logiciel
+
+Pour coder l’architecture globale
+Pour intégrer la logique métier, les workflows, microservices, etc
+Développement des interfaces utilisateurs
+Intégration de CI/CD
+
+Les phases d’un projet IA
+
+Présentation générale du cours
+
+Généralités sur l’IA
+
+Démarrage d’un projet IA
+
+Les phases d’un projet IA
+
+Plateforme IA
+
+Le coeur du projet... mais
+qui ne peut se faire sans le
+reste
+Utilise les données pour
+générer les résultats
+attendus en sortie
+Purement technique, ou
+doté d’interfaces de
+gestion
+
+Figure – Une architecture à ne pas reproduire
+(source : xkcd)
+
+Présentation générale du cours
+
+Généralités sur l’IA
+
+Démarrage d’un projet IA
+
+Les phases d’un projet IA
+
+Elements d’infrastructure
+
+Gestion des serveurs, du
+réseau, etc
+Sécurité, monitoring des
+projets, réponse aux
+pannes
+Détection d’intrusion
+etc
+
+Figure – Le réseau, un problème difficile (source :
+xkcd)
+
+Présentation générale du cours
+
+Généralités sur l’IA
+
+Démarrage d’un projet IA
+
+Les phases d’un projet IA
+
+Quelques généralités
+
+Il n’y a pas de manière unique de gérer un projet IA !
+Gestion de projet IA ̸= IA pour la gestion de projet... mais ça peut être
+complémentaire !
+Un projet IA en entreprise demande de jongler avec de nombreuses
+compétences
+
+Présentation générale du cours
+
+Généralités sur l’IA
+
+Démarrage d’un projet IA
+
+Les phases d’un projet IA
+
+Lancement du TP
+
+Par équipe de 2 :
+Prendre l’un des sujets proposés
+Lister des opportunités IA
+Préparer des questions pour le client (à rendre sur Moodle pour vendredi)
+Faire une première ébauche de plan de projet
+
+
