@@ -1,0 +1,114 @@
+======================================================================
+RAPPORT DE MIGRATION MedistockDB -> SQLite opérationnel
+======================================================================
+
+Base source : /home/yannis/Documents/Cours-3IL/Semestre 3/IA pour l'entreprise/MedistockDB
+Base opérationnelle : /home/yannis/Documents/Cours-3IL/Semestre 3/IA pour l'entreprise/MedistockDB_operationnel/medistock_op.db
+Date d'exécution : 2026-10-02T16:55:19.746429
+
+VOLUMÉTRIE SOURCE
+----------------------------------------------------------------------
+src_produits                             15000 lignes
+src_fournisseurs                           120 lignes
+src_etablissements                         600 lignes
+src_commandes_clients                   120003 lignes
+src_lignes_commande                     300000 lignes
+src_stocks                              200000 lignes
+src_ruptures                              5000 lignes
+src_produits_perimes                     10000 lignes
+
+VOLUMÉTRIE OPÉRATIONNELLE
+----------------------------------------------------------------------
+produits                                 15000 lignes
+fournisseurs                               120 lignes
+etablissements                             600 lignes
+commandes                               120000 lignes
+lignes_commande                         300000 lignes
+stocks                                  200000 lignes
+ruptures                                  5000 lignes
+peremptions                              10000 lignes
+
+ANOMALIES DÉTECTÉES
+----------------------------------------------------------------------
+Nombre total d'anomalies : 4406
+
+Par table :
+  produits                         4164
+  stocks                            217
+  peremptions                        19
+  commandes                           6
+
+Par type :
+  MARGE_NEGATIVE                   4162
+  STOCK_NEGATIF                     217
+  QUANTITE_MANQUANTE                 14
+  DOUBLON_CONTRADICTOIRE              3
+  MONTANT_MANQUANT                    3
+  VALEUR_MANQUANTE                    3
+  QUANTITE_EXTREME                    2
+  PRIX_ACHAT_MANQUANT                 1
+  LIBELLE_VIDE                        1
+
+INDICATEURS CLÉS
+----------------------------------------------------------------------
+alertes_sous_securite                     10 308.00 unité     Observations sous le stock de sécurité
+duree_moyenne_rupture                         10.15 jours     Durée moyenne des ruptures
+impact_estime_ruptures                50 079 301.37 EUR       Impact estimé cumulé des ruptures
+montant_total_commandes             1 204 248 551.54 EUR       Somme des montants totaux renseignés
+nb_commandes                             120 000.00 unité     Commandes uniques après déduplication
+nb_lignes_commande                       300 000.00 unité     Lignes de commande rattachées à une commande et un produit connus
+nb_peremptions                            10 000.00 unité     Événements de péremption
+nb_ruptures                                5 000.00 unité     Événements de rupture
+peremptions_quantite_extreme                   2.00 unité     Péremptions avec quantité extrême
+produits_marge_negative                    4 162.00 unité     Produits avec prix de vente < prix d'achat
+produits_prix_achat_manquant                   1.00 unité     Produits sans prix d'achat
+stock_total_disponible               499 591 517.00 unités    Somme des stocks disponibles
+stocks_negatifs                              217.00 unité     Observations avec stock négatif
+taux_commandes_urgentes                       15.08 %         Part de commandes marquées urgentes
+valeur_detruite_recalculee            25 104 583.69 EUR       Valeur détruite recalculée (imputation)
+valeur_detruite_renseignee            24 824 789.06 EUR       Valeur détruite renseignée
+
+EXEMPLES D'ANOMALIES
+----------------------------------------------------------------------
+  [produits] marge id=PRD00003 -> [MARGE_NEGATIVE] Prix de vente inférieur au prix d'achat
+  [produits] marge id=PRD00006 -> [MARGE_NEGATIVE] Prix de vente inférieur au prix d'achat
+  [produits] marge id=PRD00014 -> [MARGE_NEGATIVE] Prix de vente inférieur au prix d'achat
+  [produits] marge id=PRD00023 -> [MARGE_NEGATIVE] Prix de vente inférieur au prix d'achat
+  [produits] marge id=PRD00025 -> [MARGE_NEGATIVE] Prix de vente inférieur au prix d'achat
+  [produits] marge id=PRD00027 -> [MARGE_NEGATIVE] Prix de vente inférieur au prix d'achat
+  [produits] marge id=PRD00035 -> [MARGE_NEGATIVE] Prix de vente inférieur au prix d'achat
+  [produits] marge id=PRD00037 -> [MARGE_NEGATIVE] Prix de vente inférieur au prix d'achat
+  [produits] marge id=PRD00040 -> [MARGE_NEGATIVE] Prix de vente inférieur au prix d'achat
+  [produits] marge id=PRD00050 -> [MARGE_NEGATIVE] Prix de vente inférieur au prix d'achat
+  [produits] prix_achat id=PRD00051 -> [PRIX_ACHAT_MANQUANT] Prix d'achat manquant
+  [produits] marge id=PRD00053 -> [MARGE_NEGATIVE] Prix de vente inférieur au prix d'achat
+  [produits] marge id=PRD00059 -> [MARGE_NEGATIVE] Prix de vente inférieur au prix d'achat
+  [produits] marge id=PRD00063 -> [MARGE_NEGATIVE] Prix de vente inférieur au prix d'achat
+  [produits] marge id=PRD00064 -> [MARGE_NEGATIVE] Prix de vente inférieur au prix d'achat
+  [produits] marge id=PRD00070 -> [MARGE_NEGATIVE] Prix de vente inférieur au prix d'achat
+  [produits] marge id=PRD00071 -> [MARGE_NEGATIVE] Prix de vente inférieur au prix d'achat
+  [produits] marge id=PRD00073 -> [MARGE_NEGATIVE] Prix de vente inférieur au prix d'achat
+  [produits] marge id=PRD00078 -> [MARGE_NEGATIVE] Prix de vente inférieur au prix d'achat
+  [produits] marge id=PRD00080 -> [MARGE_NEGATIVE] Prix de vente inférieur au prix d'achat
+  [produits] marge id=PRD00084 -> [MARGE_NEGATIVE] Prix de vente inférieur au prix d'achat
+  [produits] marge id=PRD00088 -> [MARGE_NEGATIVE] Prix de vente inférieur au prix d'achat
+  [produits] marge id=PRD00095 -> [MARGE_NEGATIVE] Prix de vente inférieur au prix d'achat
+  [produits] marge id=PRD00100 -> [MARGE_NEGATIVE] Prix de vente inférieur au prix d'achat
+  [produits] libelle id=PRD00101 -> [LIBELLE_VIDE] Libellé absent ou vide
+  [produits] marge id=PRD00102 -> [MARGE_NEGATIVE] Prix de vente inférieur au prix d'achat
+  [produits] marge id=PRD00107 -> [MARGE_NEGATIVE] Prix de vente inférieur au prix d'achat
+  [produits] marge id=PRD00112 -> [MARGE_NEGATIVE] Prix de vente inférieur au prix d'achat
+  [produits] marge id=PRD00116 -> [MARGE_NEGATIVE] Prix de vente inférieur au prix d'achat
+  [produits] marge id=PRD00117 -> [MARGE_NEGATIVE] Prix de vente inférieur au prix d'achat
+  ... et 4376 anomalies supplémentaires dans qualite_journal.
+
+VALIDATION DES CLÉS ÉTRANGÈRES
+----------------------------------------------------------------------
+  commandes.id_etablissement -> etablissements.id_etablissement : OK
+  lignes_commande.id_commande -> commandes.id_commande : OK
+  lignes_commande.id_produit -> produits.id_produit : OK
+  stocks.id_produit -> produits.id_produit : OK
+  ruptures.id_produit -> produits.id_produit : OK
+  peremptions.id_produit -> produits.id_produit : OK
+
+FIN DU RAPPORT

@@ -1,0 +1,337 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\definecolor{mediblue}{HTML}{175A7A}
+\definecolor{medilight}{HTML}{EAF3F7}
+\definecolor{medigreen}{HTML}{3A7D6B}
+\definecolor{alert}{HTML}{A43B32}
+\hypersetup{colorlinks=true,linkcolor=mediblue,urlcolor=mediblue}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{MediStock -- Analyse de données}
+\rhead{Projet IA pour l'entreprise}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlength{\tabcolsep}{7pt}
+\setlength{\LTpre}{0.8em}
+\setlength{\LTpost}{1.2em}
+\renewcommand{\arraystretch}{1.25}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newcommand{\important}[1]{\colorbox{medilight}{\parbox{0.94\linewidth}{#1}}}
+\newcommand{\euro}{\,€}
+\begin{document}
+\renewcommand{\contentsname}{Sommaire}
+
+\begin{titlepage}
+\centering
+\vspace*{2.5cm}
+{\Huge\bfseries\color{mediblue} Analyse des données MediStock\par}
+\vspace{0.6cm}
+{\Large Pilotage des stocks, ruptures et péremptions\par}
+\vspace{1.8cm}
+\rule{0.75\textwidth}{1pt}\par
+\vspace{0.8cm}
+{\large Document d'aide à la décision préparatoire au pilote IA\par}
+\vspace{0.4cm}
+{\large Entrepôt cible : Nord-Est (à rapprocher de l'identifiant ERP)\par}
+\vfill
+\begin{tabular}{rl}
+\textbf{Sources :} & fiche entreprise, réponses client et extractions MedistockDB \\
+\textbf{Périmètre analysé :} & 8 fichiers CSV, 650\,723 enregistrements \\
+\textbf{Date d'analyse :} & 2 octobre 2026 \\
+\textbf{Auteurs :} & Alexandre et Yannis
+\end{tabular}
+\vfill
+{\small Les montants calculés sur les extractions sont des ordres de grandeur à confirmer après correction des anomalies et validation métier.}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Synthèse décisionnelle}
+
+MediStock souhaite réduire prioritairement le \textbf{surstock}, puis les \textbf{pertes par péremption}, tout en limitant les ruptures et les commandes urgentes. La solution attendue est une aide quotidienne à la décision : elle doit anticiper la demande, recommander des quantités de réapprovisionnement explicables et laisser la validation finale aux responsables commerciaux. Le pilote dispose d'un budget de 180\,000\euro{}, doit produire des résultats en moins de neuf mois, ne doit pas remplacer l'ERP et doit porter sur l'entrepôt du Nord-Est.
+
+\vspace{0.4cm}
+\important{\textbf{Conclusion principale.} Les données permettent de construire un prototype analytique et une première segmentation des risques, mais elles ne sont pas encore suffisantes pour entraîner puis évaluer de manière fiable un moteur de réapprovisionnement en production. Les historiques fournis sont partiels, certaines variables déterminantes sont absentes et plusieurs anomalies doivent être corrigées. Une phase de fiabilisation et de mesure de la baseline est donc un prérequis au pilote.}
+
+\subsection*{Constats clés}
+\begin{itemize}
+  \item Les huit fichiers contiennent \textbf{650\,723 lignes} et les relations entre produits, clients et événements ne présentent aucun identifiant orphelin.
+  \item Les commandes représentent 120\,003 lignes, dont \textbf{3 identifiants dupliqués et contradictoires}; 15,1\% des lignes sont marquées urgentes.
+  \item Les stocks contiennent \textbf{217 valeurs négatives} et 10\,308 observations sous le stock de sécurité, soit 5,15\% des relevés.
+  \item Les ruptures totalisent 5\,000 événements, 50\,754 jours cumulés et un impact déclaré de \textbf{50,08 M\euro{}}. Ce montant est très supérieur à l'estimation directionnelle de 800\,000\euro{} annuels et doit être recalibré.
+  \item Les péremptions totalisent une valeur détruite renseignée de \textbf{24,82 M\euro{}}, mais 3 valeurs financières et 14 quantités sont manquantes; deux quantités aberrantes faussent complètement les volumes.
+  \item 4\,162 produits (27,7\%) ont un prix de vente inférieur au prix d'achat. Cette situation peut être réelle pour certains contrats, mais elle requiert une validation avant tout calcul de marge.
+  \item Les distributions sont presque uniformes entre catégories, années et entrepôts. Cette régularité, ainsi que plusieurs valeurs manifestement injectées, suggère un jeu pédagogique ou synthétique : les résultats décrivent le fichier fourni, pas nécessairement l'activité réelle.
+\end{itemize}
+
+\subsection*{Décision recommandée}
+Lancer un pilote en trois paliers : (1) audit et correction des données, (2) baseline et prévision en mode silencieux, (3) recommandations validées humainement. La généralisation ne doit être décidée qu'après comparaison à une règle métier simple sur une période témoin et mesure de la marge nette réellement gagnée.
+
+\section{Besoin métier et questions d'analyse}
+
+\subsection{Contexte opérationnel}
+MediStock distribue environ 15\,000 références à 600 établissements de santé. La fiche initiale mentionne trois entrepôts; la réponse client en mentionne quatre, alors que les données n'en contiennent que trois (Lille, Lyon et Nantes). Cette divergence doit être levée. Les responsables commerciaux déterminent actuellement les réapprovisionnements à partir des historiques, de la saisonnalité et de leur perception des tendances. Les produits à conservation courte et ceux dont le délai fournisseur est long concentrent les difficultés.
+
+Le besoin reformulé est le suivant :
+\begin{quote}
+\textit{Comment prévoir la demande et ajuster les niveaux de réapprovisionnement afin de réduire le surstock, les péremptions et les ruptures, sans accroître la valeur globale du stock, tout en conservant une validation humaine?}
+\end{quote}
+
+\subsection{Questions auxquelles les données doivent répondre}
+\begin{enumerate}
+  \item Quelles références immobilisent le plus de capital au regard de leur demande réelle?
+  \item Quels produits, entrepôts, catégories et périodes concentrent les péremptions?
+  \item Où les niveaux de stock sont-ils insuffisants au regard de la demande et des délais fournisseurs?
+  \item Quelles ruptures entraînent réellement des ventes perdues ou des commandes urgentes?
+  \item Quelle quantité commander, à quelle date et avec quel niveau de confiance?
+  \item Quel gain incrémental la recommandation apporte-t-elle par rapport aux règles actuelles?
+\end{enumerate}
+
+\section{Périmètre et méthode}
+
+L'analyse porte sur les fichiers CSV présents dans MedistockDB. Les contrôles réalisés couvrent la volumétrie, la complétude, l'unicité des clés, l'intégrité référentielle, les bornes numériques, les dates, les incohérences métier et les agrégations descriptives. Les doublons de commandes ont été dédupliqués par identifiant uniquement pour les agrégations annuelles; les autres indicateurs sont calculés sur les lignes brutes sauf mention contraire.
+
+\begin{longtable}{p{3.4cm}rrp{7.2cm}}
+\toprule
+\textbf{Table} & \textbf{Lignes} & \textbf{Colonnes} & \textbf{Usage analytique} \\
+\midrule
+\endhead
+Produits & 15\,000 & 8 & Référentiel, prix, conservation, criticité \\
+Fournisseurs & 120 & 5 & Délais théoriques et taux de service \\
+Établissements & 600 & 5 & Segmentation client et région \\
+Commandes clients & 120\,003 & 5 & Demande, chiffre d'affaires et urgence \\
+Lignes de commande & 300\,000 & 4 & Quantités demandées par produit \\
+Stocks & 200\,000 & 6 & Niveau disponible et stock de sécurité \\
+Ruptures & 5\,000 & 6 & Durée et impact estimé \\
+Produits périmés & 10\,000 & 5 & Quantité et valeur détruite \\
+\midrule
+\textbf{Total} & \textbf{650\,723} & & \\
+\bottomrule
+\end{longtable}
+
+\paragraph{Limite méthodologique.} Les commandes ne portent ni entrepôt d'expédition ni date de livraison; les péremptions ne portent ni entrepôt ni lot; aucun fichier d'achats, de promotions ou de délais réels n'est fourni. Les jointures nécessaires à un calcul causal du surstock, d'une rupture ou d'une recommandation complète ne sont donc pas possibles à ce stade.
+
+\clearpage
+\section{Audit de qualité des données}
+
+\subsection{Complétude et unicité}
+\begin{tabularx}{\textwidth}{p{3.4cm}p{4.1cm}X}
+\toprule
+\textbf{Jeu} & \textbf{Anomalie} & \textbf{Conséquence} \\
+\midrule
+Commandes & 3 montants manquants; 3 identifiants dupliqués avec statut d'urgence contradictoire & Double comptage possible et cible urgence ambiguë \\
+Produits & 1 libellé vide; 1 prix d'achat manquant & Présentation impossible et marge non calculable \\
+Péremptions & 3 valeurs détruites et 14 quantités manquantes & Sous-estimation des pertes et apprentissage incomplet \\
+Stocks & 217 niveaux négatifs & Valeurs non physiques ou conventions ERP non documentées \\
+Péremptions & Quantités extrêmes de 123\,456\,789 et 789\,456\,123 & Moyenne portée à 91\,668 unités contre une médiane de 249 \\
+Produits & 4\,162 prix de vente sous le prix d'achat & Marge négative apparente sur 27,7\% du catalogue \\
+\bottomrule
+\end{tabularx}
+\medskip
+
+Les clés étrangères testées sont cohérentes : aucun produit, établissement ou commande référencé n'est absent de sa table maître. Il s'agit d'un point positif pour l'industrialisation des flux.
+
+\subsection{Couverture temporelle réelle}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Jeu} & \textbf{Période observée} & \textbf{Période annoncée} \\
+\midrule
+Commandes & 01/01/2023 au 04/01/2026 & 6 ans \\
+Stocks & 01/01/2025 au 23/08/2026 & 5 ans \\
+Ruptures & 01/01/2024 au 06/07/2026 & 3 ans \\
+Péremptions & 01/01/2024 au 18/06/2026 & 4 ans \\
+\bottomrule
+\end{tabular}
+\end{center}
+\medskip
+
+Les extractions ne couvrent donc pas les profondeurs historiques annoncées. De plus, certaines dates vont jusqu'en août 2026 tandis que les commandes s'arrêtent début janvier 2026. Selon la date réelle d'extraction, il peut s'agir d'horizons différents ou de données futures. Un horodatage commun et une date de référence doivent être imposés.
+
+\subsection{Cohérence métier et traçabilité}
+\begin{itemize}
+  \item La fiche entreprise annonce trois entrepôts, le client en déclare quatre, et les données en contiennent trois. L'entrepôt du Nord-Est n'est pas explicitement identifié; Lille est une hypothèse, pas une correspondance validée.
+  \item Le fichier fournisseurs n'est relié à aucun produit ni achat. Les délais et taux de service ne peuvent donc pas expliquer les ruptures ou alimenter un point de commande.
+  \item Le montant de commande n'est pas réconciliable avec les lignes, car le prix historique appliqué à la date de commande n'est pas présent.
+  \item Les ruptures ne sont pas enregistrées systématiquement selon le client; les mesures observées sous-estiment probablement le phénomène.
+  \item La confidentialité est présentée comme une contrainte majeure. Les identifiants fournis semblent pseudonymisés, mais les règles de conservation, d'accès et de journalisation restent à définir.
+\end{itemize}
+
+\clearpage
+\section{Analyse descriptive}
+
+\subsection{Commandes et urgence}
+Après déduplication des trois identifiants répétés, l'extraction compte 120\,000 commandes uniques. Sur les lignes brutes, 18\,096 sont marquées urgentes, soit \textbf{15,08\%}. Le montant moyen est de 10\,035,73\euro{} et le montant médian de 10\,042,99\euro{}. Le montant cumulé brut atteint 1,204 milliard d'euros, mais il ne doit pas être interprété comme un chiffre d'affaires comptable avant rapprochement et traitement des valeurs manquantes.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+\textbf{Année} & \textbf{Commandes uniques} & \textbf{Montant cumulé} & \textbf{Urgentes} \\
+\midrule
+2023 & 39\,867 & 400,68 M\euro{} & 6\,009 \\
+2024 & 39\,868 & 400,92 M\euro{} & 5\,937 \\
+2025 & 39\,844 & 398,46 M\euro{} & 6\,089 \\
+2026 (4 jours) & 421 & 4,18 M\euro{} & 59 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\medskip
+
+Les volumes annuels 2023--2025 sont quasi identiques, ce qui ne révèle pas de tendance globale. Une analyse mensuelle par produit et région est nécessaire pour mesurer la saisonnalité évoquée par le client; elle devra distinguer demande normale, contrats longs et opérations commerciales.
+
+\subsection{Stocks}
+Le stock disponible médian est de 2\,498 unités et la moyenne de 2\,497,96. Au total, 10\,308 observations se situent sous le stock de sécurité (5,15\%) et 217 sont négatives (0,11\%).
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Entrepôt} & \textbf{Observations} & \textbf{Stock moyen} & \textbf{Sous sécurité} & \textbf{Négatifs} \\
+\midrule
+Lille & 66\,737 & 2\,507,28 & 3\,389 & 66 \\
+Lyon & 66\,595 & 2\,490,01 & 3\,517 & 87 \\
+Nantes & 66\,668 & 2\,496,56 & 3\,402 & 64 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\medskip
+
+Le relevé n'est pas un stock quotidien complet de chaque référence : 200\,000 lignes sur environ vingt mois sont très inférieures aux quelque 27 millions attendues pour 15\,000 références, trois entrepôts et 600 jours. Il faut déterminer s'il s'agit d'un échantillon. En l'état, la valeur totale immobilisée et le nombre de jours de couverture ne sont pas calculables de façon fiable.
+
+\subsection{Ruptures}
+Les 5\,000 ruptures durent en moyenne 10,15 jours (médiane 10, maximum 19). L'impact estimé cumulé est de 50,08 M\euro{}. Les trois entrepôts présentent des profils presque identiques.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Entrepôt} & \textbf{Ruptures} & \textbf{Durée moyenne} & \textbf{Impact estimé} \\
+\midrule
+Lille & 1\,711 & 10,21 jours & 17,31 M\euro{} \\
+Lyon & 1\,672 & 10,09 jours & 16,53 M\euro{} \\
+Nantes & 1\,617 & 10,15 jours & 16,24 M\euro{} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\medskip
+
+Lille possède le nombre et l'impact les plus élevés, mais l'écart reste faible. Si Lille correspond bien au Nord-Est, ce résultat soutient son choix comme pilote; la densité commerciale indiquée par le client reste cependant le motif principal. L'impact déclaré doit être redéfini : perte de chiffre d'affaires, perte de marge, pénalité contractuelle et commande reportée ne sont pas équivalentes.
+
+\subsection{Péremptions}
+La valeur détruite renseignée atteint 24,82 M\euro{} sur 9\,997 événements valorisés, soit 2\,483\euro{} en moyenne par événement. Les quatre catégories représentent chacune environ un quart des événements et de la valeur. Protection arrive en tête avec 6,35 M\euro{}, devant Consommable (6,20 M\euro{}), Dispositif (6,19 M\euro{}) et Diagnostic (6,08 M\euro{}).
+
+Les quantités ne sont pas exploitables sans nettoyage : la médiane est de 249 unités, le troisième quartile de 371, mais le maximum atteint 789\,456\,123. Les deux valeurs supérieures à 10\,000 expliquent presque tout le volume 2025. La valeur financière, moins sensible à ces deux anomalies, doit être privilégiée provisoirement.
+
+\subsection{Prix et marge}
+Le prix d'achat médian est de 251,86\euro{} et le prix de vente médian de 449,72\euro{}. Toutefois, 4\,162 références ont un prix de vente inférieur au prix d'achat. Avant de prioriser selon la marge, il faut vérifier l'unité de conditionnement, la devise, les remises contractuelles et le caractère historique ou courant des prix. Une marge calculée avec les prix actuels sur des commandes anciennes serait trompeuse.
+
+\clearpage
+\section{Adéquation des données au projet IA}
+
+\begin{longtable}{p{3.2cm}p{4cm}p{4cm}p{3.6cm}}
+\toprule
+\textbf{Fonction} & \textbf{Données disponibles} & \textbf{Manques bloquants} & \textbf{Verdict} \\
+\midrule
+\endhead
+Prévision de demande & Dates et quantités par produit; établissement et région joignables & Historique annoncé non livré; annulations, promotions et contrats absents; entrepôt d'expédition absent & Prototype possible, production prématurée \\
+Risque de rupture & Stocks, seuils de sécurité, événements de rupture & Stocks non exhaustifs; achats et livraisons absents; produit--fournisseur absent & Score exploratoire seulement \\
+Risque de péremption & Événements, quantités, valeur et durée théorique & Lot, date d'entrée, date limite réelle et entrepôt absents & Alerte agrégée, pas de stratégie FEFO fiable \\
+Réapprovisionnement & Demande, stock et délai fournisseur théorique & Pas de lien fournisseur--produit, MOQ, conditionnement, commande d'achat ou délai réel & Non calculable de bout en bout \\
+Mesure du ROI & Montants, urgence, impacts estimés, pertes & Coût des urgences, marge historique, méthode d'impact et coûts du stock absents & Baseline financière non validée \\
+\bottomrule
+\end{longtable}
+
+\subsection{Variables à construire après fiabilisation}
+\begin{itemize}
+  \item demande quotidienne et hebdomadaire par produit, entrepôt, région et type de client;
+  \item retards et variabilité du délai fournisseur par couple produit--fournisseur;
+  \item jours de couverture, rotation, âge du stock et valeur immobilisée;
+  \item proximité de péremption par lot et taux de destruction sur demande;
+  \item indicateurs calendaires, jours fériés, saison, épidémiologie pertinente et contrats;
+  \item fréquence, récence et coût réel des ruptures et urgences;
+  \item classification ABC par valeur et XYZ par variabilité, enrichie de la criticité métier.
+\end{itemize}
+
+\clearpage
+\section{Recommandation analytique et modèle cible}
+
+\subsection{Approche graduelle}
+Une architecture hybride est préférable à un modèle opaque unique.
+\begin{enumerate}
+  \item \textbf{Baseline déterministe :} moyenne mobile saisonnière, seuil actuel et stock de sécurité documenté.
+  \item \textbf{Prévision :} modèle global de gradient boosting avec variables calendaires et commerciales, comparé à des modèles simples par série. Pour les demandes intermittentes, tester Croston/SBA ou une prévision probabiliste adaptée.
+  \item \textbf{Optimisation :} point de commande calculé à partir de la demande pendant le délai, du niveau de service cible, de la variabilité fournisseur, du stock disponible et des commandes en cours.
+  \item \textbf{Péremption :} contrainte FEFO, plafond lié à la demande avant échéance et alerte sur les lots à risque.
+  \item \textbf{Explicabilité :} afficher demande prévue, intervalle de confiance, stock projeté, délai retenu, facteurs principaux et écart à la règle actuelle.
+\end{enumerate}
+
+\subsection{Priorisation des références}
+Le pilote ne doit pas traiter indistinctement 15\,000 produits. Il convient de commencer par trois cohortes :
+\begin{itemize}
+  \item produits à forte valeur immobilisée et faible rotation pour réduire le surstock;
+  \item produits à durée courte ou présentant des destructions répétées;
+  \item produits à délai long ou à ruptures fréquentes, particulièrement ceux à marge élevée.
+\end{itemize}
+Les produits nouveaux, très rares ou dont les données sont invalides doivent rester gérés par règles métier jusqu'à disponibilité d'un historique suffisant.
+
+\subsection{Validation temporelle}
+La validation doit respecter le temps : entraînement sur le passé, validation sur les mois suivants, puis test final non vu. Une validation croisée glissante est recommandée. Les métriques doivent être pondérées par la valeur et comparées à la baseline. Le MAPE ne convient pas aux demandes nulles; WAPE, MAE, biais et pinball loss pour les quantiles sont plus robustes.
+
+\clearpage
+\section{Données complémentaires à obtenir}
+
+\begin{enumerate}
+  \item Historique complet des commandes et lignes sur six ans, avec entrepôt, date de livraison promise/réelle, annulation, reliquat et prix appliqué.
+  \item Stocks quotidiens exhaustifs par produit, lot et entrepôt, avec date d'entrée, date limite, stock réservé et commandes en cours.
+  \item Achats et réceptions sur cinq ans, incluant fournisseur, produit, quantités, dates commandée/prévue/réelle, prix, minimum de commande et conditionnement.
+  \item Table de correspondance produit--fournisseur et définition des fournisseurs alternatifs.
+  \item Promotions, contrats clients et événements calendaires; si pertinent, données épidémiologiques agrégées et licites.
+  \item Coût réel des urgences, coût de possession, pénalités, marge historique et règle de calcul des ventes perdues.
+  \item Documentation des seuils actuels, règles de réapprovisionnement et motifs de modification par les responsables.
+  \item Cartographie ERP/WMS, fréquence et modalités des flux, identifiant officiel de l'entrepôt Nord-Est et clarification du nombre d'entrepôts.
+\end{enumerate}
+
+\clearpage
+\section{Conclusion}
+
+Le jeu MedistockDB constitue un support cohérent pour démontrer une démarche d'analyse, avec un référentiel de 15\,000 produits et des liens intègres entre les principales entités. Il confirme que les enjeux de ruptures, péremptions et stocks peuvent être quantifiés. Il révèle aussi des défauts importants : historiques incomplets, anomalies extrêmes, stocks négatifs, doublons contradictoires, prix incohérents et absence de plusieurs flux indispensables.
+
+Le projet reste pertinent, mais sa réussite dépend moins du choix immédiat d'un algorithme que de la construction d'une donnée quotidienne fiable et d'une baseline financière incontestable. La recommandation est donc de maintenir le pilote de neuf mois sur le Nord-Est, sous réserve d'identifier formellement l'entrepôt, et de conditionner tout déploiement à une expérimentation contrôlée prouvant une baisse du surstock et des pertes sans dégrader le taux de service ni retirer la décision aux équipes.
+
+\clearpage
+\appendix
+\section{Règles de nettoyage prioritaires}
+\begin{longtable}{p{4cm}p{9.5cm}}
+\toprule
+\textbf{Contrôle} & \textbf{Traitement proposé} \\
+\midrule
+Identifiant de commande dupliqué & Rechercher la ligne source; conserver une version canonique; ne jamais résoudre arbitrairement le statut urgence en production \\
+Montant ou prix manquant & Reconstituer depuis la source historisée ou exclure du calcul financier avec indicateur de qualité \\
+Stock négatif & Distinguer dette client, réservation et erreur; créer des champs séparés plutôt que tronquer à zéro \\
+Quantité de péremption extrême & Vérifier unité et saisie; mise en quarantaine au-delà d'une borne métier; ne pas winsoriser sans trace \\
+Prix de vente sous prix d'achat & Vérifier unité, remise, devise et date d'effet; conserver si cas métier validé \\
+Libellé vide & Réalimenter depuis le référentiel maître; bloquer la publication d'une recommandation sans désignation \\
+Dates futures ou périodes discordantes & Documenter la date d'extraction et rejeter toute observation postérieure non prévue \\
+Rupture non déclarée & Déduire un signal technique du stock nul et le rapprocher du registre déclaré sans le remplacer silencieusement \\
+\bottomrule
+\end{longtable}
+
+\clearpage
+\section{Réserves d'interprétation}
+Tous les résultats sont reproductibles à partir des fichiers fournis, mais ils ne constituent ni un audit comptable ni une preuve d'économie. Les sommes d'impact de rupture et de valeur détruite ne doivent pas être additionnées : leurs définitions, périodes et éventuels chevauchements ne sont pas établis. L'estimation de 800\,000\euro{} de potentiel ayant été décrite comme approximative par le client, elle doit être remplacée par une méthode validée par la direction financière avant engagement sur un ROI.
+
+\end{document}
