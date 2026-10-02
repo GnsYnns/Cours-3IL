@@ -29,3 +29,5 @@ ipykernel
 # Utilities
 openpyxl          # Excel export for pandas
 Pillow            # Image loading for keras/tensorflow
+
+setuptools
