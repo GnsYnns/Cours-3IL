@@ -1,0 +1,68 @@
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-CU20-ubuntu-22.04
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:-Tp03_SQL!2026}
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q 'SELECT 1' || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  db-init:
+    image: mcr.microsoft.com/mssql/server:2022-CU20-ubuntu-22.04
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:-Tp03_SQL!2026}
+    volumes:
+      - ./docker/db/init.sql:/init.sql:ro
+    command: ["/opt/mssql-tools18/bin/sqlcmd", "-S", "db", "-U", "sa", "-P", "${MSSQL_SA_PASSWORD:-Tp03_SQL!2026}", "-C", "-i", "/init.sql"]
+    restart: "no"
+
+  films:
+    build: .
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+    environment:
+      DISPLAY: ${DISPLAY}
+      DB_URL: jdbc:sqlserver://db:1433;databaseName=BDD_3IL_FILMS;encrypt=true;trustServerCertificate=true
+      DB_USER: sa
+      DB_PASSWORD: ${MSSQL_SA_PASSWORD:-Tp03_SQL!2026}
+      MAVEN_OPTS: -Dprism.order=sw
+      XAUTHORITY: /root/.Xauthority
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ${XAUTHORITY}:/root/.Xauthority:ro
+    command: ["-Dmain.class=fr.il3.films.ihm.javafx.Ecran"]
+    profiles: ["films"]
+
+  pendu:
+    build: .
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+    environment:
+      DISPLAY: ${DISPLAY}
+      DB_URL: jdbc:sqlserver://db:1433;databaseName=BDD_3IL_FILMS;encrypt=true;trustServerCertificate=true
+      DB_USER: sa
+      DB_PASSWORD: ${MSSQL_SA_PASSWORD:-Tp03_SQL!2026}
+      MAVEN_OPTS: -Dprism.order=sw
+      XAUTHORITY: /root/.Xauthority
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ${XAUTHORITY}:/root/.Xauthority:ro
+    command: ["-Dmain.class=fr.il3.pendu.ihm.javafx.Ecran"]
+    profiles: ["pendu"]
+
+volumes:
+  sqlserver-data:

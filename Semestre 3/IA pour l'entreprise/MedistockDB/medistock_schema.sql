@@ -49,11 +49,11 @@ CREATE TABLE lignes_commande (
 	id_commande VARCHAR(10) NOT NULL,
 	id_produit VARCHAR(10) NOT NULL,
 	quantite INT NOT NULL CHECK (quantite > 0),
-	 
+ 
 	CONSTRAINT fk_ligne_commande
 	FOREIGN KEY (id_commande)
 	REFERENCES commandes(id_commande),
-	 
+	
 	CONSTRAINT fk_ligne_produit
 	FOREIGN KEY (id_produit)
 	REFERENCES produits(id_produit)
@@ -66,11 +66,11 @@ CREATE TABLE stocks_entrepots(CREATE TABLE stocks (
 	date_stock DATE NOT NULL,
 	stock_disponible INT NOT NULL CHECK (stock_disponible >= 0),
 	stock_securite INT NOT NULL CHECK (stock_securite >= 0),
-	 
+	
 	CONSTRAINT fk_stock_entrepot
 	FOREIGN KEY (id_entrepot)
 	REFERENCES entrepots(id_entrepot),
-	 
+	
 	CONSTRAINT fk_stock_produit
 	FOREIGN KEY (id_produit)
 	REFERENCES produits(id_produit)
@@ -112,11 +112,11 @@ CREATE TABLE produits_perimes (
 	date_peremption DATE NOT NULL,
 	quantite_perimee INT NOT NULL CHECK (quantite_perimee > 0),
 	valeur_perdue_eur NUMERIC(12,2) NOT NULL CHECK (valeur_perdue_eur >= 0),
-	 
+	
 	CONSTRAINT fk_perime_produit
 	FOREIGN KEY (id_produit)
 	REFERENCES produits(id_produit),
-	 
+	
 	CONSTRAINT fk_perime_entrepot
 	FOREIGN KEY (id_entrepot)
 	REFERENCES entrepots(id_entrepot)

@@ -1,0 +1,15 @@
+Dune : Partie 1,2020,Denis Villeneuve,155
+Inception,2010,Christopher Nolan,148
+Interstellar,2014,Christopher Nolan,169
+Le Seigneur des Anneaux : La Communauté de l'Anneau,2001,Peter Jackson,178
+Matrix,1999,Lana Wachowski,136
+Titanic,1997,James Cameron,194
+Forrest Gump,1994,Robert Zemeckis,142
+Gladiator,2000,Ridley Scott,155
+Avatar,2009,James Cameron,162
+The Dark Knight,2008,Christopher Nolan,152
+Pulp Fiction,1994,Quentin Tarantino,154
+Retour vers le futur,1985,Robert Zemeckis,116
+Jurassic Park,1993,Steven Spielberg,127
+Fight Club,1999,David Fincher,139
+La La Land,2016,Damien Chazelle,128
