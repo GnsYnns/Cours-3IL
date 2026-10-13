@@ -1,0 +1,11 @@
+version: "3.8"
+
+services:
+  vulnapp:
+    build: .
+    container_name: tp-vulnapp
+    ports:
+      - "8080:80"   # HTTP (pas de HTTPS)
+      - "23:23"     # Telnet
+    volumes:
+      - ./data:/var/www/data

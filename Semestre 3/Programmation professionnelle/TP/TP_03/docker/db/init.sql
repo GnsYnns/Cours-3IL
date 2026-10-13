@@ -27,3 +27,24 @@ BEGIN
         ('interface', 0), ('conteneur', 0), ('cinema', 0);
 END;
 GO
+IF OBJECT_ID('Users', 'U') IS NULL
+BEGIN
+    CREATE TABLE Users(
+        id INT IDENTITY NOT NULL PRIMARY KEY,
+        username VARCHAR(50) NOT NULL UNIQUE,
+        password_hash VARCHAR(128) NOT NULL
+    );
+END;
+GO
+IF OBJECT_ID('Scores', 'U') IS NULL
+BEGIN
+    CREATE TABLE Scores(
+        id INT IDENTITY NOT NULL PRIMARY KEY,
+        user_id INT NOT NULL FOREIGN KEY REFERENCES Users(id),
+        word VARCHAR(15) NOT NULL,
+        won BIT NOT NULL,
+        errors INT NOT NULL,
+        played_at DATETIME NOT NULL DEFAULT GETDATE()
+    );
+END;
+GO

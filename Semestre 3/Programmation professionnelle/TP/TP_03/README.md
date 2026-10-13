@@ -27,7 +27,7 @@ docker compose up -d db
 docker compose up db-init
 ```
 
-Le premier service démarre SQL Server. Le second crée la base `BDD_3IL_FILMS`, la table `Films` et la table `Words`, puis insère les données de départ.
+Le premier service démarre SQL Server. Le second crée la base `BDD_3IL_FILMS`, les tables `Films`, `Words`, `Users` et `Scores`, puis insère les données de départ.
 
 ## Lancer l'application de gestion des films
 
@@ -55,7 +55,13 @@ docker compose logs -f films
 docker compose --profile pendu up pendu
 ```
 
-L'onglet **Jouer** permet de commencer une partie. L'onglet **Dictionnaire** permet d'ajouter ou supprimer des mots.
+Au lancement, un écran de connexion permet de se connecter ou de créer un compte. Les mots de passe sont hashés en SHA-256 avant d'être stockés en base.
+
+Une fois connecté, trois onglets sont disponibles :
+
+- **Jouer** : commencer une partie. Le score est enregistré automatiquement à la fin de chaque partie (victoire ou défaite).
+- **Dictionnaire** : ajouter ou supprimer des mots.
+- **Classement** : consulter le classement général (nombre de victoires par joueur) et son historique personnel de parties.
 
 Pour lancer le pendu en arrière-plan :
 
