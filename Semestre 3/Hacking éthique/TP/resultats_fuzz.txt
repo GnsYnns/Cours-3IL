@@ -1,0 +1,492 @@
+# Fuzzing HTTP - 14/10/2026 11:34:23
+# Cibles : http://10.72.200.1:80 | wordlist /home/yannis/Documents/Cours-3IL/Semestre 3/Hacking éthique/TP/TP03/fuzz-Bo0oM.txt (4842 chemins)
+# Chemins trouvés (4) :
+# Chemin                                   | Code |    Taille | Redirection
+/aspnet_client/                           |  200 |       0 o | 
+/%2e%2e//google.com                       |  403 |     312 o | 
+/Trace.axd                                |  403 |    2579 o | 
+/\..\..\..\..\..\..\..\..\..\etc\passwd   |  403 |     312 o | 
+
+# Fuzzing HTTP - 14/10/2026 11:34:26
+# Cibles : http://10.72.200.5:80 | wordlist /home/yannis/Documents/Cours-3IL/Semestre 3/Hacking éthique/TP/TP03/fuzz-Bo0oM.txt (4842 chemins)
+# Chemins trouvés (4) :
+# Chemin                                   | Code |    Taille | Redirection
+/aspnet_client/                           |  200 |       0 o | 
+/%2e%2e//google.com                       |  403 |     312 o | 
+/Trace.axd                                |  403 |    2579 o | 
+/\..\..\..\..\..\..\..\..\..\etc\passwd   |  403 |     312 o | 
+
+# Fuzzing HTTP - 14/10/2026 11:34:28
+# Cibles : http://10.72.200.8:80 | wordlist /home/yannis/Documents/Cours-3IL/Semestre 3/Hacking éthique/TP/TP03/fuzz-Bo0oM.txt (4842 chemins)
+# Chemins trouvés (4) :
+# Chemin                                   | Code |    Taille | Redirection
+/aspnet_client/                           |  200 |       0 o | 
+/%2e%2e//google.com                       |  403 |     312 o | 
+/Trace.axd                                |  403 |    2627 o | 
+/\..\..\..\..\..\..\..\..\..\etc\passwd   |  403 |     312 o | 
+
+# Fuzzing HTTP - 14/10/2026 11:34:32
+# Cibles : http://10.72.200.9:80 | wordlist /home/yannis/Documents/Cours-3IL/Semestre 3/Hacking éthique/TP/TP03/fuzz-Bo0oM.txt (4842 chemins)
+# Chemins trouvés (4) :
+# Chemin                                   | Code |    Taille | Redirection
+/aspnet_client/                           |  200 |       0 o | 
+/%2e%2e//google.com                       |  403 |     312 o | 
+/Trace.axd                                |  403 |    2579 o | 
+/\..\..\..\..\..\..\..\..\..\etc\passwd   |  403 |     312 o | 
+
+# Fuzzing HTTP - 14/10/2026 11:34:35
+# Cibles : http://10.72.200.16:80 | wordlist /home/yannis/Documents/Cours-3IL/Semestre 3/Hacking éthique/TP/TP03/fuzz-Bo0oM.txt (4842 chemins)
+# Chemins trouvés (4) :
+# Chemin                                   | Code |    Taille | Redirection
+/aspnet_client/                           |  200 |       0 o | 
+/%2e%2e//google.com                       |  403 |     312 o | 
+/Trace.axd                                |  403 |    2579 o | 
+/\..\..\..\..\..\..\..\..\..\etc\passwd   |  403 |     312 o | 
+
+# Fuzzing HTTP - 14/10/2026 11:34:38
+# Cibles : http://10.72.200.17:80 | wordlist /home/yannis/Documents/Cours-3IL/Semestre 3/Hacking éthique/TP/TP03/fuzz-Bo0oM.txt (4842 chemins)
+# Chemins trouvés (4) :
+# Chemin                                   | Code |    Taille | Redirection
+/aspnet_client/                           |  200 |       0 o | 
+/%2e%2e//google.com                       |  403 |     312 o | 
+/Trace.axd                                |  403 |    2579 o | 
+/\..\..\..\..\..\..\..\..\..\etc\passwd   |  403 |     312 o | 
+
+# Fuzzing HTTP - 14/10/2026 11:34:41
+# Cibles : http://10.72.200.21:80 | wordlist /home/yannis/Documents/Cours-3IL/Semestre 3/Hacking éthique/TP/TP03/fuzz-Bo0oM.txt (4842 chemins)
+# Chemins trouvés (4) :
+# Chemin                                   | Code |    Taille | Redirection
+/aspnet_client/                           |  200 |       0 o | 
+/%2e%2e//google.com                       |  403 |     312 o | 
+/Trace.axd                                |  403 |    2579 o | 
+/\..\..\..\..\..\..\..\..\..\etc\passwd   |  403 |     312 o | 
+
+# Fuzzing HTTP - 14/10/2026 11:34:44
+# Cibles : http://10.72.200.23:80 | wordlist /home/yannis/Documents/Cours-3IL/Semestre 3/Hacking éthique/TP/TP03/fuzz-Bo0oM.txt (4842 chemins)
+# Chemins trouvés (4) :
+# Chemin                                   | Code |    Taille | Redirection
+/aspnet_client/                           |  200 |       0 o | 
+/%2e%2e//google.com                       |  403 |     312 o | 
+/Trace.axd                                |  403 |    2579 o | 
+/\..\..\..\..\..\..\..\..\..\etc\passwd   |  403 |     312 o | 
+
+# Fuzzing HTTP - 14/10/2026 11:37:13
+# Cibles : https://10.72.200.27:8443 | wordlist /home/yannis/Documents/Cours-3IL/Semestre 3/Hacking éthique/TP/TP03/fuzz-Bo0oM.txt (4842 chemins)
+# Chemins trouvés (0) :
+# Chemin                                   | Code |    Taille | Redirection
+
+# Fuzzing HTTP - 14/10/2026 11:37:16
+# Cibles : http://10.72.200.31:80 | wordlist /home/yannis/Documents/Cours-3IL/Semestre 3/Hacking éthique/TP/TP03/fuzz-Bo0oM.txt (4842 chemins)
+# Chemins trouvés (4) :
+# Chemin                                   | Code |    Taille | Redirection
+/aspnet_client/                           |  200 |       0 o | 
+/%2e%2e//google.com                       |  403 |     312 o | 
+/Trace.axd                                |  403 |    2579 o | 
+/\..\..\..\..\..\..\..\..\..\etc\passwd   |  403 |     312 o | 
+
+# Fuzzing HTTP - 14/10/2026 11:37:19
+# Cibles : http://10.72.200.33:80 | wordlist /home/yannis/Documents/Cours-3IL/Semestre 3/Hacking éthique/TP/TP03/fuzz-Bo0oM.txt (4842 chemins)
+# Chemins trouvés (30) :
+# Chemin                                   | Code |    Taille | Redirection
+/index.html                               |  200 |   10703 o | 
+/.ht_wsr.txt                              |  403 |     317 o | 
+/.hta                                     |  403 |     317 o | 
+/.htaccess                                |  403 |     317 o | 
+/.htaccess-dev                            |  403 |     317 o | 
+/.htaccess-local                          |  403 |     317 o | 
+/.htaccess-marco                          |  403 |     317 o | 
+/.htaccess.BAK                            |  403 |     317 o | 
+/.htaccess.bak                            |  403 |     317 o | 
+/.htaccess.bak1                           |  403 |     317 o | 
+/.htaccess.old                            |  403 |     317 o | 
+/.htaccess.orig                           |  403 |     317 o | 
+/.htaccess.sample                         |  403 |     317 o | 
+/.htaccess.save                           |  403 |     317 o | 
+/.htaccess.txt                            |  403 |     317 o | 
+/.htaccessBAK                             |  403 |     317 o | 
+/.htaccessOLD                             |  403 |     317 o | 
+/.htaccessOLD2                            |  403 |     317 o | 
+/.htaccess_extra                          |  403 |     317 o | 
+/.htaccess_orig                           |  403 |     317 o | 
+/.htaccess_sc                             |  403 |     317 o | 
+/.htaccess~                               |  403 |     317 o | 
+/.htgroup                                 |  403 |     317 o | 
+/.htpasswd                                |  403 |     317 o | 
+/.htpasswd-old                            |  403 |     317 o | 
+/.htpasswd_test                           |  403 |     317 o | 
+/.htpasswds                               |  403 |     317 o | 
+/.httr-oauth                              |  403 |     317 o | 
+/.htusers                                 |  403 |     317 o | 
+/server-status/                           |  403 |     317 o | 
+
+# Fuzzing HTTP - 14/10/2026 11:37:22
+# Cibles : http://10.72.200.41:80 | wordlist /home/yannis/Documents/Cours-3IL/Semestre 3/Hacking éthique/TP/TP03/fuzz-Bo0oM.txt (4842 chemins)
+# Chemins trouvés (30) :
+# Chemin                                   | Code |    Taille | Redirection
+/index.html                               |  200 |   10703 o | 
+/.ht_wsr.txt                              |  403 |     317 o | 
+/.hta                                     |  403 |     317 o | 
+/.htaccess                                |  403 |     317 o | 
+/.htaccess-dev                            |  403 |     317 o | 
+/.htaccess-local                          |  403 |     317 o | 
+/.htaccess-marco                          |  403 |     317 o | 
+/.htaccess.BAK                            |  403 |     317 o | 
+/.htaccess.bak                            |  403 |     317 o | 
+/.htaccess.bak1                           |  403 |     317 o | 
+/.htaccess.old                            |  403 |     317 o | 
+/.htaccess.orig                           |  403 |     317 o | 
+/.htaccess.sample                         |  403 |     317 o | 
+/.htaccess.save                           |  403 |     317 o | 
+/.htaccess.txt                            |  403 |     317 o | 
+/.htaccessBAK                             |  403 |     317 o | 
+/.htaccessOLD                             |  403 |     317 o | 
+/.htaccessOLD2                            |  403 |     317 o | 
+/.htaccess_extra                          |  403 |     317 o | 
+/.htaccess_orig                           |  403 |     317 o | 
+/.htaccess_sc                             |  403 |     317 o | 
+/.htaccess~                               |  403 |     317 o | 
+/.htgroup                                 |  403 |     317 o | 
+/.htpasswd                                |  403 |     317 o | 
+/.htpasswd-old                            |  403 |     317 o | 
+/.htpasswd_test                           |  403 |     317 o | 
+/.htpasswds                               |  403 |     317 o | 
+/.httr-oauth                              |  403 |     317 o | 
+/.htusers                                 |  403 |     317 o | 
+/server-status/                           |  403 |     317 o | 
+
+# Fuzzing HTTP - 14/10/2026 11:37:24
+# Cibles : http://10.72.200.44:80 | wordlist /home/yannis/Documents/Cours-3IL/Semestre 3/Hacking éthique/TP/TP03/fuzz-Bo0oM.txt (4842 chemins)
+# Chemins trouvés (4) :
+# Chemin                                   | Code |    Taille | Redirection
+/aspnet_client/                           |  200 |       0 o | 
+/%2e%2e//google.com                       |  403 |     312 o | 
+/Trace.axd                                |  403 |    2579 o | 
+/\..\..\..\..\..\..\..\..\..\etc\passwd   |  403 |     312 o | 
+
+# Fuzzing HTTP - 14/10/2026 11:37:27
+# Cibles : http://10.72.200.48:80 | wordlist /home/yannis/Documents/Cours-3IL/Semestre 3/Hacking éthique/TP/TP03/fuzz-Bo0oM.txt (4842 chemins)
+# Chemins trouvés (4) :
+# Chemin                                   | Code |    Taille | Redirection
+/aspnet_client/                           |  200 |       0 o | 
+/%2e%2e//google.com                       |  403 |     312 o | 
+/Trace.axd                                |  403 |    2579 o | 
+/\..\..\..\..\..\..\..\..\..\etc\passwd   |  403 |     312 o | 
+
+# Fuzzing HTTP - 14/10/2026 11:37:32
+# Cibles : http://10.72.200.74:8000 | wordlist /home/yannis/Documents/Cours-3IL/Semestre 3/Hacking éthique/TP/TP03/fuzz-Bo0oM.txt (4842 chemins)
+# Chemins trouvés (0) :
+# Chemin                                   | Code |    Taille | Redirection
+
+# Fuzzing HTTP - 14/10/2026 11:37:35
+# Cibles : http://10.72.200.75:80 | wordlist /home/yannis/Documents/Cours-3IL/Semestre 3/Hacking éthique/TP/TP03/fuzz-Bo0oM.txt (4842 chemins)
+# Chemins trouvés (39) :
+# Chemin                                   | Code |    Taille | Redirection
+/doc/                                     |  200 |  114157 o | 
+/index.php                                |  200 |     891 o | 
+/phpMyAdmin/                              |  200 |    4145 o | 
+/phpMyAdmin/index.php                     |  200 |    4145 o | 
+/phpinfo                                  |  200 |   48224 o | 
+/phpinfo.php                              |  200 |   48236 o | 
+/test/                                    |  200 |     883 o | 
+/test                                     |  301 |     316 o | http://10.72.200.75/test/
+/tikiwiki                                 |  301 |     320 o | http://10.72.200.75/tikiwiki/
+/.ht_wsr.txt                              |  403 |     296 o | 
+/.hta                                     |  403 |     289 o | 
+/.htaccess                                |  403 |     294 o | 
+/.htaccess-dev                            |  403 |     298 o | 
+/.htaccess-local                          |  403 |     300 o | 
+/.htaccess-marco                          |  403 |     300 o | 
+/.htaccess.BAK                            |  403 |     298 o | 
+/.htaccess.bak                            |  403 |     298 o | 
+/.htaccess.bak1                           |  403 |     299 o | 
+/.htaccess.old                            |  403 |     298 o | 
+/.htaccess.orig                           |  403 |     299 o | 
+/.htaccess.sample                         |  403 |     301 o | 
+/.htaccess.save                           |  403 |     299 o | 
+/.htaccess.txt                            |  403 |     298 o | 
+/.htaccessBAK                             |  403 |     297 o | 
+/.htaccessOLD                             |  403 |     297 o | 
+/.htaccessOLD2                            |  403 |     298 o | 
+/.htaccess_extra                          |  403 |     300 o | 
+/.htaccess_orig                           |  403 |     299 o | 
+/.htaccess_sc                             |  403 |     297 o | 
+/.htaccess~                               |  403 |     295 o | 
+/.htgroup                                 |  403 |     293 o | 
+/.htpasswd                                |  403 |     294 o | 
+/.htpasswd-old                            |  403 |     298 o | 
+/.htpasswd_test                           |  403 |     299 o | 
+/.htpasswds                               |  403 |     295 o | 
+/.httr-oauth                              |  403 |     296 o | 
+/.htusers                                 |  403 |     293 o | 
+/cgi-bin/                                 |  403 |     293 o | 
+/server-status/                           |  403 |     299 o | 
+
+# Fuzzing HTTP - 14/10/2026 11:37:38
+# Cibles : http://10.72.200.76:80 | wordlist /home/yannis/Documents/Cours-3IL/Semestre 3/Hacking éthique/TP/TP03/fuzz-Bo0oM.txt (4842 chemins)
+# Chemins trouvés (39) :
+# Chemin                                   | Code |    Taille | Redirection
+/doc/                                     |  200 |  114157 o | 
+/index.php                                |  200 |     891 o | 
+/phpMyAdmin/                              |  200 |    4145 o | 
+/phpMyAdmin/index.php                     |  200 |    4145 o | 
+/phpinfo                                  |  200 |   48224 o | 
+/phpinfo.php                              |  200 |   48236 o | 
+/test/                                    |  200 |     883 o | 
+/test                                     |  301 |     316 o | http://10.72.200.76/test/
+/tikiwiki                                 |  301 |     320 o | http://10.72.200.76/tikiwiki/
+/.ht_wsr.txt                              |  403 |     296 o | 
+/.hta                                     |  403 |     289 o | 
+/.htaccess                                |  403 |     294 o | 
+/.htaccess-dev                            |  403 |     298 o | 
+/.htaccess-local                          |  403 |     300 o | 
+/.htaccess-marco                          |  403 |     300 o | 
+/.htaccess.BAK                            |  403 |     298 o | 
+/.htaccess.bak                            |  403 |     298 o | 
+/.htaccess.bak1                           |  403 |     299 o | 
+/.htaccess.old                            |  403 |     298 o | 
+/.htaccess.orig                           |  403 |     299 o | 
+/.htaccess.sample                         |  403 |     301 o | 
+/.htaccess.save                           |  403 |     299 o | 
+/.htaccess.txt                            |  403 |     298 o | 
+/.htaccessBAK                             |  403 |     297 o | 
+/.htaccessOLD                             |  403 |     297 o | 
+/.htaccessOLD2                            |  403 |     298 o | 
+/.htaccess_extra                          |  403 |     300 o | 
+/.htaccess_orig                           |  403 |     299 o | 
+/.htaccess_sc                             |  403 |     297 o | 
+/.htaccess~                               |  403 |     295 o | 
+/.htgroup                                 |  403 |     293 o | 
+/.htpasswd                                |  403 |     294 o | 
+/.htpasswd-old                            |  403 |     298 o | 
+/.htpasswd_test                           |  403 |     299 o | 
+/.htpasswds                               |  403 |     295 o | 
+/.httr-oauth                              |  403 |     296 o | 
+/.htusers                                 |  403 |     293 o | 
+/cgi-bin/                                 |  403 |     293 o | 
+/server-status/                           |  403 |     299 o | 
+
+# Fuzzing HTTP - 14/10/2026 11:37:41
+# Cibles : http://10.72.200.77:80 | wordlist /home/yannis/Documents/Cours-3IL/Semestre 3/Hacking éthique/TP/TP03/fuzz-Bo0oM.txt (4842 chemins)
+# Chemins trouvés (39) :
+# Chemin                                   | Code |    Taille | Redirection
+/doc/                                     |  200 |  114157 o | 
+/index.php                                |  200 |     891 o | 
+/phpMyAdmin/                              |  200 |    4145 o | 
+/phpMyAdmin/index.php                     |  200 |    4145 o | 
+/phpinfo                                  |  200 |   48224 o | 
+/phpinfo.php                              |  200 |   48236 o | 
+/test/                                    |  200 |     883 o | 
+/test                                     |  301 |     316 o | http://10.72.200.77/test/
+/tikiwiki                                 |  301 |     320 o | http://10.72.200.77/tikiwiki/
+/.ht_wsr.txt                              |  403 |     296 o | 
+/.hta                                     |  403 |     289 o | 
+/.htaccess                                |  403 |     294 o | 
+/.htaccess-dev                            |  403 |     298 o | 
+/.htaccess-local                          |  403 |     300 o | 
+/.htaccess-marco                          |  403 |     300 o | 
+/.htaccess.BAK                            |  403 |     298 o | 
+/.htaccess.bak                            |  403 |     298 o | 
+/.htaccess.bak1                           |  403 |     299 o | 
+/.htaccess.old                            |  403 |     298 o | 
+/.htaccess.orig                           |  403 |     299 o | 
+/.htaccess.sample                         |  403 |     301 o | 
+/.htaccess.save                           |  403 |     299 o | 
+/.htaccess.txt                            |  403 |     298 o | 
+/.htaccessBAK                             |  403 |     297 o | 
+/.htaccessOLD                             |  403 |     297 o | 
+/.htaccessOLD2                            |  403 |     298 o | 
+/.htaccess_extra                          |  403 |     300 o | 
+/.htaccess_orig                           |  403 |     299 o | 
+/.htaccess_sc                             |  403 |     297 o | 
+/.htaccess~                               |  403 |     295 o | 
+/.htgroup                                 |  403 |     293 o | 
+/.htpasswd                                |  403 |     294 o | 
+/.htpasswd-old                            |  403 |     298 o | 
+/.htpasswd_test                           |  403 |     299 o | 
+/.htpasswds                               |  403 |     295 o | 
+/.httr-oauth                              |  403 |     296 o | 
+/.htusers                                 |  403 |     293 o | 
+/cgi-bin/                                 |  403 |     293 o | 
+/server-status/                           |  403 |     299 o | 
+
+# Fuzzing HTTP - 14/10/2026 11:37:43
+# Cibles : http://10.72.200.78:80 | wordlist /home/yannis/Documents/Cours-3IL/Semestre 3/Hacking éthique/TP/TP03/fuzz-Bo0oM.txt (4842 chemins)
+# Chemins trouvés (39) :
+# Chemin                                   | Code |    Taille | Redirection
+/doc/                                     |  200 |  114157 o | 
+/index.php                                |  200 |     891 o | 
+/phpMyAdmin/                              |  200 |    4145 o | 
+/phpMyAdmin/index.php                     |  200 |    4145 o | 
+/phpinfo                                  |  200 |   48224 o | 
+/phpinfo.php                              |  200 |   48236 o | 
+/test/                                    |  200 |     883 o | 
+/test                                     |  301 |     316 o | http://10.72.200.78/test/
+/tikiwiki                                 |  301 |     320 o | http://10.72.200.78/tikiwiki/
+/.ht_wsr.txt                              |  403 |     296 o | 
+/.hta                                     |  403 |     289 o | 
+/.htaccess                                |  403 |     294 o | 
+/.htaccess-dev                            |  403 |     298 o | 
+/.htaccess-local                          |  403 |     300 o | 
+/.htaccess-marco                          |  403 |     300 o | 
+/.htaccess.BAK                            |  403 |     298 o | 
+/.htaccess.bak                            |  403 |     298 o | 
+/.htaccess.bak1                           |  403 |     299 o | 
+/.htaccess.old                            |  403 |     298 o | 
+/.htaccess.orig                           |  403 |     299 o | 
+/.htaccess.sample                         |  403 |     301 o | 
+/.htaccess.save                           |  403 |     299 o | 
+/.htaccess.txt                            |  403 |     298 o | 
+/.htaccessBAK                             |  403 |     297 o | 
+/.htaccessOLD                             |  403 |     297 o | 
+/.htaccessOLD2                            |  403 |     298 o | 
+/.htaccess_extra                          |  403 |     300 o | 
+/.htaccess_orig                           |  403 |     299 o | 
+/.htaccess_sc                             |  403 |     297 o | 
+/.htaccess~                               |  403 |     295 o | 
+/.htgroup                                 |  403 |     293 o | 
+/.htpasswd                                |  403 |     294 o | 
+/.htpasswd-old                            |  403 |     298 o | 
+/.htpasswd_test                           |  403 |     299 o | 
+/.htpasswds                               |  403 |     295 o | 
+/.httr-oauth                              |  403 |     296 o | 
+/.htusers                                 |  403 |     293 o | 
+/cgi-bin/                                 |  403 |     293 o | 
+/server-status/                           |  403 |     299 o | 
+
+# Fuzzing HTTP - 14/10/2026 11:37:46
+# Cibles : http://10.72.200.80:80 | wordlist /home/yannis/Documents/Cours-3IL/Semestre 3/Hacking éthique/TP/TP03/fuzz-Bo0oM.txt (4842 chemins)
+# Chemins trouvés (39) :
+# Chemin                                   | Code |    Taille | Redirection
+/doc/                                     |  200 |  114157 o | 
+/index.php                                |  200 |     891 o | 
+/phpMyAdmin/                              |  200 |    4145 o | 
+/phpMyAdmin/index.php                     |  200 |    4145 o | 
+/phpinfo                                  |  200 |   48224 o | 
+/phpinfo.php                              |  200 |   48236 o | 
+/test/                                    |  200 |     883 o | 
+/test                                     |  301 |     316 o | http://10.72.200.80/test/
+/tikiwiki                                 |  301 |     320 o | http://10.72.200.80/tikiwiki/
+/.ht_wsr.txt                              |  403 |     296 o | 
+/.hta                                     |  403 |     289 o | 
+/.htaccess                                |  403 |     294 o | 
+/.htaccess-dev                            |  403 |     298 o | 
+/.htaccess-local                          |  403 |     300 o | 
+/.htaccess-marco                          |  403 |     300 o | 
+/.htaccess.BAK                            |  403 |     298 o | 
+/.htaccess.bak                            |  403 |     298 o | 
+/.htaccess.bak1                           |  403 |     299 o | 
+/.htaccess.old                            |  403 |     298 o | 
+/.htaccess.orig                           |  403 |     299 o | 
+/.htaccess.sample                         |  403 |     301 o | 
+/.htaccess.save                           |  403 |     299 o | 
+/.htaccess.txt                            |  403 |     298 o | 
+/.htaccessBAK                             |  403 |     297 o | 
+/.htaccessOLD                             |  403 |     297 o | 
+/.htaccessOLD2                            |  403 |     298 o | 
+/.htaccess_extra                          |  403 |     300 o | 
+/.htaccess_orig                           |  403 |     299 o | 
+/.htaccess_sc                             |  403 |     297 o | 
+/.htaccess~                               |  403 |     295 o | 
+/.htgroup                                 |  403 |     293 o | 
+/.htpasswd                                |  403 |     294 o | 
+/.htpasswd-old                            |  403 |     298 o | 
+/.htpasswd_test                           |  403 |     299 o | 
+/.htpasswds                               |  403 |     295 o | 
+/.httr-oauth                              |  403 |     296 o | 
+/.htusers                                 |  403 |     293 o | 
+/cgi-bin/                                 |  403 |     293 o | 
+/server-status/                           |  403 |     299 o | 
+
+# Fuzzing HTTP - 14/10/2026 11:37:49
+# Cibles : http://10.72.200.83:80 | wordlist /home/yannis/Documents/Cours-3IL/Semestre 3/Hacking éthique/TP/TP03/fuzz-Bo0oM.txt (4842 chemins)
+# Chemins trouvés (39) :
+# Chemin                                   | Code |    Taille | Redirection
+/doc/                                     |  200 |  114157 o | 
+/index.php                                |  200 |     891 o | 
+/phpMyAdmin/                              |  200 |    4145 o | 
+/phpMyAdmin/index.php                     |  200 |    4145 o | 
+/phpinfo                                  |  200 |   48224 o | 
+/phpinfo.php                              |  200 |   48236 o | 
+/test/                                    |  200 |     883 o | 
+/test                                     |  301 |     316 o | http://10.72.200.83/test/
+/tikiwiki                                 |  301 |     320 o | http://10.72.200.83/tikiwiki/
+/.ht_wsr.txt                              |  403 |     296 o | 
+/.hta                                     |  403 |     289 o | 
+/.htaccess                                |  403 |     294 o | 
+/.htaccess-dev                            |  403 |     298 o | 
+/.htaccess-local                          |  403 |     300 o | 
+/.htaccess-marco                          |  403 |     300 o | 
+/.htaccess.BAK                            |  403 |     298 o | 
+/.htaccess.bak                            |  403 |     298 o | 
+/.htaccess.bak1                           |  403 |     299 o | 
+/.htaccess.old                            |  403 |     298 o | 
+/.htaccess.orig                           |  403 |     299 o | 
+/.htaccess.sample                         |  403 |     301 o | 
+/.htaccess.save                           |  403 |     299 o | 
+/.htaccess.txt                            |  403 |     298 o | 
+/.htaccessBAK                             |  403 |     297 o | 
+/.htaccessOLD                             |  403 |     297 o | 
+/.htaccessOLD2                            |  403 |     298 o | 
+/.htaccess_extra                          |  403 |     300 o | 
+/.htaccess_orig                           |  403 |     299 o | 
+/.htaccess_sc                             |  403 |     297 o | 
+/.htaccess~                               |  403 |     295 o | 
+/.htgroup                                 |  403 |     293 o | 
+/.htpasswd                                |  403 |     294 o | 
+/.htpasswd-old                            |  403 |     298 o | 
+/.htpasswd_test                           |  403 |     299 o | 
+/.htpasswds                               |  403 |     295 o | 
+/.httr-oauth                              |  403 |     296 o | 
+/.htusers                                 |  403 |     293 o | 
+/cgi-bin/                                 |  403 |     293 o | 
+/server-status/                           |  403 |     299 o | 
+
+# Fuzzing HTTP - 14/10/2026 11:37:52
+# Cibles : http://10.72.200.86:80 | wordlist /home/yannis/Documents/Cours-3IL/Semestre 3/Hacking éthique/TP/TP03/fuzz-Bo0oM.txt (4842 chemins)
+# Chemins trouvés (39) :
+# Chemin                                   | Code |    Taille | Redirection
+/doc/                                     |  200 |  114157 o | 
+/index.php                                |  200 |     891 o | 
+/phpMyAdmin/                              |  200 |    4145 o | 
+/phpMyAdmin/index.php                     |  200 |    4145 o | 
+/phpinfo                                  |  200 |   48224 o | 
+/phpinfo.php                              |  200 |   48236 o | 
+/test/                                    |  200 |     883 o | 
+/test                                     |  301 |     316 o | http://10.72.200.86/test/
+/tikiwiki                                 |  301 |     320 o | http://10.72.200.86/tikiwiki/
+/.ht_wsr.txt                              |  403 |     296 o | 
+/.hta                                     |  403 |     289 o | 
+/.htaccess                                |  403 |     294 o | 
+/.htaccess-dev                            |  403 |     298 o | 
+/.htaccess-local                          |  403 |     300 o | 
+/.htaccess-marco                          |  403 |     300 o | 
+/.htaccess.BAK                            |  403 |     298 o | 
+/.htaccess.bak                            |  403 |     298 o | 
+/.htaccess.bak1                           |  403 |     299 o | 
+/.htaccess.old                            |  403 |     298 o | 
+/.htaccess.orig                           |  403 |     299 o | 
+/.htaccess.sample                         |  403 |     301 o | 
+/.htaccess.save                           |  403 |     299 o | 
+/.htaccess.txt                            |  403 |     298 o | 
+/.htaccessBAK                             |  403 |     297 o | 
+/.htaccessOLD                             |  403 |     297 o | 
+/.htaccessOLD2                            |  403 |     298 o | 
+/.htaccess_extra                          |  403 |     300 o | 
+/.htaccess_orig                           |  403 |     299 o | 
+/.htaccess_sc                             |  403 |     297 o | 
+/.htaccess~                               |  403 |     295 o | 
+/.htgroup                                 |  403 |     293 o | 
+/.htpasswd                                |  403 |     294 o | 
+/.htpasswd-old                            |  403 |     298 o | 
+/.htpasswd_test                           |  403 |     299 o | 
+/.htpasswds                               |  403 |     295 o | 
+/.httr-oauth                              |  403 |     296 o | 
+/.htusers                                 |  403 |     293 o | 
+/cgi-bin/                                 |  403 |     293 o | 
+/server-status/                           |  403 |     299 o | 
+
+# Fuzzing HTTP - 14/10/2026 11:37:57
+# Cibles : http://10.72.200.87:8000 | wordlist /home/yannis/Documents/Cours-3IL/Semestre 3/Hacking éthique/TP/TP03/fuzz-Bo0oM.txt (4842 chemins)
+# Chemins trouvés (0) :
+# Chemin                                   | Code |    Taille | Redirection
+

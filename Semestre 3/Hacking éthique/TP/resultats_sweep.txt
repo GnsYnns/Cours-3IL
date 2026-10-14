@@ -1,0 +1,43 @@
+# Ping sweep - 14/10/2026 11:34:19
+# Cibles : 10.72.200.0/24
+# Hôtes actifs (38) :
+# IP              | Nom d hote                       |   Latence | TTL | OS probable
+10.72.200.1      | 72SE12-59MRZS2.ad.campus-eni.fr  |    3.09 ms | 128 | Windows
+10.72.200.2      | 72SE37-9Q165M2.ad.campus-eni.fr  |    3.27 ms | 128 | Windows
+10.72.200.4      | 72SE37-D9LRZS2.ad.campus-eni.fr  |    3.13 ms | 128 | Windows
+10.72.200.5      | 72SE12-HGMRZS2.ad.campus-eni.fr  |    3.17 ms | 128 | Windows
+10.72.200.8      | 12SE9-CFLRZS2.ad.campus-eni.fr   |    3.42 ms | 128 | Windows
+10.72.200.9      | 72SE12-74LRZS2.ad.campus-eni.fr  |    4.91 ms | 128 | Windows
+10.72.200.16     | 72SE12-1ZLRZS2.ad.campus-eni.fr  |    2.06 ms | 128 | Windows
+10.72.200.17     | 72SE12-DMLRZS2.ad.campus-eni.fr  |    4.15 ms | 128 | Windows
+10.72.200.19     | 72SE37-56LRZS2.ad.campus-eni.fr  |    5.85 ms | 128 | Windows
+10.72.200.21     | 72SE12-J0MRZS2.ad.campus-eni.fr  |    3.01 ms | 128 | Windows
+10.72.200.23     | 72SE12-JYKRZS2.ad.campus-eni.fr  |    2.96 ms | 128 | Windows
+10.72.200.27     | -                                |    3.76 ms |  64 | Linux/Unix
+10.72.200.31     | 72SE12-1RQWZR2.ad.campus-eni.fr  |    3.44 ms | 128 | Windows
+10.72.200.33     | -                                |    3.49 ms |  64 | Linux/Unix
+10.72.200.41     | -                                |    4.84 ms |  64 | Linux/Unix
+10.72.200.44     | 72SE12-CKLRZS2.ad.campus-eni.fr  |    4.65 ms | 128 | Windows
+10.72.200.45     | -                                |    1.86 ms |  64 | Linux/Unix
+10.72.200.48     | 72SE13-C8MRZS2.ad.campus-eni.fr  |    3.49 ms | 128 | Windows
+10.72.200.54     | -                                |    2.93 ms |  64 | Linux/Unix
+10.72.200.69     | -                                |    8.29 ms |  64 | Linux/Unix
+10.72.200.73     | -                                |    5.46 ms |  64 | Linux/Unix
+10.72.200.74     | -                                |    3.98 ms |  64 | Linux/Unix
+10.72.200.75     | -                                |    3.59 ms |  64 | Linux/Unix
+10.72.200.76     | -                                |    5.64 ms |  64 | Linux/Unix
+10.72.200.77     | -                                |    6.27 ms |  64 | Linux/Unix
+10.72.200.78     | -                                |    3.93 ms |  64 | Linux/Unix
+10.72.200.80     | -                                |    6.93 ms |  64 | Linux/Unix
+10.72.200.81     | -                                |    4.47 ms |  64 | Linux/Unix
+10.72.200.83     | -                                |    17.9 ms |  64 | Linux/Unix
+10.72.200.85     | -                                |    9.57 ms |  64 | Linux/Unix
+10.72.200.86     | -                                |    4.71 ms |  64 | Linux/Unix
+10.72.200.87     | -                                |    3.92 ms |  64 | Linux/Unix
+10.72.200.88     | -                                |    2.61 ms |  64 | Linux/Unix
+10.72.200.91     | -                                |     6.2 ms |  64 | Linux/Unix
+10.72.200.92     | -                                |    5.16 ms |  64 | Linux/Unix
+10.72.200.94     | -                                |   10.21 ms |  64 | Linux/Unix
+10.72.200.95     | -                                |    7.51 ms |  64 | Linux/Unix
+10.72.200.96     | -                                |    5.37 ms |  64 | Linux/Unix
+

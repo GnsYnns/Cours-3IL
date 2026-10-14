@@ -1,0 +1,28 @@
+# Scan de ports - 14/10/2026 11:34:20
+# Cibles : fichier /home/yannis/Documents/Cours-3IL/Semestre 3/Hacking éthique/TP/resultats_sweep.txt (38 hôte(s)) | ports : web (8)
+# Ports ouverts (23) :
+# IP              |  Port | Service      |   Latence | Nom d hote                       | Banniere
+10.72.200.1      |    80 | http         |    3.73 ms | 72SE12-59MRZS2.ad.campus-eni.fr  | 
+10.72.200.5      |    80 | http         |    3.96 ms | 72SE12-HGMRZS2.ad.campus-eni.fr  | 
+10.72.200.8      |    80 | http         |    1.53 ms | 12SE9-CFLRZS2.ad.campus-eni.fr   | 
+10.72.200.9      |    80 | http         |    1.83 ms | 72SE12-74LRZS2.ad.campus-eni.fr  | 
+10.72.200.16     |    80 | http         |    3.24 ms | 72SE12-1ZLRZS2.ad.campus-eni.fr  | 
+10.72.200.17     |    80 | http         |    2.83 ms | 72SE12-DMLRZS2.ad.campus-eni.fr  | 
+10.72.200.21     |    80 | http         |    6.99 ms | 72SE12-J0MRZS2.ad.campus-eni.fr  | 
+10.72.200.23     |    80 | http         |    0.42 ms | 72SE12-JYKRZS2.ad.campus-eni.fr  | 
+10.72.200.27     |  8443 | inconnu      |    3.62 ms | -                                | 
+10.72.200.31     |    80 | http         |    1.85 ms | 72SE12-1RQWZR2.ad.campus-eni.fr  | 
+10.72.200.33     |    80 | http         |    1.35 ms | -                                | 
+10.72.200.41     |    80 | http         |    2.81 ms | -                                | 
+10.72.200.44     |    80 | http         |    2.68 ms | 72SE12-CKLRZS2.ad.campus-eni.fr  | 
+10.72.200.48     |    80 | http         |    7.33 ms | 72SE13-C8MRZS2.ad.campus-eni.fr  | 
+10.72.200.74     |  8000 | inconnu      |    2.36 ms | -                                | 
+10.72.200.75     |    80 | http         |    9.15 ms | -                                | 
+10.72.200.76     |    80 | http         |    1.45 ms | -                                | 
+10.72.200.77     |    80 | http         |    4.17 ms | -                                | 
+10.72.200.78     |    80 | http         |    2.88 ms | -                                | 
+10.72.200.80     |    80 | http         |    5.88 ms | -                                | 
+10.72.200.83     |    80 | http         |    0.68 ms | -                                | 
+10.72.200.86     |    80 | http         |     2.2 ms | -                                | 
+10.72.200.87     |  8000 | inconnu      |    4.54 ms | -                                | 
+
