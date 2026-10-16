@@ -1,0 +1,10 @@
+password
+admin
+123456
+toto
+letmein
+qwerty
+root
+test
+changement
+motdepasse

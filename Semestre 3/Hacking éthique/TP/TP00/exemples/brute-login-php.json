@@ -1,0 +1,72 @@
+{
+  "name": "brute-login-php",
+  "nodes": [
+    {
+      "id": "vurl",
+      "kind": "variable",
+      "x": 60,
+      "y": 140,
+      "params": {
+        "label": "URL du formulaire (à changer)",
+        "value": "http://10.72.200.34:8000/",
+        "type": "url"
+      }
+    },
+    {
+      "id": "wp",
+      "kind": "wordlist_profil",
+      "x": 280,
+      "y": 60,
+      "params": {
+        "mots": "admin,root,user,test,lounge,bienvenue",
+        "dates": "",
+        "leet": "true",
+        "annees": "",
+        "nums": "20",
+        "max": "5000"
+      }
+    },
+    {
+      "id": "bf",
+      "kind": "brute_force",
+      "x": 500,
+      "y": 140,
+      "params": {
+        "service": "http-form",
+        "port": "0",
+        "chemin": "/login.php",
+        "champ_user": "username",
+        "champ_pass": "password",
+        "marqueur": "",
+        "users": "/wordlists/users.txt",
+        "passwords": "/wordlists/mdp.txt",
+        "vitesse": "moyen",
+        "threads": "8"
+      }
+    },
+    {
+      "id": "out_wl",
+      "kind": "sortie",
+      "x": 500,
+      "y": 60,
+      "params": { "nom": "wordlist-profil" }
+    },
+    {
+      "id": "out_creds",
+      "kind": "sortie",
+      "x": 720,
+      "y": 140,
+      "params": { "nom": "identifiants" }
+    }
+  ],
+  "edges": [
+    { "from": { "node": "vurl", "port": "value" },
+      "to":   { "node": "bf", "port": "cible" } },
+    { "from": { "node": "wp", "port": "wordlist" },
+      "to":   { "node": "bf", "port": "mots" } },
+    { "from": { "node": "wp", "port": "wordlist" },
+      "to":   { "node": "out_wl", "port": "resultats" } },
+    { "from": { "node": "bf", "port": "trouvees" },
+      "to":   { "node": "out_creds", "port": "resultats" } }
+  ]
+}

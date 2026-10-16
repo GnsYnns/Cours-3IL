@@ -1,0 +1,18 @@
+[package]
+name = "fingerprint"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Empreinte HTTP : status, serveur, titre, headers des cibles"
+
+[dependencies]
+tp_common = { workspace = true }
+tp_proto = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+chrono = { workspace = true }
+clap = { version = "4", features = ["derive"] }
+ureq = "3"
+regex = "1"
+fuzzing_http = { path = "../fuzzing_http" }

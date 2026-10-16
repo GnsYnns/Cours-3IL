@@ -1,0 +1,13 @@
+[package]
+name = "shell_tp04"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "TP04 : bind/reverse shell — pont TCP <-> shell local, événements NDJSON"
+
+[dependencies]
+tp_proto = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+clap = { version = "4", features = ["derive"] }
+tokio = { version = "1", features = ["full"] }

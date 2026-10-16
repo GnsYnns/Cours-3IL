@@ -1,0 +1,14 @@
+admin
+login
+index.html
+robots.txt
+api
+test
+backup
+config
+uploads
+images
+css
+js
+.git
+env

@@ -1,0 +1,41 @@
+{
+  "name": "crack-hash",
+  "nodes": [
+    {
+      "id": "h",
+      "kind": "variable",
+      "x": 60,
+      "y": 140,
+      "params": {
+        "label": "Hash MD5 de \"password\"",
+        "value": "5f4dcc3b5aa765d61d8327deb882cf99",
+        "type": "texte"
+      }
+    },
+    {
+      "id": "crack",
+      "kind": "hash_crack",
+      "x": 300,
+      "y": 140,
+      "params": {
+        "algo": "md5",
+        "wordlist": "/wordlists/mdp.txt",
+        "vitesse": "rapide",
+        "threads": "0"
+      }
+    },
+    {
+      "id": "export",
+      "kind": "sortie",
+      "x": 540,
+      "y": 140,
+      "params": { "nom": "hash-casses" }
+    }
+  ],
+  "edges": [
+    { "from": { "node": "h", "port": "value" },
+      "to":   { "node": "crack", "port": "hashes" } },
+    { "from": { "node": "crack", "port": "resultats" },
+      "to":   { "node": "export", "port": "resultats" } }
+  ]
+}

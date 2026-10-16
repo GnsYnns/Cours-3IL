@@ -1,0 +1,15 @@
+[package]
+name = "tp_common"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Moteur de scan partagé : pool de workers, pause/reprise, progression, état, sorties"
+
+[dependencies]
+tp_proto = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+chrono = { workspace = true }
+ctrlc = "3"
+ipnet = "2"

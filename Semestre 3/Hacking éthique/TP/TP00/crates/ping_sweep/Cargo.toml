@@ -1,0 +1,17 @@
+[package]
+name = "ping_sweep"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Balayage ping multithreadé (port Rust de TP01)"
+
+[dependencies]
+tp_common = { workspace = true }
+tp_proto = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+chrono = { workspace = true }
+clap = { version = "4", features = ["derive"] }
+ipnet = "2"
+dns-lookup = "2"

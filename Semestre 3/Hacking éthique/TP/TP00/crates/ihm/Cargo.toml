@@ -1,0 +1,29 @@
+[package]
+name = "ihm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "IHM Leptos/WASM : éditeur de graphes de pipelines façon n8n"
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]
+tp_proto = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+leptos = { version = "0.8", features = ["csr"] }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = [
+    "Window", "Document", "Element", "HtmlElement", "HtmlInputElement",
+    "DomRect", "Location", "PointerEvent", "MouseEvent", "WheelEvent",
+    "EventTarget", "Event", "File", "FileList", "Blob",
+] }
+gloo-net = { version = "0.6", features = ["http", "websocket"] }
+gloo-timers = "0.3"
+console_error_panic_hook = "0.1"
+futures = "0.3"
+
+[dev-dependencies]
+wasm-bindgen-test = "0.3"

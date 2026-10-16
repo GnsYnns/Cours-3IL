@@ -1,0 +1,8 @@
+admin
+root
+user
+test
+ftp
+www-data
+ubuntu
+guest

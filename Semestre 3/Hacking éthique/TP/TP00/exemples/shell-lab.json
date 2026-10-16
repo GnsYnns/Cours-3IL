@@ -1,0 +1,69 @@
+{
+  "name": "shell-lab",
+  "nodes": [
+    {
+      "id": "vip",
+      "kind": "variable",
+      "x": 60,
+      "y": 100,
+      "params": { "label": "IP cible", "value": "127.0.0.1", "type": "ip" }
+    },
+    {
+      "id": "vport",
+      "kind": "variable",
+      "x": 60,
+      "y": 240,
+      "params": { "label": "Port du shell", "value": "4444", "type": "port" }
+    },
+    {
+      "id": "cible",
+      "kind": "victime",
+      "x": 300,
+      "y": 40,
+      "params": { "mode": "bind", "port": "4444", "shell": "" }
+    },
+    {
+      "id": "sh",
+      "kind": "shell_rev",
+      "x": 300,
+      "y": 220,
+      "params": { "reconnexions": "10" }
+    },
+    {
+      "id": "term1",
+      "kind": "terminal",
+      "x": 580,
+      "y": 140,
+      "params": { "nom": "shell cible" }
+    },
+    {
+      "id": "recon",
+      "kind": "script_shell",
+      "x": 580,
+      "y": 300,
+      "params": {
+        "commandes": "id\nwhoami\nuname -a",
+        "delai_ms": "600"
+      }
+    },
+    {
+      "id": "export",
+      "kind": "sortie",
+      "x": 840,
+      "y": 300,
+      "params": { "nom": "recon-shell" }
+    }
+  ],
+  "edges": [
+    { "from": { "node": "vip", "port": "value" },
+      "to":   { "node": "sh", "port": "ip" } },
+    { "from": { "node": "vport", "port": "value" },
+      "to":   { "node": "sh", "port": "port" } },
+    { "from": { "node": "sh", "port": "terminal" },
+      "to":   { "node": "term1", "port": "session" } },
+    { "from": { "node": "sh", "port": "script" },
+      "to":   { "node": "recon", "port": "session" } },
+    { "from": { "node": "recon", "port": "resultats" },
+      "to":   { "node": "export", "port": "resultats" } }
+  ]
+}

@@ -1,0 +1,15 @@
+[package]
+name = "wordlist_profil"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Génération de wordlist par profil de cible (inspiré CUPP)"
+
+[dependencies]
+tp_common = { workspace = true }
+tp_proto = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+chrono = { workspace = true }
+clap = { version = "4", features = ["derive"] }

@@ -1,0 +1,37 @@
+# Orchestration : moteur Rust (acteurs) + IHM Leptos/WASM (nginx)
+#
+#   docker compose up --build
+#   -> http://localhost:8080
+#
+services:
+  engine:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.engine
+    # ping a besoin de sockets brutes (ICMP) : capability suffisante en labo
+    cap_add:
+      - NET_RAW
+    volumes:
+      - tp-data:/data
+      # Les chemins de fichiers des paramètres (wordlist…) sont résolus
+      # dans CE conteneur. Wordlists du projet montées en écriture :
+      # l'IHM peut les téléverser/éditer/supprimer via /api/wordlists.
+      - ./wordlists:/wordlists
+      # Exploits téléchargés/téléversés, éditables via /api/exploits.
+      - ./exploits:/exploits
+      # Pipelines d'exemple importées au démarrage (jamais écrasées).
+      - ./exemples:/exemples:ro
+    expose:
+      - "8080"
+
+  ihm:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.ihm
+    ports:
+      - "8080:80"
+    depends_on:
+      - engine
+
+volumes:
+  tp-data:

@@ -1,0 +1,15 @@
+www
+mail
+api
+ftp
+admin
+dev
+test
+staging
+blog
+shop
+ns1
+ns2
+smtp
+vpn
+git

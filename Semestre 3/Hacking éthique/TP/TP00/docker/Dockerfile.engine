@@ -1,0 +1,45 @@
+# Moteur d'exécution + binaires des outils (ping_sweep, port_scan,
+# fuzzing_http, shell_tp04, hash_crack, dns_enum, brute_force,
+# web_crawler, fingerprint, vuln_scan, vuln_web, exploit_auto,
+# exploit_run, wordlist_web, wordlist_profil)
+FROM rust:1-slim-bookworm AS build
+WORKDIR /app
+COPY Cargo.toml Cargo.lock ./
+COPY crates ./crates
+RUN cargo build --release \
+        -p engine -p ping_sweep -p port_scan -p fuzzing_http -p shell_tp04 \
+        -p hash_crack -p dns_enum -p brute_force -p web_crawler -p fingerprint \
+        -p vuln_scan -p vuln_web -p exploit_auto -p exploit_run \
+        -p wordlist_web -p wordlist_profil
+
+FROM debian:bookworm-slim
+# iputils-ping : ping_sweep ; python3-minimal : exploits .py ;
+# bash : exploits .sh (/dev/tcp)
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+        iputils-ping ca-certificates bash python3-minimal \
+ && rm -rf /var/lib/apt/lists/*
+WORKDIR /opt/tp
+COPY --from=build /app/target/release/tp-engine    /opt/tp/bin/tp-engine
+COPY --from=build /app/target/release/ping_sweep   /opt/tp/bin/ping_sweep
+COPY --from=build /app/target/release/port_scan    /opt/tp/bin/port_scan
+COPY --from=build /app/target/release/fuzzing_http /opt/tp/bin/fuzzing_http
+COPY --from=build /app/target/release/shell_tp04   /opt/tp/bin/shell_tp04
+COPY --from=build /app/target/release/hash_crack   /opt/tp/bin/hash_crack
+COPY --from=build /app/target/release/dns_enum     /opt/tp/bin/dns_enum
+COPY --from=build /app/target/release/brute_force  /opt/tp/bin/brute_force
+COPY --from=build /app/target/release/web_crawler  /opt/tp/bin/web_crawler
+COPY --from=build /app/target/release/fingerprint  /opt/tp/bin/fingerprint
+COPY --from=build /app/target/release/vuln_scan    /opt/tp/bin/vuln_scan
+COPY --from=build /app/target/release/vuln_web     /opt/tp/bin/vuln_web
+COPY --from=build /app/target/release/exploit_auto /opt/tp/bin/exploit_auto
+COPY --from=build /app/target/release/exploit_run  /opt/tp/bin/exploit_run
+COPY --from=build /app/target/release/wordlist_web    /opt/tp/bin/wordlist_web
+COPY --from=build /app/target/release/wordlist_profil /opt/tp/bin/wordlist_profil
+ENV PATH=/opt/tp/bin:$PATH
+VOLUME /data
+EXPOSE 8080
+CMD ["tp-engine", "--bind", "0.0.0.0:8080", "--data", "/data", \
+     "--tools", "/opt/tp/bin", \
+     "--wordlists", "/wordlists", "--exploits", "/exploits", \
+     "--exemples", "/exemples"]

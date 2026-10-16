@@ -1,0 +1,64 @@
+{
+  "name": "cewl-fuzz",
+  "nodes": [
+    {
+      "id": "vurl",
+      "kind": "variable",
+      "x": 60,
+      "y": 140,
+      "params": {
+        "label": "URL du site (à changer)",
+        "value": "http://10.72.200.33:8080/",
+        "type": "url"
+      }
+    },
+    {
+      "id": "ww",
+      "kind": "wordlist_web",
+      "x": 280,
+      "y": 60,
+      "params": {
+        "profondeur": "1",
+        "min_len": "4",
+        "emails": "false",
+        "max": "500"
+      }
+    },
+    {
+      "id": "fuzz",
+      "kind": "fuzzing_http",
+      "x": 500,
+      "y": 140,
+      "params": {
+        "extensions": "php,html,txt",
+        "codes": "200-399,401,403,405,500"
+      }
+    },
+    {
+      "id": "out_wl",
+      "kind": "sortie",
+      "x": 500,
+      "y": 60,
+      "params": { "nom": "wordlist-site" }
+    },
+    {
+      "id": "out_fuzz",
+      "kind": "sortie",
+      "x": 720,
+      "y": 140,
+      "params": { "nom": "chemins-cewl" }
+    }
+  ],
+  "edges": [
+    { "from": { "node": "vurl", "port": "value" },
+      "to":   { "node": "ww", "port": "url" } },
+    { "from": { "node": "vurl", "port": "value" },
+      "to":   { "node": "fuzz", "port": "url" } },
+    { "from": { "node": "ww", "port": "wordlist" },
+      "to":   { "node": "fuzz", "port": "mots" } },
+    { "from": { "node": "ww", "port": "wordlist" },
+      "to":   { "node": "out_wl", "port": "resultats" } },
+    { "from": { "node": "fuzz", "port": "resultats" },
+      "to":   { "node": "out_fuzz", "port": "resultats" } }
+  ]
+}

@@ -1,0 +1,18 @@
+[package]
+name = "wordlist_web"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Génération de wordlist par crawl d'un site web (inspiré CeWL)"
+
+[dependencies]
+tp_common = { workspace = true }
+tp_proto = { workspace = true }
+web_crawler = { path = "../web_crawler" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+chrono = { workspace = true }
+clap = { version = "4", features = ["derive"] }
+ureq = "3"
+regex = "1"

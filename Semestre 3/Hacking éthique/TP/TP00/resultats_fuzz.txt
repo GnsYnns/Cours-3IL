@@ -1,0 +1,52 @@
+# Fuzzing HTTP - 16/10/2026 15:56:15
+# Cibles : http://10.72.200.34:8000/ | wordlist wordlists/mots.txt (47 chemins) | extensions : php,txt,bak
+# Chemins trouvés (47) :
+# Chemin                                   | Code |    Taille | Redirection
+/login.php                                |  200 |    6106 o | 
+/.git                                     |  302 |       0 o | login.php
+/admin                                    |  302 |       0 o | login.php
+/admin.bak                                |  302 |       0 o | login.php
+/admin.php                                |  302 |       0 o | login.php
+/admin.txt                                |  302 |       0 o | login.php
+/api                                      |  302 |       0 o | login.php
+/api.bak                                  |  302 |       0 o | login.php
+/api.php                                  |  302 |       0 o | login.php
+/api.txt                                  |  302 |       0 o | login.php
+/backup                                   |  302 |       0 o | login.php
+/backup.bak                               |  302 |       0 o | login.php
+/backup.php                               |  302 |       0 o | login.php
+/backup.txt                               |  302 |       0 o | login.php
+/config                                   |  302 |       0 o | login.php
+/config.bak                               |  302 |       0 o | login.php
+/config.php                               |  302 |       0 o | login.php
+/config.txt                               |  302 |       0 o | login.php
+/css                                      |  302 |       0 o | login.php
+/css.bak                                  |  302 |       0 o | login.php
+/css.php                                  |  302 |       0 o | login.php
+/css.txt                                  |  302 |       0 o | login.php
+/env                                      |  302 |       0 o | login.php
+/env.bak                                  |  302 |       0 o | login.php
+/env.php                                  |  302 |       0 o | login.php
+/env.txt                                  |  302 |       0 o | login.php
+/images                                   |  302 |       0 o | login.php
+/images.bak                               |  302 |       0 o | login.php
+/images.php                               |  302 |       0 o | login.php
+/images.txt                               |  302 |       0 o | login.php
+/index.html                               |  302 |       0 o | login.php
+/js                                       |  302 |       0 o | login.php
+/js.bak                                   |  302 |       0 o | login.php
+/js.php                                   |  302 |       0 o | login.php
+/js.txt                                   |  302 |       0 o | login.php
+/login                                    |  302 |       0 o | login.php
+/login.bak                                |  302 |       0 o | login.php
+/login.txt                                |  302 |       0 o | login.php
+/robots.txt                               |  302 |       0 o | login.php
+/test                                     |  302 |       0 o | login.php
+/test.bak                                 |  302 |       0 o | login.php
+/test.php                                 |  302 |       0 o | login.php
+/test.txt                                 |  302 |       0 o | login.php
+/uploads                                  |  302 |       0 o | login.php
+/uploads.bak                              |  302 |       0 o | login.php
+/uploads.php                              |  302 |       0 o | login.php
+/uploads.txt                              |  302 |       0 o | login.php
+

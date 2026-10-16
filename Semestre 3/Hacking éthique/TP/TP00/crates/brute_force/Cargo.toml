@@ -1,0 +1,16 @@
+[package]
+name = "brute_force"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Brute force d'authentification par dictionnaires (ftp, http-basic)"
+
+[dependencies]
+tp_common = { workspace = true }
+tp_proto = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+chrono = { workspace = true }
+clap = { version = "4", features = ["derive"] }
+ureq = "3"

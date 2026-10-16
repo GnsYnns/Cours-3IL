@@ -1,0 +1,55 @@
+{
+  "name": "recon-web",
+  "nodes": [
+    {
+      "id": "cidr",
+      "kind": "variable",
+      "x": 60,
+      "y": 140,
+      "params": { "label": "Réseau cible", "value": "127.0.0.1" }
+    },
+    {
+      "id": "sweep",
+      "kind": "ping_sweep",
+      "x": 300,
+      "y": 140,
+      "params": { "vitesse": "moyen", "threads": "0", "dns": "false" }
+    },
+    {
+      "id": "scan",
+      "kind": "port_scan",
+      "x": 540,
+      "y": 140,
+      "params": { "ports": "web", "vitesse": "moyen", "threads": "0" }
+    },
+    {
+      "id": "fuzz",
+      "kind": "fuzzing_http",
+      "x": 780,
+      "y": 140,
+      "params": {
+        "wordlist": "mots.txt",
+        "codes": "200-399,401,403,405,500",
+        "vitesse": "moyen",
+        "threads": "0"
+      }
+    },
+    {
+      "id": "export",
+      "kind": "sortie",
+      "x": 1020,
+      "y": 140,
+      "params": { "nom": "chemins-fuzz" }
+    }
+  ],
+  "edges": [
+    { "from": { "node": "cidr", "port": "value" },
+      "to":   { "node": "sweep", "port": "cible" } },
+    { "from": { "node": "sweep", "port": "hotes" },
+      "to":   { "node": "scan", "port": "hotes" } },
+    { "from": { "node": "scan", "port": "ports_ouverts" },
+      "to":   { "node": "fuzz", "port": "cibles" } },
+    { "from": { "node": "fuzz", "port": "resultats" },
+      "to":   { "node": "export", "port": "resultats" } }
+  ]
+}

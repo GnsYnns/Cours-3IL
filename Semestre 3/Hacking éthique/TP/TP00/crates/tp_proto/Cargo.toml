@@ -1,0 +1,12 @@
+[package]
+name = "tp_proto"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Modèle de graphe de pipeline et protocole d'événements NDJSON partagé (outils, moteur, IHM)"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+regex = "1"
