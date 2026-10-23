@@ -1,0 +1,364 @@
+% ======================================================================
+%  Bibliographie -- Initiation à la recherche (3IL)
+%  Agents artificiels en environnements à information cachée
+% ======================================================================
+
+% ------------------------- Fondements formels -------------------------
+
+@article{kaelbling1998planning,
+  author  = {Kaelbling, Leslie Pack and Littman, Michael L. and Cassandra, Anthony R.},
+  title   = {Planning and Acting in Partially Observable Stochastic Domains},
+  journal = {Artificial Intelligence},
+  volume  = {101},
+  number  = {1--2},
+  pages   = {99--134},
+  year    = {1998},
+  doi     = {10.1016/S0004-3702(98)00023-X}
+}
+
+@article{shapley1953stochastic,
+  author  = {Shapley, Lloyd S.},
+  title   = {Stochastic Games},
+  journal = {Proceedings of the National Academy of Sciences},
+  volume  = {39},
+  number  = {10},
+  pages   = {1095--1100},
+  year    = {1953},
+  doi     = {10.1073/pnas.39.10.1095}
+}
+
+@inproceedings{littman1994markov,
+  author    = {Littman, Michael L.},
+  title     = {Markov Games as a Framework for Multi-Agent Reinforcement Learning},
+  booktitle = {Proceedings of the Eleventh International Conference on Machine Learning (ICML)},
+  pages     = {157--163},
+  year      = {1994},
+  publisher = {Morgan Kaufmann}
+}
+
+@phdthesis{cassandra1998thesis,
+  author = {Cassandra, Anthony R.},
+  title  = {Exact and Approximate Algorithms for Partially Observable {Markov} Decision Processes},
+  school = {Brown University},
+  year   = {1998}
+}
+
+@book{sutton2018reinforcement,
+  author    = {Sutton, Richard S. and Barto, Andrew G.},
+  title     = {Reinforcement Learning: An Introduction},
+  edition   = {2},
+  publisher = {MIT Press},
+  year      = {2018}
+}
+
+@book{russell2020aima,
+  author    = {Russell, Stuart and Norvig, Peter},
+  title     = {Artificial Intelligence: A Modern Approach},
+  edition   = {4},
+  publisher = {Pearson},
+  year      = {2021}
+}
+
+% --------------- Estimation d'état et planification -------------------
+
+@article{arulampalam2002particle,
+  author  = {Arulampalam, M. Sanjeev and Maskell, Simon and Gordon, Neil and Clapp, Tim},
+  title   = {A Tutorial on Particle Filters for Online Nonlinear/Non-{Gaussian} {Bayesian} Tracking},
+  journal = {IEEE Transactions on Signal Processing},
+  volume  = {50},
+  number  = {2},
+  pages   = {174--188},
+  year    = {2002},
+  doi     = {10.1109/78.978374}
+}
+
+@inproceedings{silver2010pomcp,
+  author    = {Silver, David and Veness, Joel},
+  title     = {Monte-{Carlo} Planning in Large {POMDPs}},
+  booktitle = {Advances in Neural Information Processing Systems 23 (NeurIPS)},
+  pages     = {2164--2172},
+  year      = {2010}
+}
+
+@article{spaan2005perseus,
+  author  = {Spaan, Matthijs T. J. and Vlassis, Nikos},
+  title   = {Perseus: Randomized Point-Based Value Iteration for {POMDPs}},
+  journal = {Journal of Artificial Intelligence Research},
+  volume  = {24},
+  pages   = {195--220},
+  year    = {2005},
+  doi     = {10.1613/jair.1659}
+}
+
+% ------------------- Recherche arborescente (MCTS) --------------------
+
+@article{browne2012mcts,
+  author  = {Browne, Cameron B. and Powley, Edward J. and Whitehouse, Daniel and Lucas, Simon M. and Cowling, Peter I. and Rohlfshagen, Philipp and Tavener, Stephen and Perez, Diego and Samothrakis, Spyridon and Colton, Simon},
+  title   = {A Survey of {Monte Carlo} Tree Search Methods},
+  journal = {IEEE Transactions on Computational Intelligence and AI in Games},
+  volume  = {4},
+  number  = {1},
+  pages   = {1--43},
+  year    = {2012},
+  doi     = {10.1109/TCIAIG.2012.2196810}
+}
+
+@article{cowling2012ismcts,
+  author  = {Cowling, Peter I. and Powley, Edward J. and Whitehouse, Daniel},
+  title   = {Information Set {Monte Carlo} Tree Search},
+  journal = {IEEE Transactions on Computational Intelligence and AI in Games},
+  volume  = {4},
+  number  = {2},
+  pages   = {120--143},
+  year    = {2012},
+  doi     = {10.1109/TCIAIG.2012.2200894}
+}
+
+@article{swiechowski2023mcts,
+  author  = {{\'S}wiechowski, Maciej and Godlewski, Konrad and Sawicki, Bartosz and Ma{\'n}dziuk, Jacek},
+  title   = {Monte {Carlo} Tree Search: A Review of Recent Modifications and Applications},
+  journal = {Artificial Intelligence Review},
+  volume  = {56},
+  number  = {3},
+  pages   = {2497--2562},
+  year    = {2023},
+  doi     = {10.1007/s10462-022-10228-y}
+}
+
+@phdthesis{chaslot2010mcts,
+  author = {Chaslot, Guillaume},
+  title  = {Monte-{Carlo} Tree Search},
+  school = {Maastricht University},
+  year   = {2010}
+}
+
+% --------- Théorie des jeux et information imparfaite -----------------
+
+@inproceedings{zinkevich2007cfr,
+  author    = {Zinkevich, Martin and Johanson, Michael and Bowling, Michael and Piccione, Carmelo},
+  title     = {Regret Minimization in Games with Incomplete Information},
+  booktitle = {Advances in Neural Information Processing Systems 20 (NeurIPS)},
+  pages     = {1729--1736},
+  year      = {2007}
+}
+
+@article{bowling2015cepheus,
+  author  = {Bowling, Michael and Burch, Neil and Johanson, Michael and Tammelin, Oskari},
+  title   = {Heads-Up Limit Hold'em Poker Is Solved},
+  journal = {Science},
+  volume  = {347},
+  number  = {6218},
+  pages   = {145--149},
+  year    = {2015},
+  doi     = {10.1126/science.1259433}
+}
+
+@article{moravcik2017deepstack,
+  author  = {Morav{\v{c}}{\'i}k, Matej and Schmid, Martin and Burch, Neil and Lis{\'y}, Viliam and Morrill, Dustin and Bard, Nolan and Davis, Trevor and Waugh, Kevin and Johanson, Michael and Bowling, Michael},
+  title   = {{DeepStack}: Expert-Level Artificial Intelligence in Heads-Up No-Limit Poker},
+  journal = {Science},
+  volume  = {356},
+  number  = {6337},
+  pages   = {508--513},
+  year    = {2017},
+  doi     = {10.1126/science.aam6960}
+}
+
+@article{brown2018libratus,
+  author  = {Brown, Noam and Sandholm, Tuomas},
+  title   = {Superhuman {AI} for Heads-Up No-Limit Poker: {Libratus} Beats Top Professionals},
+  journal = {Science},
+  volume  = {359},
+  number  = {6374},
+  pages   = {418--424},
+  year    = {2018},
+  doi     = {10.1126/science.aao1733}
+}
+
+@article{brown2019pluribus,
+  author  = {Brown, Noam and Sandholm, Tuomas},
+  title   = {Superhuman {AI} for Multiplayer Poker},
+  journal = {Science},
+  volume  = {365},
+  number  = {6456},
+  pages   = {885--890},
+  year    = {2019},
+  doi     = {10.1126/science.aay2400}
+}
+
+@misc{heinrich2016nfsp,
+  author       = {Heinrich, Johannes and Silver, David},
+  title        = {Deep Reinforcement Learning from Self-Play in Imperfect-Information Games},
+  year         = {2016},
+  howpublished = {arXiv:1603.01121 [cs.LG]},
+  note         = {Deep Reinforcement Learning Workshop, NeurIPS}
+}
+
+@inproceedings{brown2019deepcfr,
+  author    = {Brown, Noam and Lerer, Adam and Gross, Sam and Sandholm, Tuomas},
+  title     = {Deep Counterfactual Regret Minimization},
+  booktitle = {Proceedings of the 36th International Conference on Machine Learning (ICML)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {97},
+  pages     = {793--802},
+  year      = {2019},
+  note      = {arXiv:1811.00164}
+}
+
+@article{perolat2022deepnash,
+  author  = {Perolat, Julien and De Vylder, Bart and Hennes, Daniel and Tarassov, Eugene and Strub, Florian and de Boer, Vincent and Muller, Paul and Connor, Jerome T. and Burch, Neil and others},
+  title   = {Mastering the Game of {Stratego} with Model-Free Multiagent Reinforcement Learning},
+  journal = {Science},
+  volume  = {378},
+  number  = {6623},
+  pages   = {990--996},
+  year    = {2022},
+  doi     = {10.1126/science.add4679}
+}
+
+% ----------- Apprentissage profond et observabilité partielle ---------
+
+@misc{hausknecht2015drqn,
+  author       = {Hausknecht, Matthew and Stone, Peter},
+  title        = {Deep Recurrent {Q}-Learning for Partially Observable {MDPs}},
+  year         = {2015},
+  howpublished = {arXiv:1507.06527 [cs.LG]},
+  note         = {AAAI Fall Symposium on Sequential Decision Making for Intelligent Agents}
+}
+
+@article{vinyals2019alphastar,
+  author  = {Vinyals, Oriol and Babuschkin, Igor and Czarnecki, Wojciech M. and Mathieu, Micha{\"e}l and Dudzik, Andrew and Chung, Junyoung and Choi, David H. and Powell, Richard and Ewalds, Timo and Georgiev, Petko and others},
+  title   = {Grandmaster Level in {StarCraft II} Using Multi-Agent Reinforcement Learning},
+  journal = {Nature},
+  volume  = {575},
+  number  = {7782},
+  pages   = {350--354},
+  year    = {2019},
+  doi     = {10.1038/s41586-019-1724-z}
+}
+
+@misc{berner2019openaifive,
+  author       = {Berner, Christopher and Brockman, Greg and Chan, Brooke and Cheung, Vicki and D{\k{e}}biak, Przemys{\l}aw and Dennison, Christy and Farhi, David and Fischer, Quirin and Hashme, Shariq and Hesse, Chris and others},
+  title        = {Dota 2 with Large Scale Deep Reinforcement Learning},
+  year         = {2019},
+  howpublished = {arXiv:1912.06680 [cs.LG]}
+}
+
+@article{ontanon2013rts,
+  author  = {Onta{\~n}{\'o}n, Santiago and Synnaeve, Gabriel and Uriarte, Alberto and Richoux, Florian and Churchill, David and Preuss, Mike},
+  title   = {A Survey of Real-Time Strategy Game {AI} Research and Competition in {StarCraft}},
+  journal = {IEEE Transactions on Computational Intelligence and AI in Games},
+  volume  = {5},
+  number  = {4},
+  pages   = {293--311},
+  year    = {2013},
+  doi     = {10.1109/TCIAIG.2013.2286295}
+}
+
+@article{busoniu2008marl,
+  author  = {Bu{\c{s}}oniu, Lucian and Babu{\v{s}}ka, Robert and De Schutter, Bart},
+  title   = {A Comprehensive Survey of Multiagent Reinforcement Learning},
+  journal = {IEEE Transactions on Systems, Man, and Cybernetics, Part C (Applications and Reviews)},
+  volume  = {38},
+  number  = {2},
+  pages   = {156--172},
+  year    = {2008},
+  doi     = {10.1109/TSMCC.2007.913919}
+}
+
+@article{gronauer2022marl,
+  author  = {Gronauer, Sven and Diepold, Klaus},
+  title   = {Multi-Agent Deep Reinforcement Learning: A Survey},
+  journal = {Artificial Intelligence Review},
+  volume  = {55},
+  number  = {2},
+  pages   = {895--943},
+  year    = {2022},
+  doi     = {10.1007/s10462-021-09996-w}
+}
+
+% ------ Modélisation de l'adversaire et théorie de l'esprit -----------
+
+@article{albrecht2018modelling,
+  author  = {Albrecht, Stefano V. and Stone, Peter},
+  title   = {Autonomous Agents Modelling Other Agents: A Comprehensive Survey and Open Problems},
+  journal = {Artificial Intelligence},
+  volume  = {258},
+  pages   = {66--95},
+  year    = {2018},
+  doi     = {10.1016/j.artint.2018.01.002}
+}
+
+@inproceedings{billings1998opponent,
+  author    = {Billings, Darse and Papp, Denis and Schaeffer, Jonathan and Szafron, Duane},
+  title     = {Opponent Modeling in Poker},
+  booktitle = {Proceedings of the Fifteenth National Conference on Artificial Intelligence (AAAI)},
+  pages     = {493--499},
+  year      = {1998},
+  publisher = {AAAI Press}
+}
+
+@inproceedings{synnaeve2011opening,
+  author    = {Synnaeve, Gabriel and Bessi{\`e}re, Pierre},
+  title     = {A {Bayesian} Model for Opening Prediction in {RTS} Games with Application to {StarCraft}},
+  booktitle = {Proceedings of the IEEE Conference on Computational Intelligence and Games (CIG)},
+  pages     = {281--288},
+  year      = {2011},
+  doi       = {10.1109/CIG.2011.6032018}
+}
+
+@phdthesis{synnaeve2012thesis,
+  author = {Synnaeve, Gabriel},
+  title  = {Programmation et Apprentissage {B}ay{\'e}sien pour les Jeux Vid{\'e}o Multi-Joueurs : Application {\`a} l'Intelligence Artificielle de Jeux de Strat{\'e}gie Temps R{\'e}el},
+  school = {Universit{\'e} de Grenoble},
+  year   = {2012},
+  note   = {HAL : tel-00780635}
+}
+
+@article{bard2020hanabi,
+  author  = {Bard, Nolan and Foerster, Jakob N. and Chandar, Sarath and Burch, Neil and Lanctot, Marc and Song, H. Francis and Parisotto, Emilio and Dumoulin, Vincent and Moitra, Subhodeep and Hughes, Edward and Dunning, Iain and Mourad, Shibl and Larochelle, Hugo and Bellemare, Marc G. and Bowling, Michael},
+  title   = {The {Hanabi} Challenge: A New Frontier for {AI} Research},
+  journal = {Artificial Intelligence},
+  volume  = {280},
+  pages   = {103216},
+  year    = {2020},
+  doi     = {10.1016/j.artint.2019.103216}
+}
+
+@misc{baker2020hideandseek,
+  author       = {Baker, Bowen and Kanitscheider, Ingmar and Markov, Todor and Wu, Yi and Powell, Glenn and McGrew, Bob and Mordatch, Igor},
+  title        = {Emergent Tool Use From Multi-Agent Autocurricula},
+  year         = {2020},
+  howpublished = {arXiv:1909.07528 [cs.LG]},
+  note         = {International Conference on Learning Representations (ICLR)}
+}
+
+% --- Applications réelles et agents fondés sur les LLM ------------------
+
+@article{williams2022partial,
+  author  = {Williams, Byron K. and Brown, Eleanor D.},
+  title   = {Partial Observability and Management of Ecological Systems},
+  journal = {Ecology and Evolution},
+  volume  = {12},
+  pages   = {e9197},
+  year    = {2022},
+  doi     = {10.1002/ece3.9197}
+}
+
+@inproceedings{yu2025emo,
+  author    = {Yu, Xiaopeng and Zhang, Wanpeng and Lu, Zongqing},
+  title     = {{LLM}-Based Explicit Models of Opponents for Multi-Agent Games},
+  booktitle = {Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)},
+  pages     = {892--911},
+  year      = {2025},
+  publisher = {Association for Computational Linguistics},
+  address   = {Albuquerque, New Mexico},
+  doi       = {10.18653/v1/2025.naacl-long.41}
+}
+
+@phdthesis{kim2026disentangling,
+  author = {Kim, Min Soo},
+  title  = {Disentangling World Representation from Action and Planning for Robust {LLM} Agents},
+  school = {Seoul National University},
+  year   = {2026}
+}

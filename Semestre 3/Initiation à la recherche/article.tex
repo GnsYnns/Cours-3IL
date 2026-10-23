@@ -1,0 +1,680 @@
+% ======================================================================
+%  Article scientifique -- Initiation à la recherche (3IL, Semestre 3)
+%  Compilation : pdflatex article && biber article && pdflatex article (x2)
+%  (biber installé dans ~/.local/bin ; paquets LaTeX dans ~/texmf via tlmgr)
+% ======================================================================
+\documentclass[11pt,a4paper]{article}
+
+% --------------------------- Préambule --------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{amsthm}
+
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{babel,positioning,fit,arrows.meta}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{enumitem}
+
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+
+\usepackage{csquotes}
+\usepackage[backend=biber,style=authoryear,sorting=nyt,natbib=true,
+            maxbibnames=6,minbibnames=2,doi=true,url=false,isbn=false,
+            uniquelist=false,uniquename=false]{biblatex}
+\addbibresource{references.bib}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+% Mise en page
+\setstretch{1.08}
+\setlength{\parskip}{0.3em}
+\captionsetup{font=small,labelfont=bf}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Agents artificiels et information cachée}
+\fancyhead[R]{\small\itshape Initiation à la recherche -- 3IL}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Environnements
+\theoremstyle{definition}
+\newtheorem{definition}{Définition}
+
+% ======================================================================
+\begin{document}
+
+% ----------------------------- Titre ----------------------------------
+\title{\textbf{Agents artificiels en environnements dynamiques à information
+cachée : optimisation stratégique et anticipation de l'invisible}\\[2mm]
+\large Problématique de recherche et état de l'art}
+\author{Yannis \textsc{Gonos} \and Loïc \textsc{Titaud} \and Mathis \textsc{Eustache}}
+\date{\normalsize 3IL Ingénieurs -- Cursus ingénieur informatique\\[1mm]
+      \small Cours \emph{Initiation à la recherche} -- Semestre 3\\[1mm]
+      \small \today}
+\maketitle
+\thispagestyle{empty}
+
+% ----------------------------- Résumé ---------------------------------
+\begin{abstract}
+\noindent
+Les environnements dynamiques à information cachée -- jeux à information
+imparfaite, mondes partiellement observables, interactions multi-agents --
+constituent l'une des dernières frontières de l'intelligence artificielle.
+Contrairement aux jeux à information parfaite, l'agent n'y observe pas l'état
+réel du monde : il doit estimer l'invisible, raisonner sur des distributions
+de croyances et optimiser une stratégie robuste à l'incertitude. Cet article
+formule une problématique de recherche sur la capacité des agents artificiels
+à optimiser leur stratégie et à anticiper l'invisible, puis synthétise l'état
+de l'art sous trois angles complémentaires : la représentation probabiliste de
+l'état caché (POMDP, filtrage bayésien), l'optimisation stratégique fondée sur
+la théorie des jeux (minimisation de regret contrefactuel, équilibres de Nash)
+et l'apprentissage par renforcement profond multi-agents (politiques
+récurrentes, auto-jeu), jusqu'aux modèles explicites de croyances et
+d'adversaires fondés sur les grands modèles de langage. La synthèse montre
+que les approches hybrides
+atteignent aujourd'hui des performances surhumaines dans les jeux compétitifs
+structurés, tandis que la coopération ad hoc, la généralisation hors des jeux
+et l'exploitation optimale des faiblesses adverses demeurent des verrous
+ouverts.
+\end{abstract}
+
+\noindent\textbf{Mots-clés :} information cachée, observabilité partielle,
+POMDP, jeux à information imparfaite, équilibre de Nash, modélisation
+d'adversaires, apprentissage par renforcement multi-agents.
+
+\medskip
+{\renewcommand{\abstractname}{Abstract}
+\begin{abstract}
+\noindent
+Dynamic environments with hidden information -- imperfect-information games,
+partially observable worlds, multi-agent interactions -- remain one of the
+last frontiers of artificial intelligence. Unlike perfect-information games,
+the agent cannot observe the true state of the world: it must estimate the
+unseen, reason over belief distributions, and optimize strategies robust to
+uncertainty. This paper formulates a research question on the ability of
+artificial agents to optimize their strategy and anticipate the invisible,
+then surveys the state of the art along three complementary lines:
+probabilistic hidden-state representation (POMDPs, Bayesian filtering),
+game-theoretic strategy optimization (counterfactual regret minimization,
+Nash equilibria), and deep multi-agent reinforcement learning (recurrent
+policies, self-play), up to explicit belief and opponent models based on
+large language models. Hybrid approaches now reach superhuman performance in
+structured competitive games, while ad hoc cooperation, generalization beyond
+games and optimal exploitation of weak opponents remain open challenges.
+\end{abstract}
+\noindent\textbf{Keywords:} hidden information, partial observability, POMDP,
+imperfect-information games, Nash equilibrium, opponent modelling,
+multi-agent reinforcement learning.}
+
+% ----------------- Tables des matières et des figures -----------------
+\clearpage
+\tableofcontents
+\bigskip
+\listoffigures
+
+% ------------------------- 1. Introduction ----------------------------
+\clearpage
+\section{Introduction}
+
+Depuis les origines de l'intelligence artificielle, les jeux servent de banc
+d'essai aux méthodes de décision automatique. Les succès les plus médiatisés
+des deux dernières décennies -- des échecs au jeu de Go -- concernaient des
+environnements à \emph{information parfaite}, où chaque joueur observe
+l'intégralité de l'état du jeu. Or la plupart des situations de décision
+réelles ne ressemblent pas à un échiquier : au poker, les cartes adverses sont
+dissimulées ; dans un jeu de stratégie en temps réel (RTS), un brouillard de
+guerre masque les positions ennemies ; en robotique, les capteurs sont bruités
+et le monde n'est jamais qu'approximativement perçu. Ces environnements,
+qualifiés d'\emph{imparfaits} ou de \emph{partiellement observables}, exigent
+de l'agent deux compétences fondamentales : \emph{optimiser} une stratégie malgré
+l'incertitude, et \emph{anticiper} ce qui n'est pas directement observable --
+l'état caché du monde, mais aussi les intentions et les croyances des autres
+agents.
+
+Le verrou scientifique est double. D'une part, décider de manière optimale
+sous observabilité partielle suppose de raisonner sur l'ensemble des états
+possibles compatibles avec l'historique des observations, ce qui rend le
+problème de planification exponentiellement plus difficile que dans le cas
+complètement observable \citep{kaelbling1998planning}. D'autre part, en présence
+d'adversaires, la meilleure stratégie dépend des croyances de l'adversaire
+lui-même, qui dépendent de ses observations de nos propres actions : le
+raisonnement devient récursif, et les techniques classiques de recherche
+arborescente (minimax, puis Monte Carlo Tree Search) perdent leurs garanties
+théoriques \citep{cowling2012ismcts}.
+
+Les quinze dernières années ont néanmoins vu des avancées spectaculaires :
+résolution du poker en limite \citep{bowling2015cepheus}, agents surhumains au
+poker sans limite \citep{moravcik2017deepstack,brown2018libratus,brown2019pluribus},
+maîtrise de StarCraft~II sous brouillard de guerre \citep{vinyals2019alphastar}
+et victoire à Stratego, jeu emblématique d'information imparfaite
+\citep{perolat2022deepnash}. Ces résultats invitent à une question plus
+fondamentale : ces succès reposent-ils sur une compréhension généralisable de
+l'information cachée, ou sur des prouesses d'ingénierie propres à chaque
+domaine ?
+
+Cet article a pour objet de formaliser une problématique de recherche sur ce
+thème (section~\ref{sec:problematique}), puis d'en dresser un état de l'art
+critique (section~\ref{sec:etat-art}) : cadres formels, estimation de l'état
+caché, optimisation stratégique par la théorie des jeux, apprentissage profond
+en observabilité partielle et modélisation des autres agents. Nous concluons
+par les verrous ouverts et une réponse nuancée à la problématique
+(sections~\ref{sec:discussion} et~\ref{sec:conclusion}).
+
+% ---------------------- 2. Problématique ------------------------------
+\clearpage
+\section{Problématique de recherche}
+\label{sec:problematique}
+
+Nous nous intéressons aux \emph{agents artificiels} -- entités logicielles
+percevant un environnement et y agissant par une politique de décision --
+évoluant dans des \emph{environnements dynamiques}, c'est-à-dire dont l'état
+évolue en fonction des actions de l'agent et, le cas échéant, des actions
+d'autres agents. L'\emph{information cachée} recouvre deux situations que la
+littérature distingue : l'\emph{observabilité partielle} (l'état du monde
+n'est connu qu'à travers des observations bruitées ou incomplètes) et
+l'\emph{information imparfaite} au sens de la théorie des jeux (certains
+éléments du jeu -- cartes, positions, identités -- sont privés à chaque
+joueur).
+
+Dans ce cadre, deux facultés nous semblent déterminantes. La première est
+l'\emph{optimisation de la stratégie} : produire une politique qui maximise
+l'utilité espérée malgré l'incertitude, sans pour autant devenir exploitable
+par un adversaire qui exploiterait nos propres angles morts. La seconde est
+l'\emph{anticipation de l'invisible} : inférer l'état caché à partir des
+observations, puis projeter ce raisonnement sur les intentions et les futures
+actions des autres agents. La problématique centrale de ce travail s'énonce
+ainsi :
+
+\begin{center}
+\fbox{\begin{minipage}{0.93\linewidth}
+\medskip
+\textbf{Problématique.} \emph{Dans quelle mesure des agents artificiels sont
+capables d'optimiser leur stratégie et d'anticiper l'invisible dans des
+environnements dynamiques à information cachée~?}
+\medskip
+\end{minipage}}
+\end{center}
+
+Cette question se décline en trois sous-questions de recherche, qui
+structureront l'état de l'art :
+
+\begin{enumerate}[label=\textbf{SQ\arabic*.},leftmargin=3em]
+\item \textbf{Représentation de l'incertain.} Comment un agent peut-il
+      représenter et mettre à jour sa connaissance sur un état qu'il
+      n'observe pas directement ?
+\item \textbf{Optimisation stratégique.} Quelles méthodes permettent
+      d'optimiser une politique de décision sous incertitude, et avec quelles
+      garanties théoriques (optimalité, non-exploitabilité) ?
+\item \textbf{Anticipation.} Dans quelle mesure l'inférence explicite de
+      l'état caché et des intentions adverses améliore-t-elle la qualité des
+      décisions par rapport aux approches purement réactives ?
+\end{enumerate}
+
+\paragraph{Périmètre et méthode.}
+L'état de l'art s'appuie sur des publications issues des principales bases
+bibliographiques du domaine : IEEE Xplore, ACM Digital Library, Web of
+Science, Google Scholar, Elsevier Scopus, SpringerLink, arXiv et ACL
+Anthology, complétées par des thèses universitaires reconnues. Nous privilégions les jeux et
+environnements simulés -- bancs d'essai contrôlés et reproductibles du
+problème -- en indiquant systématiquement la portée des résultats vers les
+applications réelles.
+
+% ---------------------- 3. État de l'art ------------------------------
+\clearpage
+\section{État de l'art}
+\label{sec:etat-art}
+
+\subsection{Cadres formels de la décision sous information cachée}
+\label{sec:cadres}
+
+Le cadre canonique de la décision séquentielle en observabilité partielle est
+le \emph{processus décisionnel de Markov partiellement observable} (POMDP).
+
+\begin{definition}[POMDP \citep{kaelbling1998planning}]
+\label{def:pomdp}
+Un POMDP est un tuple
+\begin{equation}
+\mathcal{P} = \langle \mathcal{S},\ \mathcal{A},\ T,\ R,\ \Omega,\ O,\ \gamma \rangle
+\end{equation}
+où $\mathcal{S}$ est l'ensemble des états, $\mathcal{A}$ celui des actions,
+$T(s' \mid s,a)$ la dynamique de transition, $R(s,a)$ la fonction de
+récompense, $\Omega$ l'ensemble des observations, $O(o \mid s',a)$ le modèle
+d'observation et $\gamma \in [0,1)$ le facteur d'actualisation.
+\end{definition}
+
+L'agent n'ayant pas accès à $s_t$, il raisonne sur un \emph{état de croyance}
+(\emph{belief state}) $b_t$, distribution de probabilité sur $\mathcal{S}$
+mise à jour par filtrage bayésien après chaque action $a_t$ et observation
+$o_{t+1}$ :
+
+\begin{equation}
+b_{t+1}(s') \;=\; \eta\; O(o_{t+1} \mid s',a_t)
+\sum_{s \in \mathcal{S}} T(s' \mid s,a_t)\, b_t(s)
+\label{eq:belief}
+\end{equation}
+où $\eta$ est un facteur de normalisation. La croyance constitue une
+statistique suffisante de l'historique : un POMDP se ramène ainsi à un MDP
+sur l'espace continu des croyances, au prix d'un espace d'états infini. Le
+problème de planification associé est PSPACE-complet pour un horizon fini et
+indécidable à horizon infini \citep{kaelbling1998planning}.
+
+Du côté multi-agents, les \emph{jeux stochastiques} \citep{shapley1953stochastic}
+et les \emph{jeux de Markov} \citep{littman1994markov} généralisent le MDP à
+plusieurs joueurs ; en forme extensive, l'information imparfaite est modélisée
+par des \emph{ensembles d'information}, regroupant les états que le joueur ne
+peut pas distinguer. La figure~\ref{fig:boucle} résume le cycle
+perception--décision qui en découle.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=5pt},
+  bigbox/.style={draw, rounded corners=3pt, inner sep=10pt},
+  arr/.style={-{Latex[length=2.5mm]}, thick}
+]
+% Environnement
+\node[box, fill=blue!6, minimum width=3.1cm, minimum height=1.15cm] (s)
+  {État caché $s_t$\\ dynamique $T(s'\!\mid\!s,a)$};
+\node[bigbox, draw=blue!55!black, fit=(s),
+      label={[font=\small\itshape,anchor=south west]north west:Environnement}] (env) {};
+% Agent
+\node[box, fill=orange!10, right=3.9cm of s, align=center] (b)
+  {Croyance $b_t$\\ \footnotesize filtrage bayésien (éq.~\ref{eq:belief})};
+\node[box, fill=orange!10, right=1.1cm of b] (pi) {Politique\\ $\pi(b_t)$};
+\node[bigbox, draw=orange!70!black, fit=(b)(pi),
+      label={[font=\small\itshape,anchor=south west]north west:Agent}] (agent) {};
+% Flèches
+\draw[arr] (b) -- (pi);
+\draw[arr] (pi.south) -- ++(0,-1.5) -| (env.south)
+      node[pos=0.25, below]{action $a_t$};
+\draw[arr] (env.north) -- ++(0,1.1) -| (b.north)
+      node[pos=0.25, above]{observation $o_t$, récompense $r_t$};
+\end{tikzpicture}
+\caption{Cycle perception--décision dans un environnement à observabilité
+partielle : l'agent n'accède jamais à l'état $s_t$ ; il maintient une
+croyance $b_t$ mise à jour à partir des observations et choisit ses actions
+via une politique définie sur les croyances.}
+\label{fig:boucle}
+\end{figure}
+
+\subsection{Représenter et estimer l'invisible : les états de croyance}
+\label{sec:croyances}
+
+La mise à jour exacte de l'équation~\eqref{eq:belief} devient intractable dès
+que l'espace d'états est grand ou continu. Une première famille de méthodes
+approche donc la croyance par échantillonnage : les \emph{filtres
+particulaires} représentent $b_t$ par un ensemble pondéré d'états
+hypothétiques propagés puis re-pondérés par les observations, et constituent
+la référence pour le suivi bayésien non-linéaire et non-gaussien
+\citep{arulampalam2002particle}. Cette capacité à « suivre » plusieurs
+hypothèses sur l'état caché est la première forme d'anticipation de
+l'invisible.
+
+Une seconde famille résout directement le POMDP. Les méthodes
+\emph{point-based}, dont Perseus \citep{spaan2005perseus}, itèrent en valeur
+sur un sous-ensemble représentatif de croyances et passent à l'échelle de
+problèmes comptant des milliers d'états. En ligne, POMCP
+\citep{silver2010pomcp} étend la recherche Monte Carlo à l'espace des
+croyances en simulant des particules d'état, ce qui a permis de planifier
+dans des POMDP de très grande taille. Ces approches supposent toutefois
+connu le modèle $(T,O)$ du monde -- hypothèse forte dès qu'un adversaire
+apprend lui-même.
+
+Le cadre des états de croyance dépasse d'ailleurs le domaine ludique : en
+écologie, \citet{williams2022partial} montrent que la gestion de systèmes
+dynamiques dont l'état réel n'est mesuré qu'imparfaitement se formalise
+naturellement en POMDP, avec les mêmes outils (distributions de croyance,
+mises à jour bayésiennes, stratégies définies sur l'espace continu des
+croyances). « L'invisible » est donc un problème transversal, partagé par
+les jeux et les systèmes réels.
+
+\subsection{Recherche arborescente face à l'information cachée}
+\label{sec:mcts}
+
+Monte Carlo Tree Search (MCTS) est devenu l'algorithme de référence pour les
+jeux à information parfaite \citep{browne2012mcts,swiechowski2023mcts,%
+chaslot2010mcts}. Face à l'information cachée, la stratégie naïve consiste à
+\emph{déterminiser} : échantillonner un état complet compatible avec les
+observations, puis appliquer MCTS en supposant l'état connu.
+\citet{cowling2012ismcts} montrent que cette approche souffre de la
+\emph{fusion de stratégies} -- l'algorithme choisit un coup optimal dans
+chaque monde échantillonné, ignorant qu'il ne peut pas distinguer ces mondes
+-- et de la \emph{surestimation des informations cachées}. Leur contribution,
+l'\emph{Information Set MCTS} (ISMCTS), construit des arbres dont les nœuds
+sont des ensembles d'information plutôt que des états, mutualisant ainsi les
+statistiques sur tous les mondes indiscernables. Si ISMCTS domine la
+déterminisation, il ne garantit pas de convergence vers un équilibre et reste
+sensible aux actions simultanées.
+
+\subsection{Optimisation stratégique : la voie des équilibres de Nash}
+\label{sec:equilibres}
+
+Dans les jeux à somme nulle à information imparfaite, la notion d'optimalité
+cible est l'\emph{équilibre de Nash} : une stratégie à l'équilibre minimise
+l'\emph{exploitabilité}, c'est-à-dire le gain maximal qu'un adversaire
+omniscient pourrait en tirer. La percée algorithmique fondatrice est la
+minimisation de regret contrefactuel (CFR) \citep{zinkevich2007cfr}, qui
+itère sur l'arbre du jeu pour approcher l'équilibre sans le résoudre
+directement. Ses variantes ont conduit à des jalons marquants :
+
+\begin{itemize}[leftmargin=1.8em]
+\item \textbf{Poker en limite résolu.} \citet{bowling2015cepheus} « résolvent »
+      le heads-up limit hold'em par CFR$^+$, établissant le premier jeu de
+      société à information imparfaite essentiellement résolu.
+\item \textbf{Poker sans limite surhumain.} DeepStack
+      \citep{moravcik2017deepstack} remplace la résolution globale par une
+      \emph{re-résolution continue} de sous-jeux, évaluée par des réseaux de
+      valeurs contrefactuelles profonds. Libratus
+      \citep{brown2018libratus} puis Pluribus \citep{brown2019pluribus},
+      entraînés par auto-jeu avec résolution de sous-jeux en temps réel,
+      battent les meilleurs professionnels respectivement en heads-up et en
+      partie à six joueurs.
+\item \textbf{Généralisation neuronale.} Deep CFR \citep{brown2019deepcfr}
+      approxime les regrets par réseaux de neurones, et NFSP
+      \citep{heinrich2016nfsp} combine fictitious play et Q-learning profond
+      pour approcher l'équilibre par auto-jeu, sans parcourir l'arbre.
+\item \textbf{Stratego.} DeepNash \citep{perolat2022deepnash} apprend par
+      une dynamique régularisée (R-NaD) convergeant vers l'équilibre de Nash,
+      \emph{sans aucune recherche} ni modèle, et atteint le niveau expert
+      humain sur un jeu dont l'arbre dépasse $10^{535}$ nœuds -- preuve que
+      l'auto-jeu model-free peut maîtriser des espaces d'information
+      imparfaite gigantesques.
+\end{itemize}
+
+Ces résultats répondent partiellement à SQ2 : dans les jeux à somme nulle,
+l'optimisation de stratégie sous information cachée est aujourd'hui
+théoriquement fondée et pratiquement surhumaine. Notons cependant que
+l'équilibre garantit la \emph{non-exploitabilité}, non l'exploitation
+maximale d'un adversaire faible -- distinction centrale pour l'anticipation.
+
+\subsection{Apprentissage profond en observabilité partielle}
+\label{sec:rlprofond}
+
+L'apprentissage par renforcement (RL) classique \citep{sutton2018reinforcement,%
+russell2020aima} suppose l'état markovien observable. Sous observabilité
+partielle, une solution consiste à doter la politique de \emph{mémoire} :
+DRQN \citep{hausknecht2015drqn} remplace la couche d'entrée du réseau Q par
+un LSTM qui compresse l'historique en une croyance \emph{implicite},
+dispensant tout modèle explicite du monde.
+
+À grande échelle, l'auto-jeu multi-agents a produit deux démonstrations
+majeures dans des jeux vidéo partiellement observables : OpenAI Five à
+Dota~2 \citep{berner2019openaifive} et AlphaStar à StarCraft~II
+\citep{vinyals2019alphastar}, qui atteint le niveau grand maître sous
+brouillard de guerre grâce à une politique récurrente entraînée par une ligue
+d'agents diversifiée. L'expérience du cache-cache multi-agents
+\citep{baker2020hideandseek} montre en outre que des comportements
+anticipatifs complexes (usage d'outils, contre-stratégies) peuvent
+\emph{émerger} de l'auto-curriculum, sans modélisation explicite de
+l'adversaire. Ces travaux s'inscrivent dans le champ plus large du RL
+multi-agents, dont les difficultés propres -- non-stationnarité induite par
+des apprenants concurrents, équilibres multiples -- sont bien documentées
+\citep{busoniu2008marl,gronauer2022marl}. La limite récurrente de ces
+approches est l'opacité : la croyance implicite encodée dans la mémoire n'est
+ni inspectable ni garantie correcte. Une ligne de travaux récente vise au
+contraire à \emph{disjoindre} représentation du monde et politique : la
+thèse de \citet{kim2026disentangling} conçoit des agents fondés sur de
+grands modèles de langage dont l'état de croyance est explicité sous forme
+de questions-réponses, ce qui renforce leur robustesse lorsque la croyance
+implicite diverge de l'état réel de l'environnement.
+
+\subsection{Anticiper l'invisible : modéliser les autres agents}
+\label{sec:adversaires}
+
+L'optimisation d'équilibre est aveugle à l'identité de l'adversaire ; or
+anticipation et exploitation exigent d'inférer \emph{qui} joue en face.
+\citet{albrecht2018modelling} proposent la taxonomie de référence des
+méthodes de modélisation d'agents : reconstruction de politique à partir des
+actions observées, raisonnement par types, classification, reconnaissance de
+plans, et théorie de l'esprit -- l'attribution de croyances et d'intentions à
+autrui. Dès 1998, \citet{billings1998opponent} montraient au poker qu'un
+modèle probabiliste des tendances adverses (fréquences d'actions
+conditionnelles) surpasse une stratégie d'équilibre contre des joueurs
+imparfaits.
+
+La reconnaissance probabiliste d'intentions a trouvé dans les RTS un terrain
+d'élection : le modèle bayésien de \citet{synnaeve2011opening} prédit la
+stratégie d'ouverture adverse à StarCraft à partir d'observations partielles
+et bruitées, avec un taux de reconnaissance supérieur à 70\,\% après dix
+minutes -- une forme opérationnelle et mesurable d'« anticipation de
+l'invisible ». La thèse de \citet{synnaeve2012thesis} généralise cette
+approche à l'ensemble de la chaîne de décision d'un agent RTS (estimation
+d'état, reconnaissance de plan, micro-gestion), démontrant que la
+programmation bayésienne absorbe uniformément état caché, intentions et
+stochasticité. Enfin, le jeu coopératif Hanabi \citep{bard2020hanabi} isole
+la dimension \emph{théorie de l'esprit} : chaque joueur voit les cartes des
+autres mais pas les siennes, si bien que jouer efficacement exige de
+raisonner sur ce que les partenaires infèrent de nos indices -- un défi où
+les meilleurs agents restent nettement sous le niveau humain en jeu ad hoc.
+Les grands modèles de langage ouvrent enfin une voie nouvelle pour la
+modélisation explicite : le cadre EMO \citep{yu2025emo} maintient un
+modèle individuel par adversaire, affiné par une boucle de rétroaction à
+deux niveaux, et améliore significativement l'inférence d'informations
+cachées dans des jeux de déduction multi-joueurs -- une théorie de
+l'esprit verbalisée, et donc inspectable.
+
+\subsection{Synthèse critique}
+\label{sec:synthese}
+
+Le tableau~\ref{tab:synthese} situe les grandes familles d'approches face à
+notre problématique. Trois enseignements s'en dégagent.
+
+Premièrement, la \emph{représentation de l'incertain} a bifurqué entre deux
+paradigmes : la croyance bayésienne explicite, interprétable et garantie mais
+gourmande et dépendante d'un modèle (SQ1), et la croyance implicite apprise,
+scalable mais opaque. Deuxièmement, l'\emph{optimisation stratégique} est la
+facette la plus aboutie : la lignée CFR/auto-jeu a fait de la
+non-exploitabilité un objectif pratiquement atteint dans les jeux à somme
+nulle structurés (SQ2). Troisièmement, l'\emph{anticipation} (SQ3) demeure le
+maillon le moins unifié : explicite et mesurable dans les modèles bayésiens
+d'adversaires, elle n'est qu'émergente -- donc difficile à évaluer -- dans
+les approches par apprentissage profond.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}
+                >{\raggedright\arraybackslash}p{4.1cm}
+                >{\raggedright\arraybackslash}p{3.5cm}
+                >{\raggedright\arraybackslash}p{3.55cm}@{}}
+\toprule
+\textbf{Famille d'approches} & \textbf{Principe} & \textbf{Points forts}
+& \textbf{Limites principales} \\
+\midrule
+Filtrage bayésien, états de croyance \citep{arulampalam2002particle,%
+kaelbling1998planning}
+& Distributions sur l'état caché mises à jour par observation
+& Fondation rigoureuse ; quantifie l'incertitude
+& Coût de calcul ; modèle $(T,O)$ requis \\
+\addlinespace
+Solveurs POMDP \citep{spaan2005perseus,silver2010pomcp}
+& Itération en valeur ou recherche Monte Carlo sur les croyances
+& Garanties relatives ; passe à l'échelle (point-based)
+& Croissance exponentielle résiduelle ; mono-agent \\
+\addlinespace
+MCTS déterminisé \citep{browne2012mcts,swiechowski2023mcts}
+& Échantillonnage d'états complets puis recherche classique
+& Simple ; réutilise l'outillage MCTS
+& Fusion de stratégies ; surestime l'information cachée \\
+\addlinespace
+ISMCTS \citep{cowling2012ismcts}
+& Arbres d'ensembles d'information
+& Statistiques mutualisées ; supérieur à la déterminisation
+& Pas de garantie d'équilibre ; actions simultanées \\
+\addlinespace
+CFR et variantes neurales \citep{zinkevich2007cfr,bowling2015cepheus,%
+brown2019deepcfr}
+& Minimisation itérative du regret contrefactuel
+& Fondement théorique (Nash) ; poker en limite résolu
+& Abstraction nécessaire à grande échelle ; somme nulle \\
+\addlinespace
+Re-résolution + valeur profonde \citep{moravcik2017deepstack,%
+brown2018libratus,brown2019pluribus}
+& Sous-jeux résolus en continu, évalués par réseaux
+& Surhumain au poker no-limit, multi-joueurs
+& Ingénierie spécifique ; exploitation des faibles limitée \\
+\addlinespace
+Auto-jeu model-free \citep{heinrich2016nfsp,perolat2022deepnash}
+& Dynamiques d'apprentissage convergeant vers l'équilibre
+& Sans recherche ; généralise (Stratego, $10^{535}$ états)
+& Convergence empirique ; données massives \\
+\addlinespace
+Politiques récurrentes \citep{hausknecht2015drqn,vinyals2019alphastar,%
+berner2019openaifive}
+& Mémoire (LSTM) comme croyance implicite
+& Pas de modèle ; jeux vidéo temps réel
+& Opacité ; coût en données et en calcul \\
+\addlinespace
+Modélisation d'adversaires, ToM \citep{albrecht2018modelling,%
+billings1998opponent,synnaeve2011opening,bard2020hanabi}
+& Inférence d'intentions et de croyances d'autrui
+& Anticipation explicite et mesurable ; exploite les faiblesses
+& Récursion coûteuse ; coopération ad hoc non résolue \\
+\addlinespace
+Modèles explicites fondés sur LLM \citep{yu2025emo,kim2026disentangling}
+& Croyances et modèles d'autrui verbalisés par un modèle de langage
+& Interprétabilité ; adaptation sans ré-entraînement
+& Fidélité des croyances verbalisées ; coût d'inférence \\
+\bottomrule
+\end{tabular}
+\caption{Synthèse comparative des approches face à l'information cachée.}
+\label{tab:synthese}
+\end{table}
+
+% ------------------------ 4. Discussion -------------------------------
+\clearpage
+\section{Discussion : verrous scientifiques ouverts}
+\label{sec:discussion}
+
+L'état de l'art révèle des verrous communs aux trois sous-questions.
+
+\textbf{De l'équilibre à l'exploitation.} Les méthodes fondées sur Nash
+garantissent la non-exploitabilité mais renoncent à maximiser le gain contre
+des adversaires imparfaits ; la modélisation adverse réintroduit
+l'exploitation au prix de la robustesse \citep{albrecht2018modelling}.
+L'articulation dynamique entre jeu sûr et jeu opportuniste reste peu
+théorisée.
+
+\textbf{De la croyance implicite à la croyance vérifiable.} Les politiques
+récurrentes apprennent des représentations de l'état caché dont on ne sait ni
+ce qu'elles encodent ni si elles sont exactes ; l'interprétabilité des
+croyances apprises est un chantier émergent, que les approches à croyances
+verbalisées fondées sur les grands modèles de langage commencent à explorer
+\citep{kim2026disentangling,yu2025emo}.
+
+\textbf{Du jeu au réel.} Les succès spectaculaires concernent des simulateurs
+parfaits aux règles stables ; le transfert vers des mondes ouverts --
+modèle de transition inconnu, agents non stationnaires, coopération --
+reste à démontrer, comme en témoigne la persistance des difficultés sur
+Hanabi \citep{bard2020hanabi} et dans le RL multi-agents
+\citep{gronauer2022marl} ; lorsque le POMDP est appliqué au réel, comme en
+gestion écologique \citep{williams2022partial}, le modèle $(T,O)$ doit être
+construit et calibré manuellement, ce qui borne le passage à l'échelle.
+
+\textbf{Mesurer l'anticipation.} L'exploitabilité mesure la qualité
+stratégique, mais aucune métrique consensuelle n'évalue la qualité de
+l'anticipation elle-même (précision des croyances, calibration des prédictions
+adverses) ; la reconnaissance d'ouvertures de
+\citet{synnaeve2011opening} en offre un rare exemple quantifié.
+
+% ------------------------ 5. Conclusion -------------------------------
+\clearpage
+\section{Conclusion}
+\label{sec:conclusion}
+
+Dans quelle mesure les agents artificiels savent-ils optimiser leur stratégie
+et anticiper l'invisible ? L'état de l'art suggère une réponse graduée.
+Dans les environnements compétitifs à somme nulle et aux règles fixes, la
+mesure est devenue quasi maximale : équilibres approchés avec garanties,
+performances surhumaines au poker, à StarCraft~II et à Stratego. L'anticipation
+y est réelle mais le plus souvent \emph{implicite} -- encodée dans des croyances
+apprises ou des dynamiques d'auto-jeu -- plutôt qu'explicite et interprétable.
+Dans les environnements coopératifs, ouverts ou non stationnaires, en revanche,
+la mesure reste limitée : l'anticipation explicite des intentions d'autrui et
+l'exploitation ciblée de leurs faiblesses demeurent des frontières actives.
+Les travaux futurs pourraient porter sur l'hybridation des paradigmes --
+rendre interprétables les croyances apprises ou les expliciter dans des
+agents fondés sur les grands modèles de langage, combiner équilibre et
+modèles adverses adaptatifs -- et sur la définition de protocoles
+d'évaluation dédiés à l'anticipation, afin de préciser expérimentalement la
+mesure de cette capacité.
+
+% -------------------------- Glossaire ---------------------------------
+\clearpage
+\section{Glossaire}
+
+\begin{description}[leftmargin=4.6em,style=nextline,itemsep=2pt]
+\item[Agent artificiel] Entité logicielle percevant un environnement et y
+      agissant par une politique de décision.
+\item[Auto-jeu] (\emph{self-play}) Méthode d'entraînement où l'agent
+      apprend en jouant contre des copies de lui-même.
+\item[Brouillard de guerre] (\emph{fog of war}) Dans les jeux de stratégie
+      en temps réel, masquage des zones de la carte non observées par les
+      unités du joueur.
+\item[CFR] (\emph{Counterfactual Regret Minimization}) Algorithme itératif
+      qui approche un équilibre de Nash en minimisant les regrets
+      contrefactuels sur l'arbre du jeu.
+\item[Croyance] (\emph{belief state}) Distribution de probabilité sur les
+      états possibles du monde, maintenue par l'agent en lieu et place de
+      l'état réel non observé.
+\item[Déterminisation] Technique consistant à échantillonner un état
+      complet compatible avec les observations, puis à raisonner comme si
+      cet état était connu.
+\item[DRQN] (\emph{Deep Recurrent Q-Network}) Architecture de Q-learning
+      profond dont la mémoire récurrente (LSTM) joue le rôle de croyance
+      implicite.
+\item[Ensemble d'information] Ensemble d'états du jeu qu'un joueur ne peut
+      pas distinguer à partir de ses observations.
+\item[Équilibre de Nash] Profil de stratégies dans lequel aucun joueur ne
+      peut améliorer son gain en déviant seul ; garantit la
+      non-exploitabilité.
+\item[Exploitabilité] Gain maximal qu'un adversaire omniscient pourrait
+      obtenir contre une stratégie donnée.
+\item[Filtrage bayésien] Mise à jour récursive de la croyance après chaque
+      action et observation, selon la règle de Bayes.
+\item[Filtre particulaire] Approximation de la croyance par un ensemble
+      pondéré d'états hypothétiques (particules) propagés puis re-pondérés
+      par les observations.
+\item[Information imparfaite] En théorie des jeux, situation où certains
+      éléments du jeu -- cartes, positions, identités -- sont privés à
+      chaque joueur.
+\item[ISMCTS] (\emph{Information Set MCTS}) Variante de MCTS dont les
+      nœuds sont des ensembles d'information plutôt que des états.
+\item[LLM] (\emph{Large Language Model}) Grand modèle de langage, utilisé
+      notamment pour verbaliser croyances et modèles d'adversaires.
+\item[LSTM] (\emph{Long Short-Term Memory}) Couche récurrente dotée de
+      mémoire, utilisée pour compresser l'historique des observations.
+\item[MCTS] (\emph{Monte Carlo Tree Search}) Recherche arborescente guidée
+      par des simulations aléatoires.
+\item[Observabilité partielle] Situation où l'état du monde n'est connu
+      qu'à travers des observations bruitées ou incomplètes.
+\item[POMDP] (\emph{Partially Observable Markov Decision Process}) Cadre
+      formel de la décision séquentielle sous observabilité partielle
+      (définition~\ref{def:pomdp}).
+\item[RL, MARL] (\emph{Reinforcement Learning, Multi-Agent RL})
+      Apprentissage par renforcement : apprentissage d'une politique par
+      essai-erreur guidé par les récompenses ; version multi-agents en
+      présence de plusieurs apprenants.
+\item[RTS] (\emph{Real-Time Strategy}) Jeu de stratégie en temps réel
+      (ex. StarCraft), typiquement joué sous brouillard de guerre.
+\item[Théorie de l'esprit] (\emph{Theory of Mind}) Capacité d'attribuer à
+      autrui des croyances, des intentions et des connaissances propres.
+\end{description}
+
+% ------------------------ Bibliographie --------------------------------
+\clearpage
+\printbibliography[heading=bibnumbered]
+
+\end{document}
